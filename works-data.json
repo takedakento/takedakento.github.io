@@ -100,7 +100,7 @@
   "status": "未確認",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-035.jpg",
   "ig": ""
  },
  {
@@ -205,7 +205,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-067.jpg",
   "ig": ""
  },
  {
@@ -270,7 +270,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-078.jpg",
   "ig": ""
  },
  {
@@ -283,7 +283,7 @@
   "status": "展示中",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-085.jpg",
   "ig": ""
  },
  {
@@ -309,7 +309,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-089.jpg",
   "ig": ""
  },
  {
@@ -335,7 +335,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "富士山",
-  "img": null,
+  "img": "images/kt-101.jpg",
   "ig": ""
  },
  {
@@ -558,7 +558,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "花",
-  "img": null,
+  "img": "images/kt-020.jpg",
   "ig": ""
  },
  {
@@ -688,7 +688,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "花",
-  "img": null,
+  "img": "images/kt-080.jpg",
   "ig": ""
  },
  {
@@ -831,7 +831,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "仏教",
-  "img": null,
+  "img": "images/kt-011.jpg",
   "ig": ""
  },
  {
@@ -857,7 +857,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "仏教",
-  "img": null,
+  "img": "images/kt-082.jpg",
   "ig": ""
  },
  {
@@ -1052,7 +1052,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-003.jpg",
   "ig": ""
  },
  {
@@ -1521,7 +1521,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-086.jpg",
   "ig": ""
  },
  {
@@ -1560,7 +1560,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-098.jpg",
   "ig": ""
  },
  {
@@ -1678,7 +1678,7 @@
   "status": "在庫",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-113.jpg",
   "ig": ""
  },
  {
@@ -1769,7 +1769,7 @@
   "status": "展示中",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-125.jpg",
   "ig": ""
  },
  {
@@ -1886,7 +1886,7 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
+  "img": "images/kt-135.jpg",
   "ig": ""
  },
  {
