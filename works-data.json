@@ -126,8 +126,9 @@
   "status": "販売済",
   "stores": "販売済",
   "series": "富士山",
-  "img": null,
-  "ig": ""
+  "img": "images/kt-038.jpg",
+  "ig": "https://www.instagram.com/p/DUiHERQD9Qt/",
+  "imgSource": "instagram"
  },
  {
   "id": "KT-046",
@@ -373,8 +374,9 @@
   "status": "在庫",
   "stores": "掲載中",
   "series": "富士山",
-  "img": null,
-  "ig": ""
+  "img": "images/kt-106.jpg",
+  "ig": "https://www.instagram.com/p/DbqKl37DzAM/",
+  "imgSource": "instagram"
  },
  {
   "id": "KT-110",
@@ -516,8 +518,9 @@
   "status": "販売済",
   "stores": "販売済",
   "series": "花",
-  "img": null,
-  "ig": ""
+  "img": "images/kt-017.jpg",
+  "ig": "https://www.instagram.com/p/DSZ9Qg8j9Dg/",
+  "imgSource": "instagram"
  },
  {
   "id": "KT-018",
@@ -1296,8 +1299,9 @@
   "status": "在庫",
   "stores": "掲載中",
   "series": "その他",
-  "img": null,
-  "ig": ""
+  "img": "images/kt-050.jpg",
+  "ig": "https://www.instagram.com/p/DW2aLJ8DydQ/",
+  "imgSource": "instagram"
  },
  {
   "id": "KT-051",
@@ -1569,8 +1573,9 @@
   "status": "販売済",
   "stores": "未掲載",
   "series": "その他",
-  "img": null,
-  "ig": ""
+  "img": "images/kt-099.jpg",
+  "ig": "https://www.instagram.com/p/DgH4nU6IOwA/",
+  "imgSource": "instagram"
  },
  {
   "id": "KT-102",

@@ -216,28 +216,6 @@
       .works-empty { display: none; padding: 34px 0; color: var(--muted); font-size: 13.5px; letter-spacing: .08em; }
       .works-empty.show { display: block; }
 
-      /* work detail */
-      .work-detail { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: clamp(34px, 4vw, 52px); }
-      .work-detail[hidden] { display: none; }
-      .detail-in { max-width: 680px; margin: 0 auto; }
-      .back-btn {
-        display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px;
-        background: none; border: 0; color: var(--accent-ink); font-size: 12px; letter-spacing: .2em;
-      }
-      .detail-in h3 { font-family: var(--serif-jp); font-weight: 500; font-size: clamp(22px, 3vw, 28px); letter-spacing: .14em; margin: 10px 0 6px; }
-      .detail-meta { font-size: 12px; letter-spacing: .16em; color: var(--muted); line-height: 2; margin-bottom: 24px; }
-      .detail-in .big { background: var(--card); }
-      .detail-desc { font-size: 14.5px; line-height: 2.15; color: var(--ink-2); margin: 26px 0; }
-      .detail-buy { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
-      .detail-price { font-family: var(--serif-jp); font-size: 20px; letter-spacing: .1em; }
-      .detail-price small { font-size: 11px; color: var(--muted); letter-spacing: .14em; margin-left: 8px; }
-      .store-btn {
-        display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px;
-        background: var(--ink); color: var(--bg); text-decoration: none;
-        font-size: 12px; letter-spacing: .22em; transition: opacity .3s;
-      }
-      .store-btn:hover { opacity: .82; }
-
       /* ---------- series ---------- */
       .series-intro { max-width: 46em; font-size: 14.5px; line-height: 2.15; color: var(--ink-2); margin: 0 0 clamp(36px, 4.5vw, 56px); }
       .series-list { border-top: 1px solid var(--line); }
@@ -351,10 +329,6 @@
       .work .ph .t { font-family: var(--serif-jp); font-size: 16.5px; letter-spacing: .12em; color: var(--ink-2); line-height: 1.7; }
       .work .ph .n { font-size: 9.5px; letter-spacing: .34em; color: var(--muted); }
       .work-status { position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 10px; letter-spacing: .22em; padding: 3px 9px; background: rgba(252,251,247,.94); color: var(--accent-ink); border: 1px solid var(--line); }
-      .detail-links { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; }
-      .detail-links a { font-size: 12px; letter-spacing: .18em; color: var(--accent-ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
-      .detail-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-      .detail-sold { font-size: 12px; letter-spacing: .22em; color: var(--muted); }
 
       /* ---------- media ---------- */
       .media-cat { display: grid; grid-template-columns: 210px 1fr; gap: clamp(18px, 3.4vw, 48px); padding: 24px 0; border-bottom: 1px solid var(--line); align-items: start; }
@@ -366,6 +340,104 @@
       .media-cat li b { font-family: var(--serif-jp); font-weight: 500; color: var(--ink); letter-spacing: .04em; }
       .media-cat li .d { font-size: 11px; letter-spacing: .18em; color: var(--muted); margin-left: 10px; white-space: nowrap; }
       @media (max-width: 900px) { .media-cat { grid-template-columns: 1fr; gap: 8px; } }
+    </style>
+
+    <style>
+      /* ===== 2026-12 revision: layout fixes / CTA / works grid / carousel / form / lang ===== */
+      html, body { overflow-x: clip; }
+      .wrap { width: 100%; }
+      .home-grid > *, .bio-grid > * { min-width: 0; }
+      .sec-head { flex-wrap: wrap; }
+      .sec-en { letter-spacing: .22em; }
+      .sec-jp { letter-spacing: .24em; }
+      .brand-en { letter-spacing: .22em; }
+      .hero h1 { letter-spacing: .16em; }
+      .hero-name-en { letter-spacing: .4em; }
+      @media (max-width: 640px) {
+        .sec-en { font-size: 23px; letter-spacing: .16em; }
+        .hero h1 { font-size: 34px; letter-spacing: .1em; }
+        .hero-role { letter-spacing: .3em; }
+        .hero-name-en { letter-spacing: .3em; }
+        .brand-en { font-size: 15px; letter-spacing: .16em; }
+        .profile .row { grid-template-columns: 78px 1fr; }
+        .timeline li { grid-template-columns: 78px 1fr; }
+        .media-cat li .d { white-space: normal; margin-left: 0; }
+      }
+      /* CTA buttons */
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 0 30px; font-size: 12.5px; letter-spacing: .2em;
+        text-decoration: none; border: 1px solid var(--ink); font-family: inherit;
+        transition: opacity .3s;
+      }
+      .btn-solid { background: var(--ink); color: #fff; }
+      .btn-line { background: transparent; color: var(--ink); }
+      .btn:hover { opacity: .76; }
+      .site-nav a.store-link { border: 1px solid var(--ink); color: var(--ink); min-height: 38px; padding: 0 16px; margin-left: 10px; }
+      .site-nav a.store-link:hover { background: var(--ink); color: #fff; }
+      /* language toggle */
+      .lang-toggle { display: inline-flex; align-items: center; margin-left: 12px; }
+      .lang-toggle button { background: none; border: 0; font-size: 11px; letter-spacing: .14em; color: var(--muted); min-height: 38px; padding: 0 5px; cursor: pointer; font-family: inherit; }
+      .lang-toggle button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      .lang-toggle .sep { color: var(--line); font-size: 11px; }
+      /* hero photo */
+      .hero-flex { display: flex; gap: clamp(28px, 5vw, 72px); align-items: flex-start; }
+      .hero-flex .hero-in { flex: 1; min-width: 0; }
+      .hero-photo { flex-shrink: 0; width: clamp(160px, 22vw, 230px); margin: 6px 0 0; }
+      .hero-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .hero-photo figcaption { font-size: 10.5px; letter-spacing: .18em; color: var(--muted); margin-top: 10px; text-align: center; }
+      @media (max-width: 640px) {
+        .hero-flex { flex-direction: column; }
+        .hero-photo { width: 168px; margin-top: 30px; }
+      }
+      /* biography photo */
+      .bio-photo { margin: 0 0 26px; }
+      .bio-photo img { width: 100%; max-width: 340px; aspect-ratio: 1 / 1; object-fit: cover; }
+      /* works grid v2 */
+      .works-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 24px); columns: auto; }
+      @media (max-width: 900px) { .works-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 640px) { .works-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+      .work { margin: 0; }
+      .work figure { position: relative; margin: 0; overflow: hidden; background: var(--card); }
+      .work figure img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform 1.2s ease; }
+      .work:hover figure img { transform: scale(1.03); }
+      .work-cap { display: block; padding-top: 9px; }
+      .work-cap .t { font-family: var(--serif-jp); font-size: 13.5px; letter-spacing: .08em; line-height: 1.6; }
+      .work-cap .s { font-size: 10.5px; letter-spacing: .2em; color: var(--muted); margin-top: 1px; }
+      .works-cta { margin-top: clamp(34px, 4vw, 48px); }
+      /* carousel */
+      .carousel { position: relative; }
+      .car-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+      .car-track::-webkit-scrollbar { display: none; }
+      .car-slide { flex: 0 0 min(76vw, 320px); scroll-snap-align: start; margin: 0; }
+      .car-slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+      .car-slide figcaption { font-size: 11.5px; letter-spacing: .14em; color: var(--muted); margin-top: 9px; text-align: center; }
+      .car-btn {
+        position: absolute; top: 36%; width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: rgba(252,251,247,.94); color: var(--ink-2);
+        font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; z-index: 3; cursor: pointer;
+      }
+      .car-btn.prev { left: 6px; }
+      .car-btn.next { right: 6px; }
+      .car-count { text-align: center; font-size: 11px; letter-spacing: .3em; color: var(--muted); margin: 12px 0 0; }
+      /* exhibitions with photo */
+      .exh-row.has-thumb { grid-template-columns: 170px 1fr 260px; }
+      @media (max-width: 900px) { .exh-row.has-thumb { grid-template-columns: 1fr; } .exh-row.has-thumb .exh-thumb { max-width: 340px; } }
+      /* contact form */
+      .form-block { margin-top: clamp(44px, 5vw, 60px); text-align: left; border-top: 1px solid var(--line); padding-top: clamp(30px, 4vw, 44px); }
+      .form-h { font-family: var(--serif-jp); font-size: 16.5px; letter-spacing: .1em; margin: 0 0 8px; text-align: center; }
+      .form-note { font-size: 12.5px; color: var(--ink-2); line-height: 2; margin: 0 0 26px; text-align: center; }
+      .contact-form { display: grid; gap: 18px; position: relative; }
+      .f-field label { display: block; font-size: 11px; letter-spacing: .22em; color: var(--ink-2); margin-bottom: 7px; }
+      .f-field input, .f-field select, .f-field textarea {
+        width: 100%; font: inherit; font-size: 14px; color: var(--ink);
+        background: #fff; border: 1px solid var(--line); padding: 12px 14px; border-radius: 0;
+      }
+      .f-field textarea { resize: vertical; line-height: 1.8; }
+      .f-field input:focus, .f-field select:focus, .f-field textarea:focus { outline: none; border-color: var(--accent); }
+      .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+      .form-btn { justify-self: center; min-width: 220px; cursor: pointer; }
     </style>
     <noscript><style>.rv { opacity: 1 !important; filter: none !important; transform: none !important; }</style></noscript>
   </head>
@@ -387,6 +459,7 @@
           <a href="#news">News</a>
           <a href="#contact">Contact</a>
           <a class="store-link" href="https://beinglate.stores.jp" target="_blank" rel="noopener">Store<span class="ext">↗</span></a>
+          <span class="lang-toggle" role="group" aria-label="Language / 言語"><button type="button" id="lang-jp" class="on">JP</button><span class="sep">|</span><button type="button" id="lang-en">EN</button></span>
         </nav>
       </div>
     </header>
@@ -395,16 +468,22 @@
       <!-- ===== Hero ===== -->
       <section class="hero" aria-label="武田憲人について">
         <div class="wrap">
+          <div class="hero-flex">
           <div class="hero-in">
             <p class="hero-role">木材画家</p>
             <h1>武田憲人</h1>
             <p class="hero-name-en">KENTO TAKEDA</p>
             <p class="hero-theme">木材を通した『循環』をテーマに</p>
             <p class="hero-desc">大工だった祖父が残した木材に描く、一点物の木材画です。木目や節は隠さず、絵の一部として活かします。捨てられるはずだった木に新たな役目を与え、次の持ち主へとつないでいく——福岡・六本松を拠点に制作しています。</p>
-            <div class="hero-cta">
-              <a href="#works">作品アーカイブを見る</a>
-              <a class="ghost" href="#order">依頼について</a>
+            <div class="cta-row" style="margin-top:44px;">
+              <a class="btn btn-solid" href="https://beinglate.stores.jp" target="_blank" rel="noopener" data-en="View the Online Store ↗">オンラインストアを見る ↗</a>
+              <a class="btn btn-line" href="https://ig.me/m/kento_takeda_" target="_blank" rel="noopener" data-en="Enquire about a Commission">制作・オーダーの相談</a>
             </div>
+          </div>
+          <figure class="hero-photo rv">
+            <img src="images/profile.jpg" alt="屋外で制作する武田憲人" />
+            <figcaption data-en="Painting outdoors in Ohori Park">大濠公園での屋外制作</figcaption>
+          </figure>
           </div>
         </div>
       </section>
@@ -443,7 +522,7 @@
               </div>
               <a class="exh-card" href="#exhibitions">
                 <div class="t">「木の循環 / cycle」 — 初個展</div>
-                <div class="m">2026年5月5日 — 10日<br />Artist Cafe Fukuoka（福岡）<br />約80点展示 ／ 来場574名</div>
+                <div class="m" data-en="May 5 — 10, 2026&lt;br /&gt;Artist Cafe Fukuoka (Fukuoka)&lt;br /&gt;About 80 works shown / 574 visitors">2026年5月5日 — 10日<br />Artist Cafe Fukuoka（福岡）<br />約80点展示 ／ 来場574名</div>
               </a>
             </div>
           </div>
@@ -465,17 +544,21 @@
               <p>木は、洗い、加工し、表面を整えてから描きます。木目や節、傷は、その木が生きてきた時間の痕跡として消さず、絵の一部として活かします。乾いた絵の具も捨てずに再利用するなど、素材を最後まで使い切ることも循環の一部です。同じ木目は二つとないため、作品もまた二つと同じものは生まれません。</p>
               <p>主なシリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。2026年10月時点で、作品販売60点、オーダー制作30件の実績があります。</p>
               <ul class="timeline">
-                <li><span class="y">1997</span><span class="e"><b>福岡市生まれ</b>　祖父は福岡市東区で大工をしていた。</span></li>
-                <li><span class="y">2021</span><span class="e"><b>独学で制作を開始</b>　油彩から絵を描き始める。</span></li>
-                <li><span class="y">2025</span><span class="e"><b>木材画の制作を本格開始</b>　会社員を経て、祖父が遺した木材に描く「木材画」に取り組む。</span></li>
-                <li><span class="y">2026.05</span><span class="e"><b>初個展「木の循環 / cycle」</b>　Artist Cafe Fukuokaにて開催。約80点を展示し、5日間で574名が来場。</span></li>
-                <li><span class="y">2026.07</span><span class="e"><b>個展「Kento Takeda Solo Exhibition」</b>　旧福岡県公会堂貴賓館（国の重要文化財）にて開催。</span></li>
+                <li><span class="y">1997</span><span class="e" data-en="&lt;b&gt;Born in Fukuoka City&lt;/b&gt;　His grandfather was a carpenter in Higashi Ward, Fukuoka."><b>福岡市生まれ</b>　祖父は福岡市東区で大工をしていた。</span></li>
+                <li><span class="y">2021</span><span class="e" data-en="&lt;b&gt;Began painting, self-taught&lt;/b&gt;　Started with oil painting."><b>独学で制作を開始</b>　油彩から絵を描き始める。</span></li>
+                <li><span class="y">2025</span><span class="e" data-en="&lt;b&gt;Began wood painting in earnest&lt;/b&gt;　After working as a company employee, he turned to “wood painting” — painting on the wood his grandfather left behind."><b>木材画の制作を本格開始</b>　会社員を経て、祖父が遺した木材に描く「木材画」に取り組む。</span></li>
+                <li><span class="y">2026.05</span><span class="e" data-en="&lt;b&gt;First solo exhibition, “Cycle”&lt;/b&gt;　Held at Artist Cafe Fukuoka. About 80 works were shown, with 574 visitors over five days."><b>初個展「木の循環 / cycle」</b>　Artist Cafe Fukuokaにて開催。約80点を展示し、5日間で574名が来場。</span></li>
+                <li><span class="y">2026.07</span><span class="e" data-en="&lt;b&gt;Solo exhibition, “Kento Takeda Solo Exhibition”&lt;/b&gt;　Held at the Former Fukuoka Prefectural Public Hall Kihin-kan, a national Important Cultural Property."><b>個展「Kento Takeda Solo Exhibition」</b>　旧福岡県公会堂貴賓館（国の重要文化財）にて開催。</span></li>
               </ul>
               <div class="media-block">
                 <p class="mh">MEDIA — メディア掲載</p>
-                <p>テレビ西日本「ミライへの1minutes」、RKB毎日放送「タダイマ！」、RKBラジオ「仲谷一志・下田文代のよなおし堂」「Toi toi toi」に取り上げられたほか、毎日新聞、読売新聞、西日本新聞の新聞3紙、『シティ情報Fukuoka』などに掲載されています。詳しくは<a href="#media">メディア掲載まとめ</a>をご覧ください。</p>
+                <p data-en="His work has been featured on TV Nishinippon’s “Mirai e no 1 minutes,” RKB Mainichi Broadcasting’s “Tadaima!,” RKB Radio’s “Nakaya Kazushi &amp; Shimoda Fumiyo no Yonaoshido” and “Toi toi toi,” and in three newspapers — the Mainichi, Yomiuri and Nishinippon Shimbun — as well as City Information Fukuoka magazine. See the &lt;a href=&quot;#media&quot;&gt;Media&lt;/a&gt; section for details.">テレビ西日本「ミライへの1minutes」、RKB毎日放送「タダイマ！」、RKBラジオ「仲谷一志・下田文代のよなおし堂」「Toi toi toi」に取り上げられたほか、毎日新聞、読売新聞、西日本新聞の新聞3紙、『シティ情報Fukuoka』などに掲載されています。詳しくは<a href="#media">メディア掲載まとめ</a>をご覧ください。</p>
               </div>
             </div>
+            <div>
+            <figure class="bio-photo rv">
+              <img src="images/profile.jpg" alt="屋外で制作する武田憲人" loading="lazy" />
+            </figure>
             <dl class="profile rv">
               <div class="row"><dt>NAME</dt><dd>武田憲人（Kento Takeda）</dd></div>
               <div class="row"><dt>FIELD</dt><dd>木材画（木材 × ミクストメディア）</dd></div>
@@ -484,7 +567,34 @@
               <div class="row"><dt>MATERIAL</dt><dd>祖父が遺した木材、役目を終えた木材</dd></div>
               <div class="row"><dt>SERIES</dt><dd>花 ／ 仏教 ／ 大濠公園 ／ 富士山 ／ 縄文土器</dd></div>
             </dl>
+            </div>
           </div>
+        </div>
+      </section>
+
+
+      <!-- ===== Scenes ===== -->
+      <section class="blk" id="scenes" style="padding-top:clamp(64px,8vw,104px);">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2 class="sec-en">Scenes</h2>
+            <span class="sec-jp">制作と展示の風景</span>
+            <span class="sec-rule"></span>
+          </div>
+          <div class="carousel rv" id="carousel">
+            <div class="car-track" id="car-track">
+              <figure class="car-slide"><img src="images/profile.jpg" alt="大濠公園で制作する武田憲人" loading="lazy" /><figcaption data-en="Painting outdoors in Ohori Park">大濠公園での屋外制作</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-process.jpg" alt="木材を加工する制作風景" loading="lazy" /><figcaption data-en="Preparing the wood in the studio">木材を加工する制作風景</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-ohori.jpg" alt="大濠公園で描く武田憲人" loading="lazy" /><figcaption data-en="Painting in Ohori Park">大濠公園で描く</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-gallery.jpg" alt="展示室で作品を見る武田憲人" loading="lazy" /><figcaption data-en="In the gallery">展示室にて</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-kihinkan-front.jpg" alt="旧福岡県公会堂貴賓館の前に立つ武田憲人" loading="lazy" /><figcaption data-en="The Former Fukuoka Prefectural Public Hall Kihin-kan, venue of the second solo exhibition">旧福岡県公会堂貴賓館（個展会場）</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-kihinkan.jpg" alt="貴賓館の展示室で作品を持つ武田憲人" loading="lazy" /><figcaption data-en="At the Kihin-kan solo exhibition">貴賓館での個展の様子</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-atelier.jpg" alt="六本松のアトリエに並ぶ作品" loading="lazy" /><figcaption data-en="Works lined up in the Ropponmatsu atelier">六本松のアトリエ</figcaption></figure>
+            </div>
+            <button class="car-btn prev" id="car-prev" type="button" aria-label="前の写真へ">‹</button>
+            <button class="car-btn next" id="car-next" type="button" aria-label="次の写真へ">›</button>
+          </div>
+          <p class="car-count" id="car-count"></p>
         </div>
       </section>
 
@@ -496,20 +606,13 @@
             <span class="sec-jp">作品アーカイブ</span>
             <span class="sec-rule"></span>
           </div>
-          <p class="arch-note rv">これまでに制作した作品の一覧です。シリーズごとに絞り込めます。作品をクリックすると、詳細（技法・素材、サイズ、価格など）が表示されます。</p>
+          <p class="arch-note rv" data-en="From the wood paintings created so far, the works with images are shown here, grouped by series (<span id=&quot;works-count&quot;></span> works). Works can be purchased via the online store; for commissions, please enquire via Instagram DM.">これまでに制作した木材画から、画像のある作品をシリーズ別に並べています（全<span id="works-count"></span>点）。ご購入はオンラインストア、制作のご相談はInstagramのDMからどうぞ。</p>
           <div class="filters rv" id="work-filters" role="group" aria-label="シリーズで絞り込む"></div>
           <div class="works-grid" id="works-grid"></div>
           <p class="works-empty" id="works-empty">該当する作品がありません。</p>
-
-          <div class="work-detail" id="work-detail" hidden>
-            <div class="detail-in">
-              <button class="back-btn" id="detail-back" type="button">← 作品一覧へ戻る</button>
-              <h3 id="detail-title"></h3>
-              <p class="detail-meta" id="detail-meta"></p>
-              <div class="big" id="detail-imgwrap"></div>
-              <div class="detail-links" id="detail-links"></div>
-              <div class="detail-buy" id="detail-buy"></div>
-            </div>
+          <div class="cta-row works-cta rv">
+            <a class="btn btn-solid" href="https://beinglate.stores.jp" target="_blank" rel="noopener" data-en="View the Online Store ↗">オンラインストアを見る ↗</a>
+            <a class="btn btn-line" href="https://ig.me/m/kento_takeda_" target="_blank" rel="noopener" data-en="Enquire about a Commission">制作・オーダーの相談</a>
           </div>
         </div>
       </section>
@@ -560,7 +663,7 @@
               <p>「循環」をテーマにしたモチーフ。《EARTH》（2026）を一作目に、《In the cycle.EARTH》など、テーマそのものを画面にした作品が続いています。</p>
             </div>
           </div>
-          <p class="series-note rv">作品のご購入やオーダーをご検討の方は、<a href="#order">「Order／依頼について」</a>をご覧ください。</p>
+          <p class="series-note rv" data-en="If you are considering purchasing a work or placing an order, please see &lt;a href=&quot;#order&quot;&gt;Order&lt;/a&gt;.">作品のご購入やオーダーをご検討の方は、<a href="#order">「Order／依頼について」</a>をご覧ください。</p>
         </div>
       </section>
 
@@ -574,21 +677,21 @@
           </div>
           <div class="rv">
             <div class="media-cat">
-              <div class="mc-name"><span class="en">TV</span>テレビ</div>
+              <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;TV&lt;/span&gt;Television"><span class="en">TV</span>テレビ</div>
               <ul>
                 <li><b>テレビ西日本「ミライへの1minutes」</b><span class="d">2026.05.10 放送</span></li>
                 <li><b>RKB毎日放送「タダイマ！」</b><span class="d">2026.10.22 放送</span></li>
               </ul>
             </div>
             <div class="media-cat">
-              <div class="mc-name"><span class="en">RADIO</span>ラジオ</div>
+              <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;RADIO&lt;/span&gt;Radio"><span class="en">RADIO</span>ラジオ</div>
               <ul>
                 <li><b>RKBラジオ「仲谷一志・下田文代のよなおし堂」</b><span class="d">2026.09.07 出演</span></li>
                 <li><b>RKBラジオ「Toi toi toi」</b><span class="d">2026.09.30 出演</span></li>
               </ul>
             </div>
             <div class="media-cat">
-              <div class="mc-name"><span class="en">NEWSPAPER</span>新聞</div>
+              <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;NEWSPAPER&lt;/span&gt;Newspapers"><span class="en">NEWSPAPER</span>新聞</div>
               <ul>
                 <li><b>毎日新聞</b><span class="d">2026.06.14 掲載</span></li>
                 <li><b>読売新聞</b><span class="d">2026.07.16 掲載</span></li>
@@ -596,13 +699,13 @@
               </ul>
             </div>
             <div class="media-cat">
-              <div class="mc-name"><span class="en">MAGAZINE</span>雑誌</div>
+              <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;MAGAZINE&lt;/span&gt;Magazines"><span class="en">MAGAZINE</span>雑誌</div>
               <ul>
                 <li><b>『シティ情報Fukuoka』</b><span class="d">2026年7月号</span></li>
               </ul>
             </div>
             <div class="media-cat">
-              <div class="mc-name"><span class="en">WEB</span>Webメディア</div>
+              <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;WEB&lt;/span&gt;Web Media"><span class="en">WEB</span>Webメディア</div>
               <ul>
                 <li><b>Walkerplus</b></li>
                 <li><b>アクロスおでかけナビ</b></li>
@@ -633,25 +736,25 @@
           </ul>
           <ol class="flow rv">
             <li>
-              <div class="step"><span class="n">01</span>ご相談</div>
+              <div class="step" data-en="&lt;span class=&quot;n&quot;&gt;01&lt;/span&gt;Consultation"><span class="n">01</span>ご相談</div>
               <p>InstagramのDMよりご連絡ください。残したい木のこと、描きたいモチーフや飾る場所、大きさのイメージなど、まだ決まっていない段階でも構いません。</p>
             </li>
             <li>
-              <div class="step"><span class="n">02</span>木とモチーフの相談</div>
+              <div class="step" data-en="&lt;span class=&quot;n&quot;&gt;02&lt;/span&gt;Discussing the wood and motif"><span class="n">02</span>木とモチーフの相談</div>
               <p>ご希望をうかがいながら、使う木とモチーフについてご相談します。木目や節の出方は一枚ごとに異なるため、その木だからこそ生まれる画面を一緒に考えます。</p>
             </li>
             <li>
-              <div class="step"><span class="n">03</span>制作</div>
+              <div class="step" data-en="&lt;span class=&quot;n&quot;&gt;03&lt;/span&gt;Production"><span class="n">03</span>制作</div>
               <p>木を洗い、加工し、表面を整えてから描きます。一枚の木と向き合い、絵と木目が調和する一点に仕上げます。</p>
             </li>
             <li>
-              <div class="step"><span class="n">04</span>納品</div>
+              <div class="step" data-en="&lt;span class=&quot;n&quot;&gt;04&lt;/span&gt;Delivery"><span class="n">04</span>納品</div>
               <p>完成した作品をお届けします。お渡しの方法など詳細は、ご相談の際にご案内いたします。</p>
             </li>
           </ol>
-          <div class="order-cta rv">
-            <a class="primary" href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener">InstagramのDMで相談する ↗</a>
-            <a href="https://beinglate.stores.jp" target="_blank" rel="noopener">STORES「Kento Takeda」↗</a>
+          <div class="cta-row rv" style="margin-top:clamp(30px,4vw,44px);">
+            <a class="btn btn-solid" href="https://ig.me/m/kento_takeda_" target="_blank" rel="noopener" data-en="Enquire about a Commission (Instagram DM)">制作・オーダーの相談（Instagram DM）</a>
+            <a class="btn btn-line" href="https://beinglate.stores.jp" target="_blank" rel="noopener" data-en="View the Online Store ↗">オンラインストアを見る ↗</a>
           </div>
         </div>
       </section>
@@ -673,7 +776,7 @@
               </div>
               <div class="exh-body">
                 <p class="t">ロッポンマツカルチャーサーキット — 酒喫茶「白昼夢」展示</p>
-                <p class="m">酒喫茶「白昼夢」（福岡市・六本松）<br />夜・宇宙・食をテーマにした作品を展示し、一部を販売。2027年カレンダーも販売しました。</p>
+                <p class="m" data-en="Sake Café “Hakuchumu” (Ropponmatsu, Fukuoka City)&lt;br /&gt;Works on the themes of night, the cosmos and food were exhibited, with some available for purchase. The 2027 calendar was also sold.">酒喫茶「白昼夢」（福岡市・六本松）<br />夜・宇宙・食をテーマにした作品を展示し、一部を販売。2027年カレンダーも販売しました。</p>
               </div>
             </div>
             <div class="exh-row">
@@ -684,10 +787,10 @@
               </div>
               <div class="exh-body">
                 <p class="t">Colive Fukuoka 2026</p>
-                <p class="m">屋外ライブペイントに参加しました。</p>
+                <p class="m" data-en="Took part in outdoor live painting.">屋外ライブペイントに参加しました。</p>
               </div>
             </div>
-            <div class="exh-row">
+            <div class="exh-row has-thumb">
               <div class="exh-when">
                 <div class="y">2026</div>
                 <div class="d">JUL 7 — JUL 20</div>
@@ -695,10 +798,11 @@
               </div>
               <div class="exh-body">
                 <p class="t">「Kento Takeda Solo Exhibition」</p>
-                <p class="m">旧福岡県公会堂貴賓館（福岡、国の重要文化財）<br />2回目の個展。約50〜60点を展示し、在廊中には《博多祇園山笠 二〇二六 中洲流》をライブ制作しました。</p>
+                <p class="m" data-en="Former Fukuoka Prefectural Public Hall Kihin-kan (Fukuoka; national Important Cultural Property)&lt;br /&gt;His second solo exhibition. About 50–60 works were shown, and 《博多祇園山笠 二〇二六 中洲流》 was created live during the exhibition.">旧福岡県公会堂貴賓館（福岡、国の重要文化財）<br />2回目の個展。約50〜60点を展示し、在廊中には《博多祇園山笠 二〇二六 中洲流》をライブ制作しました。</p>
               </div>
+              <div class="exh-thumb"><img src="images/scene-kihinkan.jpg" alt="旧福岡県公会堂貴賓館での個展の様子" loading="lazy" /></div>
             </div>
-            <div class="exh-row">
+            <div class="exh-row has-thumb">
               <div class="exh-when">
                 <div class="y">2026</div>
                 <div class="d">MAY 5 — MAY 10</div>
@@ -706,8 +810,9 @@
               </div>
               <div class="exh-body">
                 <p class="t">「木の循環 / cycle」 — 初個展</p>
-                <p class="m">Artist Cafe Fukuoka（福岡）<br />木材画の初個展。約80点を展示し、5日間で574名が来場しました。</p>
+                <p class="m" data-en="Artist Cafe Fukuoka (Fukuoka)&lt;br /&gt;His first solo exhibition of wood paintings. About 80 works were shown, with 574 visitors over five days.">Artist Cafe Fukuoka（福岡）<br />木材画の初個展。約80点を展示し、5日間で574名が来場しました。</p>
               </div>
+              <div class="exh-thumb"><img src="images/scene-cycle.jpg" alt="初個展「木の循環 / cycle」の会場の様子" loading="lazy" /></div>
             </div>
             <div class="exh-row">
               <div class="exh-when">
@@ -717,7 +822,7 @@
               </div>
               <div class="exh-body">
                 <p class="t">DARUMA COFFEE 常設展示</p>
-                <p class="m">DARUMA COFFEE（福岡市中央区六本松）<br />作品を常設展示・販売しています。《富士山（朝）》をはじめ、《BONSAI》《Opening-Fuji》などを展示しました。</p>
+                <p class="m" data-en="DARUMA COFFEE (Ropponmatsu, Chuo Ward, Fukuoka City)&lt;br /&gt;Works are on permanent display and available for purchase. Exhibited works have included 《富士山（朝）》, 《BONSAI》 and 《Opening-Fuji》.">DARUMA COFFEE（福岡市中央区六本松）<br />作品を常設展示・販売しています。《富士山（朝）》をはじめ、《BONSAI》《Opening-Fuji》などを展示しました。</p>
               </div>
             </div>
           </div>
@@ -737,28 +842,28 @@
               <span class="d">2026.12</span>
               <div>
                 <div class="h">ポッドキャスト『年輪』の配信を開始します</div>
-                <p class="b">木材画の活動1周年を迎える2026年12月より、ポッドキャスト『年輪』の配信を開始します。制作の裏側や、作品に込めた思いをお届けします。</p>
+                <p class="b" data-en="From December 2026, marking the first anniversary of his wood-painting practice, the podcast 『年輪』 will begin streaming. It will share behind-the-scenes stories of production and the thoughts behind the works.">木材画の活動1周年を迎える2026年12月より、ポッドキャスト『年輪』の配信を開始します。制作の裏側や、作品に込めた思いをお届けします。</p>
               </div>
             </li>
             <li>
               <span class="d">2026.11</span>
               <div>
                 <div class="h">2027年カレンダーを販売中です</div>
-                <p class="b">木材画の作品を収めた2027年カレンダーを、STORES「Kento Takeda」にて販売しています。詳細は<a href="https://beinglate.stores.jp" target="_blank" rel="noopener">STORES</a>をご覧ください。</p>
+                <p class="b" data-en="A 2027 calendar featuring the wood paintings is on sale at STORES “Kento Takeda.” For details, see &lt;a href=&quot;https://beinglate.stores.jp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;STORES&lt;/a&gt;.">木材画の作品を収めた2027年カレンダーを、STORES「Kento Takeda」にて販売しています。詳細は<a href="https://beinglate.stores.jp" target="_blank" rel="noopener">STORES</a>をご覧ください。</p>
               </div>
             </li>
             <li>
               <span class="d">2026.07</span>
               <div>
                 <div class="h">個展「Kento Takeda Solo Exhibition」を開催しました</div>
-                <p class="b">2026年7月7日から20日まで、旧福岡県公会堂貴賓館（国の重要文化財）にて2回目の個展を開催しました。約50〜60点を展示しました。</p>
+                <p class="b" data-en="From July 7 to 20, 2026, his second solo exhibition was held at the Former Fukuoka Prefectural Public Hall Kihin-kan (a national Important Cultural Property). About 50–60 works were exhibited.">2026年7月7日から20日まで、旧福岡県公会堂貴賓館（国の重要文化財）にて2回目の個展を開催しました。約50〜60点を展示しました。</p>
               </div>
             </li>
             <li>
               <span class="d">2026.05</span>
               <div>
                 <div class="h">初個展「木の循環 / cycle」を開催しました</div>
-                <p class="b">2026年5月5日から10日まで、Artist Cafe Fukuokaにて初個展「木の循環 / cycle」を開催しました。約80点を展示し、5日間で574名の方にご来場いただきました。ありがとうございました。</p>
+                <p class="b" data-en="From May 5 to 10, 2026, his first solo exhibition, “Cycle,” was held at Artist Cafe Fukuoka. About 80 works were exhibited and 574 people visited. Thank you very much.">2026年5月5日から10日まで、Artist Cafe Fukuokaにて初個展「木の循環 / cycle」を開催しました。約80点を展示し、5日間で574名の方にご来場いただきました。ありがとうございました。</p>
               </div>
             </li>
           </ul>
@@ -774,8 +879,8 @@
             <span class="sec-rule"></span>
           </div>
           <div class="contact-in rv">
-            <p class="lead">作品のご購入・オーダーのご相談は、<br />下記のリンク先よりお気軽にご連絡ください。</p>
-            <p class="sub">作品はすべて一点物です。依頼の流れについては「<a href="#order">Order／依頼について</a>」をご覧ください。<br />日々の制作の様子はInstagramとnoteにてご覧いただけます。</p>
+            <p class="lead" data-en="For purchases and commission enquiries,&lt;br /&gt;please feel free to contact us via the links below.">作品のご購入・オーダーのご相談は、<br />下記のリンク先よりお気軽にご連絡ください。</p>
+            <p class="sub" data-en="Every work is one of a kind. For how commissions proceed, see &lt;a href=&quot;#order&quot;&gt;Order&lt;/a&gt;.&lt;br /&gt;Daily production can be seen on Instagram and note.">作品はすべて一点物です。依頼の流れについては「<a href="#order">Order／依頼について</a>」をご覧ください。<br />日々の制作の様子はInstagramとnoteにてご覧いただけます。</p>
             <div class="contact-links">
               <a href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener">
                 <span class="k">Instagram</span>
@@ -798,6 +903,41 @@
                 <span class="arr">↗</span>
               </a>
             </div>
+          <div class="cta-row rv" style="justify-content:center;margin:6px 0 8px;">
+            <a class="btn btn-solid" href="https://beinglate.stores.jp" target="_blank" rel="noopener" data-en="View the Online Store ↗">オンラインストアを見る ↗</a>
+            <a class="btn btn-line" href="https://ig.me/m/kento_takeda_" target="_blank" rel="noopener" data-en="Enquire about a Commission">制作・オーダーの相談</a>
+          </div>
+          <div class="form-block rv">
+            <p class="form-h" data-en="Contact Form">お問い合わせフォーム</p>
+            <p class="form-note" data-en="For purchases and commission enquiries, you can also reach us through this form. We will reply by email.">作品のご購入・オーダーのご相談は、こちらのフォームからも受け付けています。メールにて返信いたします。</p>
+            <form class="contact-form" action="https://formsubmit.co/kentodoradora@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="ポートフォリオサイトからのお問い合わせ" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="f-field">
+                <label for="cf-name">お名前</label>
+                <input id="cf-name" type="text" name="name" required placeholder="山田 太郎" data-en-ph="Your name" />
+              </div>
+              <div class="f-field">
+                <label for="cf-email">メールアドレス</label>
+                <input id="cf-email" type="email" name="email" required placeholder="you@example.com" />
+              </div>
+              <div class="f-field">
+                <label for="cf-type">用件の種別</label>
+                <select id="cf-type" name="type">
+                  <option>作品の購入について</option>
+                  <option>オーダー制作の相談</option>
+                  <option>展示・取材について</option>
+                  <option>その他</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="cf-message">内容</label>
+                <textarea id="cf-message" name="message" rows="6" required placeholder="ご相談内容をご記入ください" data-en-ph="Write your enquiry here"></textarea>
+              </div>
+              <button class="btn btn-solid form-btn" type="submit" data-en="Send">送信する</button>
+            </form>
+          </div>
           </div>
         </div>
       </section>
@@ -833,13 +973,17 @@
           revealAll();
         }
 
-        /* ---------- works archive ---------- */
-        var WORKS = [{"id": "KT-022", "title": "富士山〜Mt.Fuji〜", "year": "2026", "medium": "Mixed media on wood", "size": "115×116×21mm", "price": "8,700円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": "images/kt-022.jpg", "ig": "https://www.instagram.com/p/DT7VYQ7D2X6/"}, {"id": "KT-027", "title": "富士山 〜初〜", "year": "2025", "medium": "Mixed media on wood", "size": "116×115×20mm", "price": "14,200円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": "images/kt-027.jpg", "ig": "https://www.instagram.com/p/DTciOH8jy9b/"}, {"id": "KT-028", "title": "富士山〜朝日〜", "year": "2025", "medium": "Mixed media on wood", "size": "114×116×20mm", "price": "16,800円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "year": "2026", "medium": "Mixed media on wood", "size": "116×113×19mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "富士山", "img": "images/kt-029.jpg", "ig": "https://www.instagram.com/p/DUSkTt7j66b/"}, {"id": "KT-030", "title": "茶富士", "year": "2026", "medium": "Mixed media on wood", "size": "150×150×23mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-031", "title": "富士山", "year": "2026", "medium": "Mixed media on wood", "size": "206×207×24mm", "price": "32,000円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": "images/kt-031.jpg", "ig": "https://www.instagram.com/p/DaShlaTD7sX/"}, {"id": "KT-033", "title": "Hi Fuji !", "year": "2026", "medium": "Mixed media on wood", "size": "116×116×21mm", "price": "12,400円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-035", "title": "横富士 1", "year": "2026", "medium": "Mixed media on wood", "size": "106×219×20mm", "price": "", "status": "未確認", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-036", "title": "横富士 2", "year": "2026", "medium": "Mixed media on wood", "size": "107×271×21mm", "price": "35,200円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": "images/kt-036.jpg", "ig": "https://www.instagram.com/p/DUVPv_VD2Ix/"}, {"id": "KT-038", "title": "Mt. Fuji 7", "year": "2026", "medium": "Mixed media on wood", "size": "114×113×21mm", "price": "10,200円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-046", "title": "富士山 （朝）", "year": "2026", "medium": "Mixed media on wood", "size": "238×235×22mm", "price": "44,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-047", "title": "赤富士", "year": "2026", "medium": "Mixed media on wood", "size": "294×294×28mm", "price": "31,200円", "status": "在庫", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-048", "title": "Mt.Fuji 8", "year": "2026", "medium": "Mixed media on wood", "size": "240×239×23mm", "price": "55,000円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-049", "title": "Direct", "year": "2026", "medium": "Mixed media on wood", "size": "203×204×22mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "富士山", "img": "images/kt-049.jpg", "ig": "https://www.instagram.com/p/DWoAMT3D1uu/"}, {"id": "KT-057", "title": "Process Fuji", "year": "2026", "medium": "Mixed media on wood", "size": "240×239×28mm", "price": "51,000円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-067", "title": "France Fuji", "year": "2026", "medium": "Mixed media on wood", "size": "114×115×21mm", "price": "15,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-070", "title": "フジサン", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×22mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-071", "title": "Mt.Fuji pink", "year": "2026", "medium": "Mixed media on wood", "size": "114×115×21mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": "images/kt-071.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516315719537930"}, {"id": "KT-072", "title": "Fuji Cube", "year": "2026", "medium": "Mixed media on wood", "size": "118×102×38mm", "price": "17,200円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-076", "title": "LOVE〜赤富士〜", "year": "2026", "medium": "Mixed media on wood", "size": "203×205×24mm", "price": "40,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-078", "title": "Pink Fuji", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×21mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-085", "title": "Opening – Fuji", "year": "2026", "medium": "Mixed media on wood", "size": "201×202×24mm", "price": "38,000円", "status": "展示中", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-088", "title": "Mt.Fuji 9", "year": "2026", "medium": "Mixed media on wood", "size": "523×574×30mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-089", "title": "Fuji Planet", "year": "2026", "medium": "Mixed media on wood", "size": "295×293×26mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-100", "title": "暁と富士山", "year": "2026", "medium": "Mixed media on wood", "size": "194×204×23mm", "price": "31,000円", "status": "展示中", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-101", "title": "Sun＆Fuji", "year": "2026", "medium": "Mixed media on wood", "size": "115×112×21mm", "price": "60,670円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-103", "title": "BLUE FUJI", "year": "2026", "medium": "Mixed media on wood", "size": "187×202×23mm", "price": "28,200円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-104", "title": "BLUE FUJI 0", "year": "2026", "medium": "Mixed media on wood", "size": "114×114×21mm", "price": "22,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "year": "2026", "medium": "Mixed media on wood", "size": "190×200×22mm", "price": "35,700円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-110", "title": "Fujisan", "year": "2026", "medium": "Mixed media on wood", "size": "115×113×21mm", "price": "19,200円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-119", "title": "JAPAN FUJI", "year": "2026", "medium": "Mixed media on wood", "size": "209×204×21mm", "price": "32,800円", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-137", "title": "金色の富士山", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-147", "title": "Egypt 富士", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "15,000円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-152", "title": "逆富士RED", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "7,500円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-153", "title": "Fuji Cube mini", "year": "2026", "medium": "Mixed media on wood", "size": "41×100×16mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "富士山", "img": "images/kt-153.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516312506550818"}, {"id": "KT-155", "title": "フジ｜Tile", "year": "2026", "medium": "Mixed media on Tile", "size": "29×49×5mm", "price": "3,500円", "status": "販売済", "stores": "販売済", "series": "富士山", "img": null, "ig": ""}, {"id": "KT-014", "title": "アジサイ", "year": "2025", "medium": "Mixed media on wood", "size": "115×116×21mm", "price": "10,000円", "status": "販売済", "stores": "販売済", "series": "花", "img": "images/kt-014.jpg", "ig": "https://www.instagram.com/p/DSr9Ucej0Vm/"}, {"id": "KT-015", "title": "ひまわり", "year": "2025", "medium": "Mixed media on wood", "size": "115×103×18mm", "price": "22,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-015.jpg", "ig": "https://www.instagram.com/p/DUseLo7Dwj9/"}, {"id": "KT-016", "title": "チューリップ", "year": "2025", "medium": "Mixed media on wood", "size": "112×115×19mm", "price": "12,000円", "status": "販売済", "stores": "販売済", "series": "花", "img": "images/kt-016.jpg", "ig": "https://www.instagram.com/p/DSPclUXj0D6/"}, {"id": "KT-017", "title": "チューリップ黒", "year": "2025", "medium": "Mixed media on wood", "size": "117×115×19mm", "price": "12,000円", "status": "販売済", "stores": "販売済", "series": "花", "img": null, "ig": ""}, {"id": "KT-018", "title": "TULIP", "year": "2025", "medium": "Mixed media on wood", "size": "104×116×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": "images/kt-018.jpg", "ig": "https://www.instagram.com/p/DSmpnghjwJr/"}, {"id": "KT-019", "title": "彼岸花", "year": "2025", "medium": "Mixed media on wood", "size": "110×117×19mm", "price": "9,200円", "status": "販売済", "stores": "販売済", "series": "花", "img": "images/kt-019.jpg", "ig": "https://www.instagram.com/p/DR4mAYFD_6H/"}, {"id": "KT-020", "title": "薔薇 青", "year": "2025", "medium": "Mixed media on wood", "size": "107×116×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-021", "title": "ハイビスカス", "year": "2025", "medium": "Mixed media on wood", "size": "105×115×19mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "花", "img": "images/kt-021.jpg", "ig": "https://www.instagram.com/p/DR1M2H0jwLg/"}, {"id": "KT-025", "title": "アンスリウム", "year": "2025", "medium": "Mixed media on wood", "size": "103×104×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": "images/kt-025.jpg", "ig": "https://www.instagram.com/p/DTwLIItE1xQ/"}, {"id": "KT-037", "title": "Two Tulips", "year": "2026", "medium": "Mixed media on wood", "size": "205×205×24mm", "price": "10,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-037.jpg", "ig": "https://www.instagram.com/p/DVQWWlHD8ao/"}, {"id": "KT-054", "title": "初個展『cycle』2日目に、みおちゃん（5）がくれた花束", "year": "2026", "medium": "Mixed media on wood", "size": "148×94×19mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "花", "img": "images/kt-054.jpg", "ig": "https://www.instagram.com/p/DYCSb8BD_7B/"}, {"id": "KT-055", "title": "ガーベラonクロマツ", "year": "2026", "medium": "ミクストメディア/クロマツの樹皮", "size": "145×72×21mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-055.jpg", "ig": "https://www.instagram.com/p/DYPGTNKD_yq/"}, {"id": "KT-056", "title": "Gerbera", "year": "2026", "medium": "Mixed media on wood", "size": "231×114×21mm", "price": "30,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-062", "title": "初個展『cycle』1日目にいただいたGreenの花束※久野さんの花", "year": "2026", "medium": "Mixed media on wood", "size": "114×113×22mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-074", "title": "南天", "year": "2026", "medium": "Mixed media on wood", "size": "115×117×20mm", "price": "8,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-074.jpg", "ig": "https://www.instagram.com/p/DYtyQgRj9Bi/"}, {"id": "KT-075", "title": "金木犀", "year": "2026", "medium": "Mixed media on wood", "size": "114×115×22mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-075.jpg", "ig": "https://www.instagram.com/p/DZSPZBEDxlZ/"}, {"id": "KT-080", "title": "スズラン〜Muguet〜", "year": "2026", "medium": "Mixed media on wood", "size": "149×148×21mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-087", "title": "舞鶴公園の花菖蒲", "year": "2026", "medium": "Mixed media on wood", "size": "252×137×14mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": "images/kt-087.jpg", "ig": "https://www.instagram.com/p/DcisQQ8jwAt/"}, {"id": "KT-094", "title": "ピンクの花大", "year": "2026", "medium": "アクリル/木材", "size": "389×295×25mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-095", "title": "Dahlia", "year": "2026", "medium": "Mixed media on wood", "size": "181×115×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-134", "title": "TULIP２", "year": "2026", "medium": "Mixed media on wood", "size": "-", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "花", "img": "images/kt-134.jpg", "ig": "https://www.instagram.com/p/DYUWhnHDyEA/"}, {"id": "KT-141", "title": "彼岸花onクロマツ", "year": "2026", "medium": "Mixed media on クロマツの樹皮", "size": "162×71×24mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-150", "title": "Daylily", "year": "2026", "medium": "Mixed media on wood", "size": "104×103×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "花", "img": null, "ig": ""}, {"id": "KT-154", "title": "アジサイ2", "year": "2026", "medium": "Mixed media on wood", "size": "150×151×21mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "花", "img": "images/kt-154.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037517068734886530"}, {"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "year": "2025", "medium": "Mixed media on wood", "size": "110×115×20mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "仏教", "img": "images/kt-008.jpg", "ig": "https://www.instagram.com/p/DSM_DiGD7Co/"}, {"id": "KT-009", "title": "阿弥陀如来立像", "year": "2025", "medium": "Mixed media on wood", "size": "115×219×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "仏教", "img": "images/kt-009.jpg", "ig": "https://www.instagram.com/p/DSwwrRajzre/"}, {"id": "KT-010", "title": "蓮", "year": "2025", "medium": "Mixed media on wood", "size": "107×116×20mm", "price": "", "status": "展示中", "stores": "未掲載", "series": "仏教", "img": "images/kt-010.jpg", "ig": "https://www.instagram.com/p/DSCmOgCDxwF/"}, {"id": "KT-011", "title": "蓮（on canvas）", "year": "2025", "medium": "Mixed media on canvas", "size": "333×242×16mm（F4）", "price": "", "status": "在庫", "stores": "未掲載", "series": "仏教", "img": null, "ig": ""}, {"id": "KT-077", "title": "Lotus Box", "year": "2026", "medium": "Mixed media on wood", "size": "129×125×26mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "仏教", "img": "images/kt-077.jpg", "ig": "https://www.instagram.com/p/DZH3Ownj8IJ/"}, {"id": "KT-082", "title": "Lotus at Fukuoka Castle", "year": "2026", "medium": "Mixed media on wood", "size": "115×176×18mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "仏教", "img": null, "ig": ""}, {"id": "KT-123", "title": "薬師如来坐像 — 福岡市美術館", "year": "2026", "medium": "Mixed media on wood", "size": "115×114×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "仏教", "img": null, "ig": ""}, {"id": "KT-156", "title": "ハス｜Tile", "year": "2026", "medium": "Mixed media on Tile", "size": "", "price": "3,500円", "status": "在庫", "stores": "掲載中", "series": "仏教", "img": null, "ig": ""}, {"id": "KT-090", "title": "大濠公園浮見堂", "year": "2026", "medium": "Acrylic, mixed media on wood", "size": "114×114×22mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "大濠公園", "img": null, "ig": ""}, {"id": "KT-091", "title": "大濠", "year": "2026", "medium": "アクリル/木材", "size": "808×809×26mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "大濠公園", "img": "images/kt-091.jpg", "ig": "https://www.instagram.com/p/DdymNjnDz85/"}, {"id": "KT-096", "title": "OHORI 柳", "year": "2026", "medium": "Mixed media on wood", "size": "104×102×20mm", "price": "24,000円", "status": "展示中", "stores": "未掲載", "series": "大濠公園", "img": "images/kt-096.jpg", "ig": "https://www.instagram.com/p/DbLQphvj8lV/"}, {"id": "KT-120", "title": "大濠公園の木", "year": "2026", "medium": "Mixed media on wood", "size": "116×250×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "大濠公園", "img": null, "ig": ""}, {"id": "KT-122", "title": "筑前福岡 大濠之図", "year": "2026", "medium": "Mixed media on wood", "size": "146×147×11mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "大濠公園", "img": null, "ig": ""}, {"id": "KT-124", "title": "大濠公園 茶村橋", "year": "2026", "medium": "Mixed media on wood", "size": "113×234×20mm", "price": "", "status": "展示中", "stores": "未掲載", "series": "大濠公園", "img": "images/kt-124.jpg", "ig": "https://www.instagram.com/p/DfRvxNXD7gU/"}, {"id": "KT-143", "title": "Ohori at Night.", "year": "2026", "medium": "Mixed media on wood", "size": "115×111×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "大濠公園", "img": "images/kt-143.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516314486471808"}, {"id": "KT-145", "title": "Ohori at Night2", "year": "2026", "medium": "Mixed media on wood", "size": "115×112×20mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "大濠公園", "img": null, "ig": ""}, {"id": "KT-002", "title": "JOMON", "year": "2025", "medium": "Mixed media on canvas", "size": "273×220×17mm（F3）", "price": "", "status": "在庫", "stores": "未掲載", "series": "縄文土器", "img": "images/kt-002.jpg", "ig": "https://www.instagram.com/p/DSHuhdAD7aT/"}, {"id": "KT-052", "title": "Jomondoki4", "year": "2022", "medium": "油性スプレー/木材", "size": "900×900×9mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "縄文土器", "img": null, "ig": ""}, {"id": "KT-093", "title": "Jomondoki", "year": "2026", "medium": "Mixed media on wood", "size": "614×487×16mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "縄文土器", "img": null, "ig": ""}, {"id": "KT-001", "title": "Red", "year": "2021", "medium": "油彩/木材", "size": "269×269×19mm", "price": "", "status": "在庫", "stores": "未確認", "series": "その他", "img": "images/kt-001.jpg", "ig": "https://www.instagram.com/p/DSUn5h3DzJi/"}, {"id": "KT-003", "title": "COMING SUN", "year": "2025", "medium": "Mixed media, crayon on wood", "size": "107×115×19mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-004", "title": "玄界灘", "year": "2025", "medium": "Mixed media on wood", "size": "116×113×23mm", "price": "9,000円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-004.jpg", "ig": "https://www.instagram.com/p/DR9XFrQDzMl/"}, {"id": "KT-005", "title": "JAPAN", "year": "2025", "medium": "Mixed media on wood", "size": "111×116×20mm", "price": "8,000円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": "images/kt-005.jpg", "ig": "https://www.instagram.com/p/DR60BCcD4dA/"}, {"id": "KT-006", "title": "ゴールデンレトリバー2", "year": "2025", "medium": "Mixed media on wood", "size": "108×116×19mm", "price": "9,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-006.jpg", "ig": "https://www.instagram.com/p/DRwQ-Ioj8dZ/"}, {"id": "KT-007", "title": "ゴールデンレトリバー", "year": "2025", "medium": "Mixed media on wood", "size": "108×115×19mm", "price": "8,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-007.jpg", "ig": "https://www.instagram.com/p/DRy7lg-D23g/"}, {"id": "KT-012", "title": "コーヒー coffee", "year": "2026", "medium": "Mixed media on wood", "size": "114×115×21mm", "price": "14,400円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-012.jpg", "ig": "https://www.instagram.com/p/DUAPCZrj-Jq/"}, {"id": "KT-013", "title": "cafe time", "year": "2026", "medium": "Mixed media on wood", "size": "112×115×20mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "その他", "img": "images/kt-013.jpg", "ig": "https://www.instagram.com/p/DUKy3hxDy72/"}, {"id": "KT-023", "title": "mountain", "year": "2025", "medium": "Mixed media on wood", "size": "116×116×21mm", "price": "16,200円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-024", "title": "Apple", "year": "2025", "medium": "Mixed media on wood", "size": "115×116×22mm", "price": "9,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-024.jpg", "ig": "https://www.instagram.com/p/DTt-DrBj2Fj/"}, {"id": "KT-026", "title": "good morning", "year": "2025", "medium": "Mixed media on wood", "size": "109×105×20mm", "price": "8,700円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-026.jpg", "ig": "https://www.instagram.com/p/DTSJiFKD9h9/"}, {"id": "KT-032", "title": "LOVE〜…I guess〜", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×20mm", "price": "16,400円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-032.jpg", "ig": "https://www.instagram.com/p/DUIkwTtj38Y/"}, {"id": "KT-034", "title": "リンゴワールド", "year": "2026", "medium": "Mixed media on wood", "size": "115×114×21mm", "price": "12,800円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-034.jpg", "ig": "https://www.instagram.com/p/DUQIqJcj_75/"}, {"id": "KT-039", "title": "月夜", "year": "2026", "medium": "Mixed media on wood", "size": "116×114×23mm", "price": "18,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-039.jpg", "ig": "https://www.instagram.com/p/DVgDUvqD5jc/"}, {"id": "KT-040", "title": "COTO", "year": "2026", "medium": "Mixed media on wood", "size": "206×206×25mm", "price": "30,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-040.jpg", "ig": "https://www.instagram.com/p/DU0FJoxj8dD/"}, {"id": "KT-041", "title": "PACHIRA", "year": "2026", "medium": "Mixed media on wood", "size": "152×152×22mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": "images/kt-041.jpg", "ig": "https://www.instagram.com/p/DV5rcUaj7uq/"}, {"id": "KT-042", "title": "DARUMA COFFEE", "year": "2026", "medium": "Mixed media on wood", "size": "149×147×20mm", "price": "15,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-042.jpg", "ig": "https://www.instagram.com/p/DVngrgtD0ES/"}, {"id": "KT-043", "title": "日之出", "year": "2026", "medium": "Mixed media on wood", "size": "109×107×30mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-043.jpg", "ig": "https://www.instagram.com/p/DVxw1KXj2EH/"}, {"id": "KT-044", "title": "CALL COFFEE", "year": "2026", "medium": "Mixed media on wood", "size": "118×116×24mm", "price": "22,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-044.jpg", "ig": "https://www.instagram.com/p/DV-wl34j_OT/"}, {"id": "KT-045", "title": "馬", "year": "2026", "medium": "Mixed media on wood", "size": "113×115×21mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-045.jpg", "ig": "https://www.instagram.com/p/DWJOKGPD1Gc/"}, {"id": "KT-050", "title": "JAPAN 2", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×21mm", "price": "22,000円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-051", "title": "余白の記憶", "year": "2026", "medium": "Mixed media on wood", "size": "3", "price": "", "status": "在庫", "stores": "掲載中", "series": "その他", "img": "images/kt-051.jpg", "ig": "https://www.instagram.com/p/DW563UoD8RC/"}, {"id": "KT-053", "title": "青蝶", "year": "2026", "medium": "Mixed media on wood", "size": "114×116×21mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-053.jpg", "ig": "https://www.instagram.com/p/DXZKmQbj503/"}, {"id": "KT-058", "title": "Stay Gold", "year": "2026", "medium": "Mixed media on wood", "size": "179×186×24mm", "price": "38,200円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-059", "title": "ゴールデンレトリバー3", "year": "2026", "medium": "Mixed media on wood", "size": "110×110×28mm", "price": "23,100円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-060", "title": "アイムハッピー", "year": "2026", "medium": "Mixed media on wood", "size": "150×150×20mm", "price": "33,000円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-061", "title": "ゴールデンレトリバー4", "year": "2026", "medium": "Mixed media on wood", "size": "115×116×21mm", "price": "", "status": "未確認", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-063", "title": "guitar", "year": "2026", "medium": "Mixed media on wood", "size": "270×140×22mm", "price": "50,200円", "status": "展示中", "stores": "掲載中", "series": "その他", "img": "images/kt-063.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516312498322209"}, {"id": "KT-065", "title": "Spritz", "year": "2026", "medium": "Mixed media on wood", "size": "187×200×23mm", "price": "37,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-065.jpg", "ig": "https://www.instagram.com/p/DYmOxiZD-5r/"}, {"id": "KT-066", "title": "LOVE〜…I guess〜2", "year": "2026", "medium": "Mixed media on wood", "size": "114×113×21mm", "price": "25,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-068", "title": "Direct2", "year": "2026", "medium": "Mixed media on wood", "size": "200×201×22mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-069", "title": "六弦琴之図", "year": "2026", "medium": "Mixed media on wood", "size": "220×115×20mm", "price": "31,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-069.jpg", "ig": "https://www.instagram.com/stories/highlights/17915018667273505/?story_media_id=3949522608819489239"}, {"id": "KT-073", "title": "Red block", "year": "2026", "medium": "Mixed media on wood", "size": "89×200×40mm", "price": "25,000円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-079", "title": "ベア", "year": "2026", "medium": "Mixed media on wood", "size": "115×114×21mm", "price": "15,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-079.jpg", "ig": "https://www.instagram.com/p/DY_wyu4j2mp/"}, {"id": "KT-081", "title": "suwaro", "year": "2026", "medium": "Mixed media on wood", "size": "115×220×22mm", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-081.jpg", "ig": "https://www.instagram.com/p/DZUsJ3qDw90/"}, {"id": "KT-083", "title": "guitar head", "year": "2026", "medium": "Mixed media on wood", "size": "160×70×5mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": "images/kt-083.jpg", "ig": "https://www.instagram.com/p/DZcRIw2j_Y0/"}, {"id": "KT-084", "title": "BONSAI", "year": "2026", "medium": "Mixed media on wood", "size": "116×113×21mm", "price": "24,000円", "status": "展示中", "stores": "未掲載", "series": "その他", "img": "images/kt-084.jpg", "ig": "https://www.instagram.com/p/DaFT2XTj74u/"}, {"id": "KT-086", "title": "COCO", "year": "2026", "medium": "Mixed media on wood", "size": "200×203×23mm", "price": "31,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-092", "title": "博多祇園山笠 二〇二六 中州流", "year": "2026", "medium": "Mixed media on wood", "size": "300×180×10mm", "price": "", "status": "展示中", "stores": "未掲載", "series": "その他", "img": "images/kt-092.jpg", "ig": "https://www.instagram.com/reel/DaulzhJPEtp/"}, {"id": "KT-097", "title": "福岡タワー", "year": "2026", "medium": "Mixed media on wood", "size": "109×79×28mm", "price": "19,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-097.jpg", "ig": "https://www.instagram.com/p/DbdOsAbjyQe/"}, {"id": "KT-098", "title": "FUKUOKA KEN", "year": "2026", "medium": "Mixed media on wood", "size": "114×94×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-099", "title": "EARTH", "year": "2026", "medium": "Mixed media on wood", "size": "116×113×21mm", "price": "22,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-102", "title": "ハートワールド", "year": "2026", "medium": "Mixed media on wood", "size": "114×114×21mm", "price": "18,500円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-105", "title": "moon", "year": "2026", "medium": "Mixed media on wood", "size": "113×113×21mm", "price": "22,400円", "status": "展示中", "stores": "掲載中", "series": "その他", "img": "images/kt-105.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037523561597840587"}, {"id": "KT-107", "title": "Swim", "year": "2026", "medium": "Mixed media on wood", "size": "114×114×21mm", "price": "22,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-107.jpg", "ig": "https://www.instagram.com/p/DbiJ6ghj1kN/"}, {"id": "KT-108", "title": "BONSAI 2", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×21mm", "price": "22,400円", "status": "販売済", "stores": "販売済", "series": "その他", "img": null, "ig": ""}, {"id": "KT-109", "title": "Glenfiddich", "year": "2026", "medium": "Mixed media on wood", "size": "270×113×21mm", "price": "38,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-109.jpg", "ig": "https://www.instagram.com/p/DcGVVRRj7T3/"}, {"id": "KT-111", "title": "ザクロ〜Pomegranate〜", "year": "2026", "medium": "Mixed media on wood", "size": "114×112×20mm", "price": "31,000円", "status": "展示中", "stores": "未掲載", "series": "その他", "img": "images/kt-111.jpg", "ig": "https://www.instagram.com/p/DbvGyE1jweU/"}, {"id": "KT-112", "title": "In the cycle.EARTH", "year": "2026", "medium": "Mixed media on wood", "size": "116×115×21mm", "price": "22,400円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": "images/kt-112.jpg", "ig": "https://www.instagram.com/p/DfHaVV9D_Wt/"}, {"id": "KT-113", "title": "FUKUOKA CITY", "year": "2026", "medium": "Mixed media on wood", "size": "116×114×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-114", "title": "Within You Without You", "year": "2026", "medium": "Mixed media on wood", "size": "305×305×20mm", "price": "", "status": "展示中", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-115", "title": "NO REASON NEEDED", "year": "2026", "medium": "Mixed media on wood", "size": "181×115×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-116", "title": "No reason needed.", "year": "2026", "medium": "Acrylic, pencil, stickers, nails, wood", "size": "136×211×44mm", "price": "", "status": "非売品", "stores": "未掲載", "series": "その他", "img": "images/kt-116.jpg", "ig": "https://www.instagram.com/p/Dd3rWgXDykK/"}, {"id": "KT-117", "title": "celebrate", "year": "2026", "medium": "Mixed media on wood", "size": "114×180×20mm", "price": "25,200円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-118", "title": "EARTH", "year": "2026", "medium": "Mixed media on wood", "size": "168×167×22mm", "price": "35,400円", "status": "展示中", "stores": "掲載中", "series": "その他", "img": "images/kt-118.jpg", "ig": "https://www.instagram.com/p/DgH4nU6IOwA/"}, {"id": "KT-121", "title": "kurumi&sora", "year": "2026", "medium": "Mixed media on wood", "size": "115×111×21mm", "price": "42,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": "images/kt-121.jpg", "ig": "https://www.instagram.com/p/De8YplUD9vn/"}, {"id": "KT-125", "title": "白昼夢", "year": "2026", "medium": "Mixed media on wood", "size": "54×110×39mm", "price": "", "status": "展示中", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-126", "title": "woody", "year": "2026", "medium": "Mixed media on wood", "size": "115×112×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-127", "title": "くらげ", "year": "2026", "medium": "Mixed media on wood", "size": "221×115×21mm", "price": "30,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-128", "title": "長崎県〜青島〜", "year": "2026", "medium": "Mixed media on wood", "size": "67×178×24mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": "images/kt-128.jpg", "ig": "https://www.instagram.com/p/DehEnjbDxq_/"}, {"id": "KT-129", "title": "走馬灯", "year": "2026", "medium": "Mixed media on wood", "size": "115×114×21mm", "price": "19,200円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-130", "title": "Imagination", "year": "2026", "medium": "Acrylic,Oil Pastel on Wood", "size": "114×113×20mm", "price": "19,800円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-131", "title": "moon 2", "year": "2026", "medium": "Mixed media on wood", "size": "202×204×22mm", "price": "28,200円", "status": "販売済", "stores": "販売済", "series": "その他", "img": "images/kt-131.jpg", "ig": "https://www.instagram.com/stories/highlights/17915018667273505/?story_media_id=4034986268059149443"}, {"id": "KT-132", "title": "BOATS", "year": "2026", "medium": "Mixed media on wood", "size": "115×114×21mm", "price": "", "status": "在庫", "stores": "掲載中", "series": "その他", "img": "images/kt-132.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516313311902486"}, {"id": "KT-133", "title": "momo", "year": "2026", "medium": "Mixed media on wood", "size": "115×109×20mm", "price": "17,400円", "status": "展示中", "stores": "掲載中", "series": "その他", "img": "images/kt-133.jpg", "ig": "https://www.instagram.com/stories/highlights/18086257591896031/?story_media_id=4037516312884264804"}, {"id": "KT-135", "title": "雪", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "20,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-136", "title": "BLUE EARTH", "year": "2026", "medium": "Mixed media on wood", "size": "188×189×23mm", "price": "30,000円", "status": "販売済", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-138", "title": "原田Pの愛犬", "year": "2026", "medium": "Mixed media on wood", "size": "114×111×20mm", "price": "", "status": "", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-139", "title": "あたいげんゆず", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "", "status": "", "stores": "", "series": "その他", "img": null, "ig": ""}, {"id": "KT-140", "title": "travel", "year": "2026", "medium": "Mixed media on wood", "size": "", "price": "11,800円", "status": "展示中", "stores": "未掲載", "series": "その他", "img": "images/kt-140.jpg", "ig": "https://www.instagram.com/stories/highlights/17915018667273505/?story_media_id=4032360986282379660"}, {"id": "KT-142", "title": "2027年カレンダー", "year": "2026", "medium": "カレンダー", "size": "", "price": "2,000円", "status": "在庫", "stores": "掲載中", "series": "その他", "img": null, "ig": ""}, {"id": "KT-144", "title": "リンゴ〜Apple〜", "year": "2026", "medium": "Mixed media on wood", "size": "115×110×21mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-146", "title": "発酵studio", "year": "2026", "medium": "Mixed media on wood", "size": "112×106×46mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": "images/kt-146.jpg", "ig": "https://www.instagram.com/reel/Dfj90MyPyHr/"}, {"id": "KT-148", "title": "ショートケーキ", "year": "2026", "medium": "Mixed media on wood", "size": "115×115×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-149", "title": "BONSAI 3", "year": "2026", "medium": "Mixed media on wood", "size": "132×133×28mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}, {"id": "KT-151", "title": "敵国降伏〜筥崎宮〜", "year": "2026", "medium": "Mixed media on wood", "size": "165×115×20mm", "price": "", "status": "在庫", "stores": "未掲載", "series": "その他", "img": null, "ig": ""}];
+        /* ---------- language state ---------- */
+        var LANG = "ja";
+        var SERIES_EN = { "すべて": "All", "富士山": "Mt. Fuji", "花": "Flowers", "仏教": "Buddhism", "大濠公園": "Ohori Park", "縄文土器": "Jomon Pottery", "その他": "Other" };
+        function seriesLabel(s) { return LANG === "en" ? (SERIES_EN[s] || s) : s; }
+
+        /* ---------- works grid (works with images only) ---------- */
+        var WORKS = [{"id": "KT-022", "title": "富士山〜Mt.Fuji〜", "series": "富士山", "img": "images/kt-022.jpg"}, {"id": "KT-027", "title": "富士山 〜初〜", "series": "富士山", "img": "images/kt-027.jpg"}, {"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "series": "富士山", "img": "images/kt-029.jpg"}, {"id": "KT-031", "title": "富士山", "series": "富士山", "img": "images/kt-031.jpg"}, {"id": "KT-036", "title": "横富士 2", "series": "富士山", "img": "images/kt-036.jpg"}, {"id": "KT-038", "title": "Mt. Fuji 7", "series": "富士山", "img": "images/kt-038.jpg"}, {"id": "KT-049", "title": "Direct", "series": "富士山", "img": "images/kt-049.jpg"}, {"id": "KT-071", "title": "Mt.Fuji pink", "series": "富士山", "img": "images/kt-071.jpg"}, {"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "series": "富士山", "img": "images/kt-106.jpg"}, {"id": "KT-153", "title": "Fuji Cube mini", "series": "富士山", "img": "images/kt-153.jpg"}, {"id": "KT-014", "title": "アジサイ", "series": "花", "img": "images/kt-014.jpg"}, {"id": "KT-015", "title": "ひまわり", "series": "花", "img": "images/kt-015.jpg"}, {"id": "KT-016", "title": "チューリップ", "series": "花", "img": "images/kt-016.jpg"}, {"id": "KT-017", "title": "チューリップ黒", "series": "花", "img": "images/kt-017.jpg"}, {"id": "KT-018", "title": "TULIP", "series": "花", "img": "images/kt-018.jpg"}, {"id": "KT-019", "title": "彼岸花", "series": "花", "img": "images/kt-019.jpg"}, {"id": "KT-021", "title": "ハイビスカス", "series": "花", "img": "images/kt-021.jpg"}, {"id": "KT-025", "title": "アンスリウム", "series": "花", "img": "images/kt-025.jpg"}, {"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg"}, {"id": "KT-054", "title": "初個展『cycle』2日目に、みおちゃん（5）がくれた花束", "series": "花", "img": "images/kt-054.jpg"}, {"id": "KT-055", "title": "ガーベラonクロマツ", "series": "花", "img": "images/kt-055.jpg"}, {"id": "KT-074", "title": "南天", "series": "花", "img": "images/kt-074.jpg"}, {"id": "KT-075", "title": "金木犀", "series": "花", "img": "images/kt-075.jpg"}, {"id": "KT-087", "title": "舞鶴公園の花菖蒲", "series": "花", "img": "images/kt-087.jpg"}, {"id": "KT-134", "title": "TULIP２", "series": "花", "img": "images/kt-134.jpg"}, {"id": "KT-154", "title": "アジサイ2", "series": "花", "img": "images/kt-154.jpg"}, {"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg"}, {"id": "KT-009", "title": "阿弥陀如来立像", "series": "仏教", "img": "images/kt-009.jpg"}, {"id": "KT-010", "title": "蓮", "series": "仏教", "img": "images/kt-010.jpg"}, {"id": "KT-077", "title": "Lotus Box", "series": "仏教", "img": "images/kt-077.jpg"}, {"id": "KT-091", "title": "大濠", "series": "大濠公園", "img": "images/kt-091.jpg"}, {"id": "KT-096", "title": "OHORI 柳", "series": "大濠公園", "img": "images/kt-096.jpg"}, {"id": "KT-124", "title": "大濠公園 茶村橋", "series": "大濠公園", "img": "images/kt-124.jpg"}, {"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/kt-143.jpg"}, {"id": "KT-002", "title": "JOMON", "series": "縄文土器", "img": "images/kt-002.jpg"}, {"id": "KT-001", "title": "Red", "series": "その他", "img": "images/kt-001.jpg"}, {"id": "KT-004", "title": "玄界灘", "series": "その他", "img": "images/kt-004.jpg"}, {"id": "KT-005", "title": "JAPAN", "series": "その他", "img": "images/kt-005.jpg"}, {"id": "KT-006", "title": "ゴールデンレトリバー2", "series": "その他", "img": "images/kt-006.jpg"}, {"id": "KT-007", "title": "ゴールデンレトリバー", "series": "その他", "img": "images/kt-007.jpg"}, {"id": "KT-012", "title": "コーヒー coffee", "series": "その他", "img": "images/kt-012.jpg"}, {"id": "KT-013", "title": "cafe time", "series": "その他", "img": "images/kt-013.jpg"}, {"id": "KT-024", "title": "Apple", "series": "その他", "img": "images/kt-024.jpg"}, {"id": "KT-026", "title": "good morning", "series": "その他", "img": "images/kt-026.jpg"}, {"id": "KT-032", "title": "LOVE〜…I guess〜", "series": "その他", "img": "images/kt-032.jpg"}, {"id": "KT-034", "title": "リンゴワールド", "series": "その他", "img": "images/kt-034.jpg"}, {"id": "KT-039", "title": "月夜", "series": "その他", "img": "images/kt-039.jpg"}, {"id": "KT-040", "title": "COTO", "series": "その他", "img": "images/kt-040.jpg"}, {"id": "KT-041", "title": "PACHIRA", "series": "その他", "img": "images/kt-041.jpg"}, {"id": "KT-042", "title": "DARUMA COFFEE", "series": "その他", "img": "images/kt-042.jpg"}, {"id": "KT-043", "title": "日之出", "series": "その他", "img": "images/kt-043.jpg"}, {"id": "KT-044", "title": "CALL COFFEE", "series": "その他", "img": "images/kt-044.jpg"}, {"id": "KT-045", "title": "馬", "series": "その他", "img": "images/kt-045.jpg"}, {"id": "KT-050", "title": "JAPAN 2", "series": "その他", "img": "images/kt-050.jpg"}, {"id": "KT-051", "title": "余白の記憶", "series": "その他", "img": "images/kt-051.jpg"}, {"id": "KT-053", "title": "青蝶", "series": "その他", "img": "images/kt-053.jpg"}, {"id": "KT-063", "title": "guitar", "series": "その他", "img": "images/kt-063.jpg"}, {"id": "KT-065", "title": "Spritz", "series": "その他", "img": "images/kt-065.jpg"}, {"id": "KT-069", "title": "六弦琴之図", "series": "その他", "img": "images/kt-069.jpg"}, {"id": "KT-079", "title": "ベア", "series": "その他", "img": "images/kt-079.jpg"}, {"id": "KT-081", "title": "suwaro", "series": "その他", "img": "images/kt-081.jpg"}, {"id": "KT-083", "title": "guitar head", "series": "その他", "img": "images/kt-083.jpg"}, {"id": "KT-084", "title": "BONSAI", "series": "その他", "img": "images/kt-084.jpg"}, {"id": "KT-092", "title": "博多祇園山笠 二〇二六 中州流", "series": "その他", "img": "images/kt-092.jpg"}, {"id": "KT-097", "title": "福岡タワー", "series": "その他", "img": "images/kt-097.jpg"}, {"id": "KT-099", "title": "EARTH", "series": "その他", "img": "images/kt-099.jpg"}, {"id": "KT-105", "title": "moon", "series": "その他", "img": "images/kt-105.jpg"}, {"id": "KT-107", "title": "Swim", "series": "その他", "img": "images/kt-107.jpg"}, {"id": "KT-109", "title": "Glenfiddich", "series": "その他", "img": "images/kt-109.jpg"}, {"id": "KT-111", "title": "ザクロ〜Pomegranate〜", "series": "その他", "img": "images/kt-111.jpg"}, {"id": "KT-112", "title": "In the cycle.EARTH", "series": "その他", "img": "images/kt-112.jpg"}, {"id": "KT-116", "title": "No reason needed.", "series": "その他", "img": "images/kt-116.jpg"}, {"id": "KT-118", "title": "EARTH", "series": "その他", "img": "images/kt-118.jpg"}, {"id": "KT-121", "title": "kurumi&sora", "series": "その他", "img": "images/kt-121.jpg"}, {"id": "KT-128", "title": "長崎県〜青島〜", "series": "その他", "img": "images/kt-128.jpg"}, {"id": "KT-131", "title": "moon 2", "series": "その他", "img": "images/kt-131.jpg"}, {"id": "KT-132", "title": "BOATS", "series": "その他", "img": "images/kt-132.jpg"}, {"id": "KT-133", "title": "momo", "series": "その他", "img": "images/kt-133.jpg"}, {"id": "KT-140", "title": "travel", "series": "その他", "img": "images/kt-140.jpg"}, {"id": "KT-146", "title": "発酵studio", "series": "その他", "img": "images/kt-146.jpg"}];
         var SERIES = ["すべて", "富士山", "花", "仏教", "大濠公園", "縄文土器", "その他"];
         var grid = document.getElementById("works-grid");
         var emptyMsg = document.getElementById("works-empty");
         var filtersEl = document.getElementById("work-filters");
-        var detail = document.getElementById("work-detail");
         var current = "すべて";
 
         function esc(s) {
@@ -847,31 +991,22 @@
             return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
           });
         }
-        function statusLabel(w) {
-          if (w.status === "販売済") return "SOLD";
-          if (w.status === "展示中") return "展示中";
-          if (w.status === "非売品") return "非売品";
-          return "";
-        }
-        function metaLine(w) {
-          var parts = [];
-          if (w.year) parts.push(w.year);
-          if (w.size) parts.push(w.size);
-          return parts.join("　");
-        }
 
-        SERIES.forEach(function (s) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "f-btn" + (s === current ? " on" : "");
-          b.textContent = s;
-          b.addEventListener("click", function () {
-            current = s;
-            filtersEl.querySelectorAll(".f-btn").forEach(function (x) { x.classList.toggle("on", x.textContent === s); });
-            render();
+        function buildFilters() {
+          filtersEl.innerHTML = "";
+          SERIES.forEach(function (s) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "f-btn" + (s === current ? " on" : "");
+            b.textContent = seriesLabel(s);
+            b.addEventListener("click", function () {
+              current = s;
+              buildFilters();
+              render();
+            });
+            filtersEl.appendChild(b);
           });
-          filtersEl.appendChild(b);
-        });
+        }
 
         function render() {
           var list = WORKS.filter(function (w) { return current === "すべて" || w.series === current; });
@@ -879,60 +1014,108 @@
           list.forEach(function (w) {
             var art = document.createElement("article");
             art.className = "work";
-            var st = statusLabel(w);
-            var visual = w.img
-              ? '<img src="' + esc(w.img) + '" alt="木材画《' + esc(w.title) + '》" loading="lazy" />'
-              : '<div class="ph"><span class="t">' + esc(w.title) + '</span><span class="n">IMAGE — NO IMAGE</span></div>';
             art.innerHTML =
-              "<figure>" + visual +
-              (st ? '<span class="work-status">' + esc(st) + "</span>" : "") +
-              '<div class="work-info"><span class="t">' + esc(w.title) + '</span><span class="m">' + esc(metaLine(w)) + "</span></div>" +
-              '<button class="work-open" type="button" aria-label="《' + esc(w.title) + '》の詳細を見る"></button>' +
-              "</figure>" +
-              '<div class="work-cap"><div class="t">' + esc(w.title) + '</div><div class="m">' + esc(metaLine(w)) + "</div></div>";
-            art.querySelector(".work-open").addEventListener("click", function () { openDetail(w); });
+              '<figure><img src="' + esc(w.img) + '" alt="木材画《' + esc(w.title) + '》" loading="lazy" /></figure>' +
+              '<div class="work-cap"><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(seriesLabel(w.series)) + "</div></div>";
             grid.appendChild(art);
           });
           emptyMsg.classList.toggle("show", list.length === 0);
+          var wc = document.getElementById("works-count");
+          if (wc) wc.textContent = WORKS.length;
         }
-
-        function openDetail(w) {
-          document.getElementById("detail-title").textContent = "《" + w.title + "》";
-          var meta = [];
-          if (w.id) meta.push(w.id);
-          if (w.year) meta.push("制作年：" + w.year);
-          if (w.medium) meta.push("技法・素材：" + w.medium);
-          if (w.size) meta.push("サイズ：" + w.size);
-          if (w.series) meta.push("シリーズ：" + w.series);
-          document.getElementById("detail-meta").innerHTML = meta.map(esc).join("<br />");
-          var wrap = document.getElementById("detail-imgwrap");
-          wrap.innerHTML = w.img
-            ? '<img src="' + esc(w.img) + '" alt="木材画《' + esc(w.title) + '》" />'
-            : '<div class="ph" style="aspect-ratio:4/3;background:var(--bg-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;"><span style="font-family:var(--serif-jp);font-size:16.5px;letter-spacing:.12em;color:var(--ink-2);">' + esc(w.title) + '</span><span style="font-size:9.5px;letter-spacing:.34em;color:var(--muted);">IMAGE — NO IMAGE</span></div>';
-          var links = document.getElementById("detail-links");
-          links.innerHTML = w.ig ? '<a href="' + esc(w.ig) + '" target="_blank" rel="noopener">Instagramの投稿を見る ↗</a>' : "";
-          var buy = document.getElementById("detail-buy");
-          var priceHtml = w.price ? '<span class="detail-price">' + esc(w.price) + "<small>税込</small></span>" : "<span></span>";
-          var actionHtml;
-          if (w.status === "販売済") {
-            actionHtml = '<span class="detail-sold">SOLD — 販売済み</span>';
-          } else if (w.status === "非売品") {
-            actionHtml = '<span class="detail-sold">非売品</span>';
-          } else if (w.stores === "掲載中") {
-            actionHtml = '<a class="store-btn" href="https://beinglate.stores.jp" target="_blank" rel="noopener">STORESで見る ↗</a>';
-          } else {
-            actionHtml = '<a class="store-btn" href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener">購入・相談はInstagramへ ↗</a>';
-          }
-          buy.innerHTML = priceHtml + actionHtml;
-          detail.hidden = false;
-          detail.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        document.getElementById("detail-back").addEventListener("click", function () {
-          detail.hidden = true;
-          document.getElementById("works").scrollIntoView({ behavior: "smooth" });
-        });
-
+        buildFilters();
         render();
+
+        /* ---------- scenes carousel ---------- */
+        var track = document.getElementById("car-track");
+        var carCount = document.getElementById("car-count");
+        var carTimer = null;
+        function slideStep() {
+          var slide = track.querySelector(".car-slide");
+          return slide ? slide.getBoundingClientRect().width + 16 : 320;
+        }
+        function carIndex() {
+          var w = slideStep();
+          return Math.min(Math.round(track.scrollLeft / w), track.children.length - 1);
+        }
+        function updateCount() {
+          if (carCount) carCount.textContent = (carIndex() + 1) + " / " + track.children.length;
+        }
+        function goTo(i) {
+          var total = track.children.length;
+          var idx = ((i % total) + total) % total;
+          track.scrollTo({ left: idx * slideStep(), behavior: "smooth" });
+        }
+        function startAuto() {
+          stopAuto();
+          carTimer = setInterval(function () {
+            var next = carIndex() + 1;
+            if (next >= track.children.length) next = 0;
+            goTo(next);
+          }, 6500);
+        }
+        function stopAuto() { if (carTimer) { clearInterval(carTimer); carTimer = null; } }
+        if (track) {
+          document.getElementById("car-prev").addEventListener("click", function () { goTo(carIndex() - 1); startAuto(); });
+          document.getElementById("car-next").addEventListener("click", function () { goTo(carIndex() + 1); startAuto(); });
+          track.addEventListener("scroll", function () { window.requestAnimationFrame(updateCount); }, { passive: true });
+          track.addEventListener("pointerdown", stopAuto);
+          var carEl = document.getElementById("carousel");
+          carEl.addEventListener("mouseenter", stopAuto);
+          carEl.addEventListener("mouseleave", startAuto);
+          updateCount();
+          startAuto();
+        }
+
+        /* ---------- JP / EN toggle ---------- */
+        var I18N = {"木材画家": "Wood Painter", "武田憲人": "Kento Takeda", "木材を通した『循環』をテーマに": "On the theme of “circulation,” through wood", "大工だった祖父が残した木材に描く、一点物の木材画です。木目や節は隠さず、絵の一部として活かします。捨てられるはずだった木に新たな役目を与え、次の持ち主へとつないでいく——福岡・六本松を拠点に制作しています。": "One-of-a-kind paintings on wood left by my grandfather, a carpenter. The grain and knots are not hidden away but made part of the picture. Giving wood that was destined for disposal a new role, and passing it on to its next owner — I work in Ropponmatsu, Fukuoka.", "キャンバスではなく、木に描く。": "Painting not on canvas, but on wood.", "木材画は、木そのものを画面として描く絵画です。木目や節は隠さず、絵の一部として取り込みます。素材は、大工だった祖父が残した木材。木は一枚ごとに異なるため、同じ絵は二度と生まれません。": "Wood painting is painting that takes the wood itself as the picture surface. The grain and knots are not hidden away but incorporated as part of the picture. The material is wood left by his grandfather, a carpenter. Because every piece of wood is different, the same picture can never be born twice.", "作品アーカイブ →": "Works →", "シリーズ紹介 →": "Series →", "依頼について →": "Order →", "お知らせ": "News", "展示": "Exhibitions", "一覧を見る →": "View all →", "ポッドキャスト『年輪』の配信を開始します": "The podcast 『年輪』 will begin streaming", "2027年カレンダーをSTORESにて販売中です": "The 2027 calendar is on sale at STORES", "初個展「木の循環 / cycle」を開催しました（Artist Cafe Fukuoka）": "First solo exhibition “Cycle” held (Artist Cafe Fukuoka)", "「木の循環 / cycle」 — 初個展": "“Cycle” — First Solo Exhibition", "作家について": "About the Artist", "作品アーカイブ": "Archive of Works", "シリーズ紹介": "The Series", "メディア掲載まとめ": "Media Coverage", "依頼について": "Commissions", "展示歴": "Exhibition History", "お問い合わせ": "Contact", "制作と展示の風景": "In Production & On View", "木材を通した「循環」をテーマに。": "On the theme of “circulation,” through wood.", "武田憲人は、福岡・六本松を拠点に活動する木材画家です。大工だった祖父が遺した木材や、役目を終えた木材に描くことで、捨てられるはずだった木に新たな役目を与え、作品として次の持ち主へとつないでいく——その「循環」を制作の核に置いています。": "Kento Takeda is a wood painter based in Ropponmatsu, Fukuoka. He paints on wood left behind by his grandfather, a carpenter, and on wood that has finished its first life — giving wood that would have been thrown away a new role and passing it on, as a work of art, to its next owner. This “circulation” is the core of his practice.", "木は、洗い、加工し、表面を整えてから描きます。木目や節、傷は、その木が生きてきた時間の痕跡として消さず、絵の一部として活かします。乾いた絵の具も捨てずに再利用するなど、素材を最後まで使い切ることも循環の一部です。同じ木目は二つとないため、作品もまた二つと同じものは生まれません。": "The wood is washed, shaped and its surface prepared before it is painted. Grain, knots and scars — traces of the life the tree lived — are left visible and made part of the picture. Even dried paint is reused rather than discarded; using materials to the very end is also part of the circulation. No two pieces of wood share the same grain, so no two works are ever alike.", "主なシリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。2026年10月時点で、作品販売60点、オーダー制作30件の実績があります。": "His main series are five: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. As of October 2026, he has sold 60 works and completed 30 commissioned pieces.", "MEDIA — メディア掲載": "MEDIA — Coverage", "武田憲人（Kento Takeda）": "Kento Takeda", "木材画（木材 × ミクストメディア）": "Wood painting (wood × mixed media)", "循環": "Circulation", "福岡・六本松": "Ropponmatsu, Fukuoka", "祖父が遺した木材、役目を終えた木材": "Wood left by his grandfather; wood that has finished its first life", "花 ／ 仏教 ／ 大濠公園 ／ 富士山 ／ 縄文土器": "Flowers / Buddhism / Ohori Park / Mount Fuji / Jomon Pottery", "該当する作品がありません。": "No works match this series.", "木材画のシリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。いずれも、使う木の種類や木目の出方によって表情が変わります。五つのシリーズの世界をご紹介します。": "The wood paintings fall into five series: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. In each, the expression changes with the kind of wood used and the way its grain appears. Here is an introduction to the world of the five series.", "富士山": "Mt. Fuji", "花": "Flowers", "仏教": "Buddhism", "大濠公園": "Ohori Park", "縄文土器": "Jomon Pottery", "代表作「富士山シリーズ」": "The representative “Mount Fuji series”", "本人が「代表作『富士山シリーズ』」と呼ぶシリーズです。約9か月で描いた約130作品のうち約40点を占め、最も多く選ばれ、売れているモチーフでもあります。富士山から「創造する力」を感じるという思いから描き続け、作品ごとに木の形・木目・傷・色を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展「木の循環 / cycle」のキービジュアルとなった赤富士の《Direct》も、このシリーズの一作です。": "The series the artist himself calls his representative work, the “Mount Fuji series.” Of the roughly 130 works painted over about nine months, around 40 are of Mount Fuji — the most frequently chosen and best-selling motif. He continues to paint it because he feels in Mount Fuji a “power to create,” selecting for each work the shape, grain, scars and colour of the wood, and reusing dried paint to build thickness into the surface. The red Fuji 《Direct》, the key visual of his first solo exhibition “Cycle,” is one of this series.", "木材×花は「活動の軸となる代表的なモチーフ」。花は枯れるからこそ美しく、尊い——戻らないからこそ日々は尊い、という思いで描いています。ハイビスカス、バラ、アジサイ、チューリップ、向日葵、彼岸花など季節の花々に加え、クロマツの樹皮に描いた《ガーベラonクロマツ》のように、素材そのものの表情を活かした試みも含まれます。": "Wood × flowers is a central, representative motif of his practice. He paints them with the thought that flowers are beautiful and precious precisely because they wither — that days are precious because they do not return. Alongside seasonal flowers — hibiscus, roses, hydrangeas, tulips, sunflowers and red spider lilies — the series includes experiments that make use of the material itself, such as 《ガーベラonクロマツ》, painted on the bark of a Japanese black pine.", "仏教をテーマに、祈りと静けさを描くシリーズです。第1作は、京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。ほか《阿弥陀如来立像》、そして祖父の木材4枚を薄く切り四方に組んだ箱型の作品に、仏教における守護や祈りの象徴として蓮を描いた《Lotus Box》など、木という素材と祈りの形が重なる作品が並びます。": "A series on Buddhist themes, painting prayer and stillness. The first work was 《弥勒菩薩半跏思惟像》, modelled on the statue at Koryu-ji in Kyoto. Others include 《阿弥陀如来立像》 and 《Lotus Box》 — a box-form work made by cutting his grandfather’s wood into four thin pieces and joining them on four sides, painted with a lotus as a symbol of protection and prayer in Buddhism — works in which the material, wood, and the forms of prayer overlap.", "福岡・大濠公園を描くシリーズです。2025年春から大濠公園でクレヨンによる屋外制作を行ったことが、活動の起点の一つになりました。屋外で出会う人々との交流も大切にしながら描いています。木材画の大作《大濠》は、祖父の作業場にあった廃棄予定の木板に浮見堂を描き、額縁も自作した一作で、旧福岡県公会堂貴賓館の個展で展示しました。": "A series painting Ohori Park in Fukuoka. Painting outdoors with crayons at Ohori Park from spring 2025 was one of the starting points of his practice, and he values his encounters with the people he meets there. The large wood painting 《大濠》 — the Ukimi-do pavilion painted on a discarded wooden board found in his grandfather’s workshop, in a frame he made himself — was shown at the solo exhibition at the Former Fukuoka Prefectural Public Hall Kihin-kan.", "「創造力と浪漫を同時に感じさせる、これまでに最も多く描いてきたモチーフ」と本人が語るシリーズです（2025年末時点）。縄文土器の力強い造形と文様を、木の画面の上に重ねて描きます。《JOMON 赤》《JOMON 虹》《JOMON 青》など、色ごとに異なる表情の作品が生まれています。": "The motif the artist describes as “the one I have painted most, giving a simultaneous sense of creativity and romance” (as of the end of 2025). The powerful forms and patterns of Jomon pottery are layered onto the wooden surface. Works such as 《JOMON 赤》, 《JOMON 虹》 and 《JOMON 青》 each take on a different expression by colour.", "その他のシリーズ・モチーフ": "Other Series & Motifs", "「福岡」シリーズ": "The “Fukuoka” Series", "福岡にまつわる風景を描くシリーズ。《福岡タワー》、《大濠公園 茶村橋》、《OHORI 柳》など、拠点である福岡の景色を木材画にしています。": "A series painting scenes connected with Fukuoka. Works such as 《福岡タワー》, 《大濠公園 茶村橋》 and 《OHORI 柳》 turn the scenery of his home base, Fukuoka, into wood paintings.", "BONSAIシリーズ": "BONSAI Series", "富士山シリーズに続くシリーズとして始まった、盆栽をモチーフにした作品群。第一作《BONSAI》（2026）は、六本松のDARUMA COFFEEでも展示・販売されました。": "A group of works with bonsai as the motif, begun as the series to follow Mount Fuji. The first work, 《BONSAI》 (2026), was also exhibited and sold at DARUMA COFFEE in Ropponmatsu.", "EARTH": "EARTH", "「循環」をテーマにしたモチーフ。《EARTH》（2026）を一作目に、《In the cycle.EARTH》など、テーマそのものを画面にした作品が続いています。": "A motif on the theme of “circulation.” Beginning with 《EARTH》 (2026), works that put the theme itself into the picture, such as 《In the cycle.EARTH》, have followed.", "思い出の木材を、作品として残す——受注コンセプト「記憶を残す木材画」をご案内しています。実家の建て替えで出た柱、記念樹、長く使った家具など、捨てるには惜しい「思い出の木」をお預かりし、洗浄・加工して一点物の作品に仕上げます。個人の記念にはもちろん、企業や節目の記念としてのご相談も承っています。": "We offer a commission concept, “Wood Paintings That Preserve Memories,” turning wood full of memories into a work of art. A pillar from a family home being rebuilt, a commemorative tree, furniture used for many years — entrust us with wood that is too precious to throw away, and we will wash, shape and finish it into a one-of-a-kind piece. Enquiries are welcome from individuals marking an occasion, and from companies as well.", "木をお持ちでない場合のオーダー制作も可能です。愛犬の肖像、富士山、ロゴマークなど、モチーフは幅広くご相談いただけます。これまでに、結婚式のためのチューリップの作品や、ポッドキャストのロゴを木材画で制作した実績があります。": "Commissions are also possible without supplying your own wood. Motifs can be discussed widely — a portrait of your dog, Mount Fuji, a logo and more. Past commissions include a tulip work made for a wedding and a podcast logo made as a wood painting.", "思い出の木材を作品化「記憶を残す木材画」": "Turn your own wood into art — “Wood Paintings That Preserve Memories”", "愛犬・富士山・ロゴなど幅広いモチーフ": "A wide range of motifs: dogs, Mount Fuji, logos and more", "ご相談はInstagramのDMにて": "Enquiries via Instagram DM", "InstagramのDMよりご連絡ください。残したい木のこと、描きたいモチーフや飾る場所、大きさのイメージなど、まだ決まっていない段階でも構いません。": "Please contact us by Instagram DM. The wood you want to preserve, the motif you would like painted, where it will be displayed, the rough size — it is fine if these are not yet decided.", "ご希望をうかがいながら、使う木とモチーフについてご相談します。木目や節の出方は一枚ごとに異なるため、その木だからこそ生まれる画面を一緒に考えます。": "We will discuss the wood to use and the motif together with you. Because the way grain and knots appear differs in every piece, we think together about the picture that only that piece of wood can produce.", "木を洗い、加工し、表面を整えてから描きます。一枚の木と向き合い、絵と木目が調和する一点に仕上げます。": "The wood is washed, shaped and its surface prepared, then painted. Facing a single piece of wood, we finish it as one work in which the painting and the grain are in harmony.", "完成した作品をお届けします。お渡しの方法など詳細は、ご相談の際にご案内いたします。": "The finished work will be delivered to you. Details such as the method of delivery will be explained during the consultation.", "GROUP — 展示": "GROUP — Exhibition", "EVENT — ライブペイント": "EVENT — Live Painting", "SOLO — 個展": "SOLO — Solo Exhibition", "SOLO — 初個展": "SOLO — First Solo Exhibition", "PERMANENT — 常設展示": "PERMANENT — Permanent Display", "ロッポンマツカルチャーサーキット — 酒喫茶「白昼夢」展示": "Ropponmatsu Culture Circuit — Exhibition at Sake Café “Hakuchumu”", "Colive Fukuoka 2026": "Colive Fukuoka 2026", "「Kento Takeda Solo Exhibition」": "“Kento Takeda Solo Exhibition”", "DARUMA COFFEE 常設展示": "DARUMA COFFEE — Permanent Display", "2027年カレンダーを販売中です": "The 2027 calendar is on sale", "個展「Kento Takeda Solo Exhibition」を開催しました": "Solo exhibition “Kento Takeda Solo Exhibition” held", "初個展「木の循環 / cycle」を開催しました": "First solo exhibition “Cycle” held", "お名前": "Name", "メールアドレス": "Email Address", "用件の種別": "Type of Enquiry", "内容": "Message", "作品の購入について": "Purchasing a work", "オーダー制作の相談": "Commission enquiry", "展示・取材について": "Exhibitions / Press", "その他": "Other"};
+        var LEAF_SEL = "p, span, div, li, dt, dd, h1, h2, h3, a, button, label, figcaption, option";
+        function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+        var jpTitle = document.title;
+        var enTitle = "Kento Takeda — Wood Painter | Portfolio";
+        function applyLang(lang) {
+          LANG = lang;
+          document.documentElement.lang = lang === "en" ? "en" : "ja";
+          document.title = lang === "en" ? enTitle : jpTitle;
+          document.getElementById("lang-jp").classList.toggle("on", lang === "ja");
+          document.getElementById("lang-en").classList.toggle("on", lang === "en");
+          // elements with explicit data-en (innerHTML swap)
+          document.querySelectorAll("[data-en]").forEach(function (el) {
+            if (lang === "en") {
+              if (el.dataset.jp === undefined) el.dataset.jp = el.innerHTML;
+              el.innerHTML = el.dataset.en;
+            } else if (el.dataset.jp !== undefined) {
+              el.innerHTML = el.dataset.jp;
+            }
+          });
+          // placeholders
+          document.querySelectorAll("[data-en-ph]").forEach(function (el) {
+            if (lang === "en") {
+              if (el.dataset.jpPh === undefined) el.dataset.jpPh = el.getAttribute("placeholder") || "";
+              el.setAttribute("placeholder", el.dataset.enPh);
+            } else if (el.dataset.jpPh !== undefined) {
+              el.setAttribute("placeholder", el.dataset.jpPh);
+            }
+          });
+          // leaf text swaps via dictionary
+          document.querySelectorAll(LEAF_SEL).forEach(function (el) {
+            if (el.children.length || el.hasAttribute("data-en")) return;
+            if (lang === "en") {
+              var key = norm(el.textContent);
+              if (I18N[key]) {
+                if (el.dataset.jpTxt === undefined) el.dataset.jpTxt = el.textContent;
+                el.textContent = I18N[key];
+              }
+            } else if (el.dataset.jpTxt !== undefined) {
+              el.textContent = el.dataset.jpTxt;
+              delete el.dataset.jpTxt;
+            }
+          });
+          buildFilters();
+          render();
+        }
+        document.getElementById("lang-jp").addEventListener("click", function () { applyLang("ja"); });
+        document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
       })();
     </script>
   </body>
