@@ -252,6 +252,9 @@
       .exh-body .m { font-size: 12.5px; letter-spacing: .1em; color: var(--ink-2); line-height: 1.95; margin: 0; }
       .exh-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
       .exh-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      /* exhibition posters: show in full, at natural aspect ratio */
+      .exh-thumb.poster { aspect-ratio: auto; overflow: visible; background: none; border: 1px solid var(--line); }
+      .exh-thumb.poster img { width: 100%; height: auto; object-fit: contain; display: block; }
 
       /* ---------- news ---------- */
       .news-full { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -800,7 +803,7 @@
                 <p class="t">「Kento Takeda Solo Exhibition」</p>
                 <p class="m" data-en="Former Fukuoka Prefectural Public Hall Kihin-kan (Fukuoka; national Important Cultural Property)&lt;br /&gt;His second solo exhibition. About 50–60 works were shown, and 《博多祇園山笠 二〇二六 中洲流》 was created live during the exhibition.">旧福岡県公会堂貴賓館（福岡、国の重要文化財）<br />2回目の個展。約50〜60点を展示し、在廊中には《博多祇園山笠 二〇二六 中洲流》をライブ制作しました。</p>
               </div>
-              <div class="exh-thumb"><img src="images/scene-kihinkan.jpg" alt="旧福岡県公会堂貴賓館での個展の様子" loading="lazy" /></div>
+              <div class="exh-thumb poster"><img src="images/exhibition-kihinkan-visual.jpg" alt="個展「Kento Takeda Solo Exhibition」のポスター（旧福岡県公会堂貴賓館）" loading="lazy" /></div>
             </div>
             <div class="exh-row has-thumb">
               <div class="exh-when">
@@ -812,7 +815,7 @@
                 <p class="t">「木の循環 / cycle」 — 初個展</p>
                 <p class="m" data-en="Artist Cafe Fukuoka (Fukuoka)&lt;br /&gt;His first solo exhibition of wood paintings. About 80 works were shown, with 574 visitors over five days.">Artist Cafe Fukuoka（福岡）<br />木材画の初個展。約80点を展示し、5日間で574名が来場しました。</p>
               </div>
-              <div class="exh-thumb"><img src="images/scene-cycle.jpg" alt="初個展「木の循環 / cycle」の会場の様子" loading="lazy" /></div>
+              <div class="exh-thumb poster"><img src="images/exhibition-cycle-visual.jpg" alt="初個展「木の循環 / cycle」のポスター" loading="lazy" /></div>
             </div>
             <div class="exh-row">
               <div class="exh-when">
