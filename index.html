@@ -517,21 +517,36 @@
       .works-flow { overflow: hidden; }
       .flow-row { contain: paint; }
       .carousel { overflow-x: clip; }
-      /* Reserve every tile's box from its aspect ratio, so the marquee
-         track has its final width before any image finishes loading. */
-      .ftile { aspect-ratio: var(--ar, 1); }
+      /* Deterministic tile geometry in every engine. The previous build
+         sized tiles via `aspect-ratio` alone (width derived inside the
+         flex track); iOS Safari resolves that path differently and the
+         three rows collapsed/expanded unpredictably on the real device.
+         Now each tile gets an explicit width = row height x its aspect
+         ratio, and each row gets an explicit height, so the geometry
+         never depends on aspect-ratio sizing or image loading. */
+      .flow-row { box-sizing: border-box; height: 218px; }
+      .ftile { width: calc(208px * var(--ar, 1)); }
       .ftile img { width: 100%; height: 100%; object-fit: cover; }
       /* The flow stays paused until JS adds .ready after window load,
          so it starts at a constant speed instead of surging. */
       .works-flow:not(.ready) .ftrack { animation-play-state: paused; }
       @media (max-width: 640px) {
-        /* Hero photo: whole vertical photo, never cropped. */
-        .hero-photo { width: min(78vw, 320px); margin: 0 auto 24px; }
-        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 74vh; object-fit: contain; }
+        /* Header: no sticky follow on phones — it scrolls away with the
+           page so it stops eating viewport height. The header is sticky
+           (in-flow), not fixed, so no padding-top compensation exists
+           or is needed anywhere. */
+        .site-head { position: static; }
+        /* Hero photo: whole vertical photo, never cropped, but small
+           enough that the name, role and intro show in the first view. */
+        .hero-photo { width: min(52vw, 210px); margin: 0 auto 24px; }
+        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 46vh; object-fit: contain; }
         .hero-theme { font-size: 17px; letter-spacing: .14em; }
         .sec-en { letter-spacing: .1em; }
-        /* Works flow: three rows visible at once on phones. */
-        .ftile { height: 110px; }
+        /* Works flow: three rows visible at once on phones.
+           Row height is explicit (110px tile + 3px padding x2), so the
+           three rows always stack to exactly 348px. */
+        .flow-row { height: 116px; }
+        .ftile { height: 110px; width: calc(110px * var(--ar, 1)); }
         .flow-row { padding: 3px 0; }
         .ftrack { gap: 8px; }
       }
@@ -1117,114 +1132,114 @@
 
         /* ---------- works grid (works with images only) ---------- */
         var WORKS = [
-{"id": "KT-022", "title": "富士山〜Mt.Fuji〜", "series": "富士山", "img": "images/st-kt-022.jpg", "ar": 1.0},
-{"id": "KT-027", "title": "富士山 〜初〜", "series": "富士山", "img": "images/st-kt-027.jpg", "ar": 1.783},
-{"id": "KT-028", "title": "富士山〜朝日〜", "series": "富士山", "img": "images/st-kt-028.jpg", "ar": 1.0},
-{"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "series": "富士山", "img": "images/kt-029.jpg", "ar": 1.783},
-{"id": "KT-030", "title": "茶富士", "series": "富士山", "img": "images/st-kt-030.jpg", "ar": 1.0},
-{"id": "KT-031", "title": "富士山", "series": "富士山", "img": "images/st-kt-031.jpg", "ar": 1.4},
-{"id": "KT-033", "title": "Hi Fuji !", "series": "富士山", "img": "images/st-kt-033.jpg", "ar": 1.0},
-{"id": "KT-035", "title": "横富士 1", "series": "富士山", "img": "images/kt-035.jpg", "ar": 1.783},
-{"id": "KT-036", "title": "横富士 2", "series": "富士山", "img": "images/st-kt-036.jpg", "ar": 1.0},
-{"id": "KT-038", "title": "Mt. Fuji 7", "series": "富士山", "img": "images/st-kt-038.jpg", "ar": 1.0},
-{"id": "KT-048", "title": "Mt.Fuji 8", "series": "富士山", "img": "images/st-kt-048.jpg", "ar": 1.0},
-{"id": "KT-049", "title": "Direct", "series": "富士山", "img": "images/kt-049.jpg", "ar": 1.0},
-{"id": "KT-057", "title": "Process Fuji", "series": "富士山", "img": "images/st-kt-057.jpg", "ar": 1.0},
-{"id": "KT-067", "title": "France Fuji", "series": "富士山", "img": "images/kt-067.jpg", "ar": 1.0},
-{"id": "KT-071", "title": "Mt.Fuji pink", "series": "富士山", "img": "images/st-kt-071.jpg", "ar": 1.0},
-{"id": "KT-072", "title": "Fuji Cube", "series": "富士山", "img": "images/st-kt-072.jpg", "ar": 1.0},
-{"id": "KT-078", "title": "Pink Fuji", "series": "富士山", "img": "images/kt-078.jpg", "ar": 0.666},
-{"id": "KT-085", "title": "Opening – Fuji", "series": "富士山", "img": "images/kt-085.jpg", "ar": 0.75},
-{"id": "KT-089", "title": "Fuji Planet", "series": "富士山", "img": "images/kt-089.jpg", "ar": 0.666},
-{"id": "KT-101", "title": "Sun＆Fuji", "series": "富士山", "img": "images/kt-101.jpg", "ar": 0.666},
-{"id": "KT-103", "title": "BLUE FUJI", "series": "富士山", "img": "images/st-kt-103.jpg", "ar": 1.0},
-{"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "series": "富士山", "img": "images/st-kt-106.jpg", "ar": 0.75},
-{"id": "KT-110", "title": "Fujisan", "series": "富士山", "img": "images/st-kt-110.jpg", "ar": 1.0},
-{"id": "KT-119", "title": "JAPAN FUJI", "series": "富士山", "img": "images/st-kt-119.jpg", "ar": 1.0},
-{"id": "KT-153", "title": "Fuji Cube mini", "series": "富士山", "img": "images/st-kt-153.jpg", "ar": 1.0},
-{"id": "KT-155", "title": "フジ｜Tile", "series": "富士山", "img": "images/st-kt-155.jpg", "ar": 1.0},
-{"id": "KT-014", "title": "アジサイ", "series": "花", "img": "images/st-kt-014.jpg", "ar": 1.0},
-{"id": "KT-015", "title": "ひまわり", "series": "花", "img": "images/kt-015.jpg", "ar": 1.0},
-{"id": "KT-016", "title": "チューリップ", "series": "花", "img": "images/st-kt-016.jpg", "ar": 1.0},
-{"id": "KT-017", "title": "チューリップ黒", "series": "花", "img": "images/st-kt-017.jpg", "ar": 1.783},
-{"id": "KT-018", "title": "TULIP", "series": "花", "img": "images/kt-018.jpg", "ar": 1.0},
-{"id": "KT-019", "title": "彼岸花", "series": "花", "img": "images/st-kt-019.jpg", "ar": 1.783},
-{"id": "KT-020", "title": "薔薇 青", "series": "花", "img": "images/kt-020.jpg", "ar": 1.783},
-{"id": "KT-021", "title": "ハイビスカス", "series": "花", "img": "images/kt-021.jpg", "ar": 1.0},
-{"id": "KT-025", "title": "アンスリウム", "series": "花", "img": "images/kt-025.jpg", "ar": 1.0},
-{"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg", "ar": 1.783},
-{"id": "KT-054", "title": "初個展『cycle』2日目に、みおちゃん（5）がくれた花束", "series": "花", "img": "images/kt-054.jpg", "ar": 0.75},
-{"id": "KT-055", "title": "ガーベラonクロマツ", "series": "花", "img": "images/kt-055.jpg", "ar": 0.666},
-{"id": "KT-074", "title": "南天", "series": "花", "img": "images/kt-074.jpg", "ar": 0.75},
-{"id": "KT-075", "title": "金木犀", "series": "花", "img": "images/kt-075.jpg", "ar": 0.666},
-{"id": "KT-080", "title": "スズラン〜Muguet〜", "series": "花", "img": "images/kt-080.jpg", "ar": 0.75},
-{"id": "KT-087", "title": "舞鶴公園の花菖蒲", "series": "花", "img": "images/kt-087.jpg", "ar": 0.75},
-{"id": "KT-134", "title": "TULIP２", "series": "花", "img": "images/kt-134.jpg", "ar": 0.75},
-{"id": "KT-154", "title": "アジサイ2", "series": "花", "img": "images/st-kt-154.jpg", "ar": 1.0},
-{"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg", "ar": 1.0},
-{"id": "KT-009", "title": "阿弥陀如来立像", "series": "仏教", "img": "images/kt-009.jpg", "ar": 1.0},
-{"id": "KT-010", "title": "蓮", "series": "仏教", "img": "images/kt-010.jpg", "ar": 1.0},
-{"id": "KT-011", "title": "蓮（on canvas）", "series": "仏教", "img": "images/kt-011.jpg", "ar": 1.0},
-{"id": "KT-077", "title": "Lotus Box", "series": "仏教", "img": "images/kt-077.jpg", "ar": 0.75},
-{"id": "KT-082", "title": "Lotus at Fukuoka Castle", "series": "仏教", "img": "images/kt-082.jpg", "ar": 0.666},
-{"id": "KT-156", "title": "ハス｜Tile", "series": "仏教", "img": "images/st-kt-156.jpg", "ar": 1.0},
-{"id": "KT-091", "title": "大濠", "series": "大濠公園", "img": "images/kt-091.jpg", "ar": 1.502},
-{"id": "KT-096", "title": "OHORI 柳", "series": "大濠公園", "img": "images/kt-096.jpg", "ar": 0.75},
-{"id": "KT-124", "title": "大濠公園 茶村橋", "series": "大濠公園", "img": "images/kt-124.jpg", "ar": 0.666},
-{"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/st-kt-143.jpg", "ar": 1.0},
-{"id": "KT-002", "title": "JOMON", "series": "縄文土器", "img": "images/kt-002.jpg", "ar": 0.561},
 {"id": "KT-001", "title": "Red", "series": "その他", "img": "images/kt-001.jpg", "ar": 1.0},
+{"id": "KT-022", "title": "富士山〜Mt.Fuji〜", "series": "富士山", "img": "images/st-kt-022.jpg", "ar": 1.0},
+{"id": "KT-014", "title": "アジサイ", "series": "花", "img": "images/st-kt-014.jpg", "ar": 1.0},
+{"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg", "ar": 1.0},
+{"id": "KT-091", "title": "大濠", "series": "大濠公園", "img": "images/kt-091.jpg", "ar": 1.502},
+{"id": "KT-002", "title": "JOMON", "series": "縄文土器", "img": "images/kt-002.jpg", "ar": 0.561},
 {"id": "KT-003", "title": "COMING SUN", "series": "その他", "img": "images/kt-003.jpg", "ar": 1.783},
+{"id": "KT-027", "title": "富士山 〜初〜", "series": "富士山", "img": "images/st-kt-027.jpg", "ar": 1.783},
 {"id": "KT-004", "title": "玄界灘", "series": "その他", "img": "images/st-kt-004.jpg", "ar": 1.0},
+{"id": "KT-015", "title": "ひまわり", "series": "花", "img": "images/kt-015.jpg", "ar": 1.0},
 {"id": "KT-005", "title": "JAPAN", "series": "その他", "img": "images/st-kt-005.jpg", "ar": 1.0},
+{"id": "KT-028", "title": "富士山〜朝日〜", "series": "富士山", "img": "images/st-kt-028.jpg", "ar": 1.0},
 {"id": "KT-006", "title": "ゴールデンレトリバー2", "series": "その他", "img": "images/st-kt-006.jpg", "ar": 1.0},
+{"id": "KT-016", "title": "チューリップ", "series": "花", "img": "images/st-kt-016.jpg", "ar": 1.0},
 {"id": "KT-007", "title": "ゴールデンレトリバー", "series": "その他", "img": "images/st-kt-007.jpg", "ar": 1.0},
+{"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "series": "富士山", "img": "images/kt-029.jpg", "ar": 1.783},
 {"id": "KT-012", "title": "コーヒー coffee", "series": "その他", "img": "images/st-kt-012.jpg", "ar": 1.0},
+{"id": "KT-009", "title": "阿弥陀如来立像", "series": "仏教", "img": "images/kt-009.jpg", "ar": 1.0},
 {"id": "KT-013", "title": "cafe time", "series": "その他", "img": "images/st-kt-013.jpg", "ar": 1.0},
+{"id": "KT-030", "title": "茶富士", "series": "富士山", "img": "images/st-kt-030.jpg", "ar": 1.0},
 {"id": "KT-023", "title": "mountain", "series": "その他", "img": "images/st-kt-023.jpg", "ar": 0.8},
+{"id": "KT-017", "title": "チューリップ黒", "series": "花", "img": "images/st-kt-017.jpg", "ar": 1.783},
 {"id": "KT-024", "title": "Apple", "series": "その他", "img": "images/st-kt-024.jpg", "ar": 1.0},
+{"id": "KT-031", "title": "富士山", "series": "富士山", "img": "images/st-kt-031.jpg", "ar": 1.4},
 {"id": "KT-026", "title": "good morning", "series": "その他", "img": "images/st-kt-026.jpg", "ar": 1.064},
+{"id": "KT-018", "title": "TULIP", "series": "花", "img": "images/kt-018.jpg", "ar": 1.0},
 {"id": "KT-032", "title": "LOVE〜…I guess〜", "series": "その他", "img": "images/st-kt-032.jpg", "ar": 1.0},
+{"id": "KT-033", "title": "Hi Fuji !", "series": "富士山", "img": "images/st-kt-033.jpg", "ar": 1.0},
 {"id": "KT-034", "title": "リンゴワールド", "series": "その他", "img": "images/st-kt-034.jpg", "ar": 1.783},
+{"id": "KT-096", "title": "OHORI 柳", "series": "大濠公園", "img": "images/kt-096.jpg", "ar": 0.75},
 {"id": "KT-039", "title": "月夜", "series": "その他", "img": "images/kt-039.jpg", "ar": 1.0},
+{"id": "KT-035", "title": "横富士 1", "series": "富士山", "img": "images/kt-035.jpg", "ar": 1.783},
 {"id": "KT-040", "title": "COTO", "series": "その他", "img": "images/kt-040.jpg", "ar": 0.561},
+{"id": "KT-019", "title": "彼岸花", "series": "花", "img": "images/st-kt-019.jpg", "ar": 1.783},
 {"id": "KT-041", "title": "PACHIRA", "series": "その他", "img": "images/kt-041.jpg", "ar": 1.0},
+{"id": "KT-010", "title": "蓮", "series": "仏教", "img": "images/kt-010.jpg", "ar": 1.0},
 {"id": "KT-042", "title": "DARUMA COFFEE", "series": "その他", "img": "images/kt-042.jpg", "ar": 1.0},
+{"id": "KT-036", "title": "横富士 2", "series": "富士山", "img": "images/st-kt-036.jpg", "ar": 1.0},
 {"id": "KT-043", "title": "日之出", "series": "その他", "img": "images/kt-043.jpg", "ar": 1.25},
+{"id": "KT-020", "title": "薔薇 青", "series": "花", "img": "images/kt-020.jpg", "ar": 1.783},
 {"id": "KT-044", "title": "CALL COFFEE", "series": "その他", "img": "images/kt-044.jpg", "ar": 1.0},
+{"id": "KT-038", "title": "Mt. Fuji 7", "series": "富士山", "img": "images/st-kt-038.jpg", "ar": 1.0},
 {"id": "KT-045", "title": "馬", "series": "その他", "img": "images/kt-045.jpg", "ar": 1.783},
+{"id": "KT-048", "title": "Mt.Fuji 8", "series": "富士山", "img": "images/st-kt-048.jpg", "ar": 1.0},
 {"id": "KT-050", "title": "JAPAN 2", "series": "その他", "img": "images/st-kt-050.jpg", "ar": 0.8},
+{"id": "KT-021", "title": "ハイビスカス", "series": "花", "img": "images/kt-021.jpg", "ar": 1.0},
 {"id": "KT-051", "title": "余白の記憶", "series": "その他", "img": "images/st-kt-051.jpg", "ar": 0.8},
+{"id": "KT-049", "title": "Direct", "series": "富士山", "img": "images/kt-049.jpg", "ar": 1.0},
 {"id": "KT-053", "title": "青蝶", "series": "その他", "img": "images/kt-053.jpg", "ar": 0.8},
+{"id": "KT-011", "title": "蓮（on canvas）", "series": "仏教", "img": "images/kt-011.jpg", "ar": 1.0},
 {"id": "KT-058", "title": "Stay Gold", "series": "その他", "img": "images/st-kt-058.jpg", "ar": 0.751},
+{"id": "KT-025", "title": "アンスリウム", "series": "花", "img": "images/kt-025.jpg", "ar": 1.0},
 {"id": "KT-059", "title": "ゴールデンレトリバー3", "series": "その他", "img": "images/st-kt-059.jpg", "ar": 1.0},
+{"id": "KT-057", "title": "Process Fuji", "series": "富士山", "img": "images/st-kt-057.jpg", "ar": 1.0},
 {"id": "KT-060", "title": "アイムハッピー", "series": "その他", "img": "images/st-kt-060.jpg", "ar": 1.0},
+{"id": "KT-067", "title": "France Fuji", "series": "富士山", "img": "images/kt-067.jpg", "ar": 1.0},
 {"id": "KT-063", "title": "guitar", "series": "その他", "img": "images/st-kt-063.jpg", "ar": 1.0},
+{"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg", "ar": 1.783},
 {"id": "KT-065", "title": "Spritz", "series": "その他", "img": "images/st-kt-065.jpg", "ar": 0.75},
+{"id": "KT-124", "title": "大濠公園 茶村橋", "series": "大濠公園", "img": "images/kt-124.jpg", "ar": 0.666},
 {"id": "KT-069", "title": "六弦琴之図", "series": "その他", "img": "images/kt-069.jpg", "ar": 0.666},
+{"id": "KT-071", "title": "Mt.Fuji pink", "series": "富士山", "img": "images/st-kt-071.jpg", "ar": 1.0},
 {"id": "KT-073", "title": "Red block", "series": "その他", "img": "images/st-kt-073.jpg", "ar": 1.0},
+{"id": "KT-054", "title": "初個展『cycle』2日目に、みおちゃん（5）がくれた花束", "series": "花", "img": "images/kt-054.jpg", "ar": 0.75},
 {"id": "KT-079", "title": "ベア", "series": "その他", "img": "images/kt-079.jpg", "ar": 1.0},
+{"id": "KT-077", "title": "Lotus Box", "series": "仏教", "img": "images/kt-077.jpg", "ar": 0.75},
 {"id": "KT-081", "title": "suwaro", "series": "その他", "img": "images/kt-081.jpg", "ar": 0.75},
+{"id": "KT-072", "title": "Fuji Cube", "series": "富士山", "img": "images/st-kt-072.jpg", "ar": 1.0},
 {"id": "KT-083", "title": "guitar head", "series": "その他", "img": "images/kt-083.jpg", "ar": 0.75},
+{"id": "KT-055", "title": "ガーベラonクロマツ", "series": "花", "img": "images/kt-055.jpg", "ar": 0.666},
 {"id": "KT-084", "title": "BONSAI", "series": "その他", "img": "images/kt-084.jpg", "ar": 0.75},
+{"id": "KT-078", "title": "Pink Fuji", "series": "富士山", "img": "images/kt-078.jpg", "ar": 0.666},
 {"id": "KT-086", "title": "COCO", "series": "その他", "img": "images/kt-086.jpg", "ar": 1.502},
+{"id": "KT-085", "title": "Opening – Fuji", "series": "富士山", "img": "images/kt-085.jpg", "ar": 0.75},
 {"id": "KT-092", "title": "博多祇園山笠 二〇二六 中州流", "series": "その他", "img": "images/kt-092.jpg", "ar": 1.502},
+{"id": "KT-074", "title": "南天", "series": "花", "img": "images/kt-074.jpg", "ar": 0.75},
 {"id": "KT-097", "title": "福岡タワー", "series": "その他", "img": "images/st-kt-097.jpg", "ar": 0.751},
+{"id": "KT-089", "title": "Fuji Planet", "series": "富士山", "img": "images/kt-089.jpg", "ar": 0.666},
 {"id": "KT-098", "title": "FUKUOKA KEN", "series": "その他", "img": "images/kt-098.jpg", "ar": 0.666},
+{"id": "KT-082", "title": "Lotus at Fukuoka Castle", "series": "仏教", "img": "images/kt-082.jpg", "ar": 0.666},
 {"id": "KT-099", "title": "EARTH", "series": "その他", "img": "images/st-kt-099.jpg", "ar": 0.666},
+{"id": "KT-075", "title": "金木犀", "series": "花", "img": "images/kt-075.jpg", "ar": 0.666},
 {"id": "KT-102", "title": "ハートワールド", "series": "その他", "img": "images/st-kt-102.jpg", "ar": 1.5},
+{"id": "KT-101", "title": "Sun＆Fuji", "series": "富士山", "img": "images/kt-101.jpg", "ar": 0.666},
 {"id": "KT-105", "title": "moon", "series": "その他", "img": "images/st-kt-105.jpg", "ar": 1.0},
+{"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/st-kt-143.jpg", "ar": 1.0},
 {"id": "KT-107", "title": "Swim", "series": "その他", "img": "images/kt-107.jpg", "ar": 0.75},
+{"id": "KT-103", "title": "BLUE FUJI", "series": "富士山", "img": "images/st-kt-103.jpg", "ar": 1.0},
 {"id": "KT-108", "title": "BONSAI 2", "series": "その他", "img": "images/st-kt-108.jpg", "ar": 1.0},
+{"id": "KT-080", "title": "スズラン〜Muguet〜", "series": "花", "img": "images/kt-080.jpg", "ar": 0.75},
 {"id": "KT-109", "title": "Glenfiddich", "series": "その他", "img": "images/kt-109.jpg", "ar": 0.75},
+{"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "series": "富士山", "img": "images/st-kt-106.jpg", "ar": 0.75},
 {"id": "KT-111", "title": "ザクロ〜Pomegranate〜", "series": "その他", "img": "images/kt-111.jpg", "ar": 1.0},
+{"id": "KT-087", "title": "舞鶴公園の花菖蒲", "series": "花", "img": "images/kt-087.jpg", "ar": 0.75},
 {"id": "KT-112", "title": "In the cycle.EARTH", "series": "その他", "img": "images/st-kt-112.jpg", "ar": 0.8},
+{"id": "KT-110", "title": "Fujisan", "series": "富士山", "img": "images/st-kt-110.jpg", "ar": 1.0},
 {"id": "KT-113", "title": "FUKUOKA CITY", "series": "その他", "img": "images/kt-113.jpg", "ar": 0.666},
+{"id": "KT-156", "title": "ハス｜Tile", "series": "仏教", "img": "images/st-kt-156.jpg", "ar": 1.0},
 {"id": "KT-116", "title": "No reason needed.", "series": "その他", "img": "images/kt-116.jpg", "ar": 0.8},
+{"id": "KT-119", "title": "JAPAN FUJI", "series": "富士山", "img": "images/st-kt-119.jpg", "ar": 1.0},
 {"id": "KT-117", "title": "celebrate", "series": "その他", "img": "images/st-kt-117.jpg", "ar": 0.8},
+{"id": "KT-134", "title": "TULIP２", "series": "花", "img": "images/kt-134.jpg", "ar": 0.75},
 {"id": "KT-121", "title": "kurumi&sora", "series": "その他", "img": "images/kt-121.jpg", "ar": 0.8},
+{"id": "KT-153", "title": "Fuji Cube mini", "series": "富士山", "img": "images/st-kt-153.jpg", "ar": 1.0},
 {"id": "KT-125", "title": "白昼夢", "series": "その他", "img": "images/kt-125.jpg", "ar": 0.666},
+{"id": "KT-154", "title": "アジサイ2", "series": "花", "img": "images/st-kt-154.jpg", "ar": 1.0},
 {"id": "KT-128", "title": "長崎県〜青島〜", "series": "その他", "img": "images/kt-128.jpg", "ar": 0.8},
+{"id": "KT-155", "title": "フジ｜Tile", "series": "富士山", "img": "images/st-kt-155.jpg", "ar": 1.0},
 {"id": "KT-129", "title": "走馬灯", "series": "その他", "img": "images/st-kt-129.jpg", "ar": 0.8},
 {"id": "KT-130", "title": "Imagination", "series": "その他", "img": "images/st-kt-130.jpg", "ar": 0.8},
 {"id": "KT-131", "title": "moon 2", "series": "その他", "img": "images/st-kt-131.jpg", "ar": 0.666},
@@ -1312,7 +1327,7 @@
         render();
         /* Start the works flow only once the page (and its images) have
            loaded, so the tracks never surge while widths are settling.
-           Tile widths are reserved up-front via aspect-ratio, and a
+           Tile widths are fixed up-front via calc(height x aspect ratio), and a
            fallback timer guarantees the flow starts regardless. */
         var flowStarted = false;
         function startFlow() {
