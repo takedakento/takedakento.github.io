@@ -538,8 +538,8 @@
         .site-head { position: static; }
         /* Hero photo: whole vertical photo, never cropped, but small
            enough that the name, role and intro show in the first view. */
-        .hero-photo { width: min(52vw, 210px); margin: 0 auto 24px; }
-        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 46vh; object-fit: contain; }
+        .hero-photo { width: min(72vw, 280px); margin: 0 auto 24px; }
+        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 58vh; object-fit: contain; }
         .hero-theme { font-size: 17px; letter-spacing: .14em; }
         .sec-en { letter-spacing: .1em; }
         /* Works flow: three rows visible at once on phones.
@@ -549,6 +549,36 @@
         .ftile { height: 110px; width: calc(110px * var(--ar, 1)); }
         .flow-row { padding: 3px 0; }
         .ftrack { gap: 8px; }
+      }
+    </style>
+    <style>
+      /* ===== 2026-12 revision 4: SNS logos / manual flow scroll / process block / series compact ===== */
+      /* --- SNS logos (Contact rows + footer): official glyph / wordmark, monochrome --- */
+      .contact-links .k-logo { font-family: inherit; letter-spacing: 0; display: inline-flex; align-items: center; }
+      .sns-ico { width: 20px; height: 20px; color: var(--ink); display: block; }
+      .note-mark { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--ink); line-height: 1; }
+      .foot-links .sns-ico { width: 16px; height: 16px; }
+      .foot-links .note-mark { font-size: 13px; }
+      /* --- works flow: each row is a real horizontal scroll container,
+         so visitors can swipe / drag / wheel through the works as well.
+         The CSS keyframe animation is retired; JS advances scrollLeft. --- */
+      .flow-row { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; }
+      .flow-row::-webkit-scrollbar { display: none; }
+      .flow-row.dragging { cursor: grabbing; }
+      .ftrack { animation: none; }
+      .ftile img { -webkit-user-drag: none; user-select: none; }
+      /* --- series: slightly tighter rows --- */
+      .series-row { padding: clamp(20px, 2.6vw, 30px) 0; }
+      /* --- process block (end of Biography): how wood becomes a painting --- */
+      .proc-block { margin-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3.6vw, 40px); }
+      .proc-block .mh { font-size: 11px; letter-spacing: .3em; color: var(--muted); margin: 0 0 10px; }
+      .proc-lead { font-size: 13.5px; line-height: 2.1; color: var(--ink-2); margin: 0 0 22px; max-width: 46em; }
+      .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .proc-grid figure { margin: 0; }
+      .proc-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--card); }
+      .proc-grid figcaption { font-size: 11px; letter-spacing: .18em; color: var(--muted); margin-top: 8px; }
+      @media (max-width: 640px) {
+        .proc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       }
     </style>
   </head>
@@ -667,7 +697,7 @@
             </div>
             <div>
             <figure class="bio-photo rv">
-              <img src="images/profile.jpg" alt="屋外で制作する武田憲人" loading="lazy" />
+              <img src="images/bio-artist.jpg" alt="木材画家・武田憲人" loading="lazy" />
             </figure>
             <dl class="profile rv">
               <div class="row"><dt>NAME</dt><dd>武田憲人（Kento Takeda）</dd></div>
@@ -677,6 +707,16 @@
               <div class="row"><dt>MATERIAL</dt><dd>祖父が遺した木材、役目を終えた木材</dd></div>
               <div class="row"><dt>SERIES</dt><dd>花 ／ 仏教 ／ 大濠公園 ／ 富士山 ／ 縄文土器</dd></div>
             </dl>
+            </div>
+          </div>
+          <div class="proc-block rv">
+            <p class="mh">PROCESS — 制作の工程</p>
+            <p class="proc-lead" data-en="Each work begins with wood left behind by his grandfather, a carpenter. The wood is chosen, washed, shaped, and then painted — every step of the process is part of the work.">木材画は、大工だった祖父が遺した木材から始まります。木を選び、洗い、整え、描く。その工程のすべてが、作品の一部です。</p>
+            <div class="proc-grid">
+              <figure><img src="images/proc-grandfather.jpg" alt="工房で木材に印を付ける祖父" loading="lazy" style="object-position:center 20%" /><figcaption data-en="His grandfather, the carpenter">大工だった祖父</figcaption></figure>
+              <figure><img src="images/proc-wood.jpg" alt="工房に積まれた木材" loading="lazy" /><figcaption data-en="Wood left by his grandfather">祖父が遺した木材</figcaption></figure>
+              <figure><img src="images/proc-prepare.jpg" alt="木材の表面を整える手元" loading="lazy" /><figcaption data-en="Preparing the wood">木を整える</figcaption></figure>
+              <figure><img src="images/proc-paint.jpg" alt="木材に描く手元" loading="lazy" /><figcaption data-en="Painting">描く</figcaption></figure>
             </div>
           </div>
         </div>
@@ -693,7 +733,7 @@
           </div>
           <div class="carousel rv" id="carousel">
             <div class="car-track" id="car-track">
-              <figure class="car-slide"><img src="images/profile.jpg" alt="大濠公園で制作する武田憲人" loading="lazy" /><figcaption data-en="Painting outdoors in Ohori Park">大濠公園での屋外制作</figcaption></figure>
+              <figure class="car-slide"><img src="images/scene-bench.jpg" alt="大濠公園のベンチで制作する武田憲人" loading="lazy" /><figcaption data-en="Painting outdoors in Ohori Park">大濠公園での屋外制作</figcaption></figure>
               <figure class="car-slide"><img src="images/scene-process.jpg" alt="木材を加工する制作風景" loading="lazy" /><figcaption data-en="Preparing the wood in the studio">木材を加工する制作風景</figcaption></figure>
               <figure class="car-slide"><img src="images/scene-ohori.jpg" alt="大濠公園で描く武田憲人" loading="lazy" /><figcaption data-en="Painting in Ohori Park">大濠公園で描く</figcaption></figure>
               <figure class="car-slide"><img src="images/scene-gallery.jpg" alt="展示室で作品を見る武田憲人" loading="lazy" /><figcaption data-en="In the gallery">展示室にて</figcaption></figure>
@@ -725,7 +765,7 @@
           </div>
           <div class="filters rv" id="work-filters" role="group" aria-label="シリーズで絞り込む"></div>
         </div>
-        <div class="works-flow" id="works-flow" aria-label="作品一覧（自動で流れます）"></div>
+        <div class="works-flow" id="works-flow" aria-label="作品一覧（自動で流れます。横にスクロールもできます）"></div>
         <div class="wrap">
           <div class="flow-ctl rv"><button type="button" id="flow-toggle" aria-pressed="false">流れを止める</button></div>
           <p class="works-empty" id="works-empty">該当する作品がありません。</p>
@@ -748,23 +788,23 @@
           <div class="series-list rv">
             <div class="series-row">
               <div class="series-name"><span class="en">MT. FUJI</span><span class="jp">富士山</span><span class="tag">代表作「富士山シリーズ」</span></div>
-              <div class="series-body"><p>本人が「代表作」と呼ぶシリーズ。約130作品のうち約40点を占める、最も多く選ばれているモチーフです。作品ごとに木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。</p></div>
+              <div class="series-body"><p>本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">FLOWERS</span><span class="jp">花</span></div>
-              <div class="series-body"><p>活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、尊い——戻らないからこそ日々は尊い、という思いで描いています。季節の花々に加え、クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。</p></div>
+              <div class="series-body"><p>活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">BUDDHISM</span><span class="jp">仏教</span></div>
-              <div class="series-body"><p>祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型の作品に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。</p></div>
+              <div class="series-body"><p>祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">OHORI PARK</span><span class="jp">大濠公園</span></div>
-              <div class="series-body"><p>福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場にあった廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。</p></div>
+              <div class="series-body"><p>福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">JOMON POTTERY</span><span class="jp">縄文土器</span></div>
-              <div class="series-body"><p>「創造力と浪漫を同時に感じさせる、これまでに最も多く描いてきたモチーフ」と本人が語るシリーズ。縄文土器の造形と文様を、木の画面に重ねて描きます。</p></div>
+              <div class="series-body"><p>「創造力と浪漫を同時に感じさせる」と本人が語る、最も多く描いてきたモチーフ。縄文土器の造形と文様を、木の画面に重ねて描きます。</p></div>
             </div>
           </div>
           <div class="series-more rv">
@@ -857,17 +897,12 @@
           <p class="order-gal-h rv" data-en="Past Commissions">制作例</p>
           <div class="carousel rv" id="order-carousel">
             <div class="car-track order-car-track" id="order-car-track">
-              <figure class="car-slide"><img src="images/order-sample-main.jpg" alt="オーダー作品" loading="lazy" /><figcaption data-en="A commissioned work">オーダー作品</figcaption></figure>
-              <figure class="car-slide"><img src="images/st-kt-007.jpg" alt="愛犬の肖像（オーダー）" loading="lazy" /><figcaption data-en="Portrait of a beloved dog">愛犬の肖像</figcaption></figure>
-              <figure class="car-slide"><img src="images/st-kt-006.jpg" alt="愛犬の肖像（オーダー）" loading="lazy" /><figcaption data-en="Portrait of a beloved dog">愛犬の肖像</figcaption></figure>
               <figure class="car-slide"><img src="images/kt-121.jpg" alt="愛犬の肖像（オーダー）" loading="lazy" /><figcaption data-en="Portraits of beloved dogs">愛犬の肖像</figcaption></figure>
               <figure class="car-slide"><img src="images/kt-040.jpg" alt="愛犬の肖像（オーダー）" loading="lazy" /><figcaption data-en="Portrait of a beloved dog">愛犬の肖像</figcaption></figure>
-              <figure class="car-slide"><img src="images/st-kt-016.jpg" alt="結婚式のためのチューリップ（オーダー）" loading="lazy" /><figcaption data-en="Tulips made for a wedding">結婚式のためのチューリップ</figcaption></figure>
                           <figure class="car-slide"><img src="images/order-ex-01.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-02.jpg" alt="オーダー作品（ボトル）" loading="lazy" /><figcaption data-en="Commissioned work (a bottle)">オーダー作品（ボトル）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-03.jpg" alt="オーダー作品（店舗ロゴ）" loading="lazy" /><figcaption data-en="Commissioned work (a shop logo)">オーダー作品（店舗ロゴ）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-04.jpg" alt="オーダー作品（月夜）" loading="lazy" /><figcaption data-en="Commissioned work (a moonlit night)">オーダー作品（月夜）</figcaption></figure>
-              <figure class="car-slide"><img src="images/order-ex-05.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-06.jpg" alt="オーダー作品（だるま）" loading="lazy" /><figcaption data-en="Commissioned work (a daruma)">オーダー作品（だるま）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-07.jpg" alt="オーダー作品（馬）" loading="lazy" /><figcaption data-en="Commissioned work (a horse)">オーダー作品（馬）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-08.jpg" alt="オーダー作品（蝶）" loading="lazy" /><figcaption data-en="Commissioned work (a butterfly)">オーダー作品（蝶）</figcaption></figure>
@@ -1033,8 +1068,8 @@
             <p class="lead" data-en="For purchases and commission enquiries,&lt;br /&gt;please feel free to contact us via the links below.">作品のご購入・オーダーのご相談は、<br />下記のリンク先よりお気軽にご連絡ください。</p>
             <p class="sub" data-en="Every work is one of a kind. For how commissions proceed, see &lt;a href=&quot;#order&quot;&gt;Order&lt;/a&gt;.&lt;br /&gt;Daily production is shared on Instagram and note.">作品はすべて一点物です。依頼の流れは「<a href="#order">Order／依頼について</a>」をご覧ください。<br />日々の制作はInstagramとnoteで発信しています。</p>
             <div class="contact-links">
-              <a href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener">
-                <span class="k">Instagram</span>
+              <a href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener" aria-label="Instagram">
+                <span class="k k-logo"><svg class="sns-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg></span>
                 <span class="v">@kento_takeda_</span>
                 <span class="arr">↗</span>
               </a>
@@ -1048,8 +1083,8 @@
                 <span class="v">kentodoradora@gmail.com</span>
                 <span class="arr">↗</span>
               </a>
-              <a href="https://note.com/kent_0719" target="_blank" rel="noopener">
-                <span class="k">note</span>
+              <a href="https://note.com/kent_0719" target="_blank" rel="noopener" aria-label="note">
+                <span class="k k-logo"><span class="note-mark">note</span></span>
                 <span class="v">kent_0719</span>
                 <span class="arr">↗</span>
               </a>
@@ -1099,9 +1134,9 @@
       <div class="wrap foot-in">
         <span class="c">© 2026 KENTO TAKEDA</span>
         <div class="foot-links">
-          <a href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.instagram.com/kento_takeda_/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="sns-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg></a>
           <a href="https://beinglate.stores.jp" target="_blank" rel="noopener">Store</a>
-          <a href="https://note.com/kent_0719" target="_blank" rel="noopener">note</a>
+          <a href="https://note.com/kent_0719" target="_blank" rel="noopener" aria-label="note"><span class="note-mark">note</span></a>
         </div>
       </div>
     </footer>
@@ -1304,16 +1339,96 @@
             flowEl.appendChild(row);
             requestAnimationFrame(function () {
               var guard = 0;
-              while (track.scrollWidth / 2 < flowEl.clientWidth + 240 && guard < 8) {
+              while (row.scrollWidth / 2 < row.clientWidth + 240 && guard < 8) {
                 track.innerHTML += track.innerHTML;
                 guard++;
               }
-              var half = track.scrollWidth / 2;
-              track.style.animationDuration = Math.max(30, half / 20) + "s";
+              setupScrollers();
             });
           });
         }
+        /* The scroll machinery itself lives at script level below (after
+           flowPaused), so re-renders never register it twice. */
         var flowPaused = false;
+        /* Manual + automatic scrolling for the works flow.
+           Each row is a real horizontal scroll container whose content is
+           duplicated, so the auto-flow is just scrollLeft advancing at a
+           constant 20px/s and wrapping by half the scroll width. Touch
+           swipe, mouse drag and trackpad/wheel therefore move the very
+           same scroll position the animation uses — no fighting, and the
+           flow resumes from wherever the visitor left it. Defined once at
+           script level: render() only calls setupScrollers(). */
+        var scrollers = [];
+        var flowHover = false;
+        var flowTouch = false;
+        var lastInteract = 0;
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function attachDrag(row) {
+          var down = false, startX = 0, startL = 0;
+          row.addEventListener("pointerdown", function (e) {
+            flowTouch = true;
+            lastInteract = Date.now();
+            if (e.pointerType !== "mouse") return;
+            down = true;
+            startX = e.clientX;
+            startL = row.scrollLeft;
+            row.classList.add("dragging");
+            if (row.setPointerCapture) { try { row.setPointerCapture(e.pointerId); } catch (err) {} }
+          });
+          row.addEventListener("pointermove", function (e) {
+            if (!down) return;
+            row.scrollLeft = startL - (e.clientX - startX);
+            lastInteract = Date.now();
+          });
+          function endDrag() {
+            if (down) { down = false; row.classList.remove("dragging"); }
+            flowTouch = false;
+            lastInteract = Date.now();
+          }
+          row.addEventListener("pointerup", endDrag);
+          row.addEventListener("pointercancel", endDrag);
+          row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+        }
+        function setupScrollers() {
+          scrollers = [];
+          var rows = flowEl.querySelectorAll(".flow-row");
+          rows.forEach(function (row, ri) {
+            var dir = ri % 2 ? -1 : 1;
+            var sc = { row: row, dir: dir, half: row.scrollWidth / 2 };
+            if (dir < 0 && row.scrollLeft === 0) row.scrollLeft = sc.half;
+            attachDrag(row);
+            scrollers.push(sc);
+          });
+        }
+        flowEl.addEventListener("mouseenter", function () { flowHover = true; });
+        flowEl.addEventListener("mouseleave", function () { flowHover = false; });
+        var lastTs = 0;
+        function flowTick(ts) {
+          var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+          lastTs = ts;
+          if (dt && !reduceMotion && !flowPaused && !flowHover && !flowTouch &&
+              Date.now() - lastInteract > 800 && flowEl.classList.contains("ready")) {
+            scrollers.forEach(function (sc) {
+              if (sc.half <= 0) return;
+              var next = sc.row.scrollLeft + sc.dir * 20 * dt;
+              if (sc.dir > 0 && next >= sc.half) next -= sc.half;
+              if (sc.dir < 0 && next <= 0) next += sc.half;
+              sc.row.scrollLeft = next;
+            });
+          }
+          requestAnimationFrame(flowTick);
+        }
+        requestAnimationFrame(flowTick);
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            scrollers.forEach(function (sc) {
+              sc.half = sc.row.scrollWidth / 2;
+              if (sc.row.scrollLeft > sc.half) sc.row.scrollLeft = sc.half;
+            });
+          }, 200);
+        });
         var flowToggle = document.getElementById("flow-toggle");
         if (flowToggle) {
           flowToggle.addEventListener("click", function () {
@@ -1389,7 +1504,7 @@
         initCarousel({ root: "order-carousel", track: "order-car-track", prev: "order-car-prev", next: "order-car-next", count: "order-car-count", autoplay: false });
 
         /* ---------- JP / EN toggle ---------- */
-        var I18N = {"木材画家":"Wood Painter","武田憲人":"Kento Takeda","木材を通した『循環』をテーマに":"On the theme of “circulation,” through wood","キャンバスではなく、木に描く。":"Painting not on canvas, but on wood.","作品アーカイブ →":"Works →","シリーズ紹介 →":"Series →","依頼について →":"Order →","お知らせ":"News","展示":"Exhibitions","一覧を見る →":"View all →","ポッドキャスト『年輪』の配信を開始します":"The podcast 『年輪』 will begin streaming","2027年カレンダーをSTORESにて販売中です":"The 2027 calendar is on sale at STORES","初個展「木の循環 / cycle」を開催しました（Artist Cafe Fukuoka）":"First solo exhibition “Cycle” held (Artist Cafe Fukuoka)","「木の循環 / cycle」 — 初個展":"“Cycle” — First Solo Exhibition","作家について":"About the Artist","作品アーカイブ":"Archive of Works","シリーズ紹介":"The Series","メディア掲載まとめ":"Media Coverage","依頼について":"Commissions","展示歴":"Exhibition History","お問い合わせ":"Contact","制作と展示の風景":"In Production & On View","木材を通した「循環」をテーマに。":"On the theme of “circulation,” through wood.","主なシリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。2026年10月時点で、作品販売60点、オーダー制作30件の実績があります。":"His main series are five: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. As of October 2026, he has sold 60 works and completed 30 commissioned pieces.","MEDIA — メディア掲載":"MEDIA — Coverage","武田憲人（Kento Takeda）":"Kento Takeda","木材画（木材 × ミクストメディア）":"Wood painting (wood × mixed media)","循環":"Circulation","福岡・六本松":"Ropponmatsu, Fukuoka","祖父が遺した木材、役目を終えた木材":"Wood left by his grandfather; wood that has finished its first life","花 ／ 仏教 ／ 大濠公園 ／ 富士山 ／ 縄文土器":"Flowers / Buddhism / Ohori Park / Mount Fuji / Jomon Pottery","該当する作品がありません。":"No works match this series.","富士山":"Mt. Fuji","花":"Flowers","仏教":"Buddhism","大濠公園":"Ohori Park","縄文土器":"Jomon Pottery","代表作「富士山シリーズ」":"The representative “Mount Fuji series”","その他のシリーズ・モチーフ":"Other Series & Motifs","「福岡」シリーズ":"The “Fukuoka” Series","BONSAIシリーズ":"BONSAI Series","EARTH":"EARTH","思い出の木材を作品化「記憶を残す木材画」":"Turn your own wood into art — “Wood Paintings That Preserve Memories”","ご相談はInstagramのDMにて":"Enquiries via Instagram DM","GROUP — 展示":"GROUP — Exhibition","EVENT — ライブペイント":"EVENT — Live Painting","SOLO — 個展":"SOLO — Solo Exhibition","SOLO — 初個展":"SOLO — First Solo Exhibition","PERMANENT — 常設展示":"PERMANENT — Permanent Display","ロッポンマツカルチャーサーキット — 酒喫茶「白昼夢」展示":"Ropponmatsu Culture Circuit — Exhibition at Sake Café “Hakuchumu”","Colive Fukuoka 2026":"Colive Fukuoka 2026","「Kento Takeda Solo Exhibition」":"“Kento Takeda Solo Exhibition”","DARUMA COFFEE 常設展示":"DARUMA COFFEE — Permanent Display","2027年カレンダーを販売中です":"The 2027 calendar is on sale","個展「Kento Takeda Solo Exhibition」を開催しました":"Solo exhibition “Kento Takeda Solo Exhibition” held","初個展「木の循環 / cycle」を開催しました":"First solo exhibition “Cycle” held","お名前":"Name","メールアドレス":"Email Address","用件の種別":"Type of Enquiry","内容":"Message","作品の購入について":"Purchasing a work","オーダー制作の相談":"Commission enquiry","展示・取材について":"Exhibitions / Press","その他":"Other","大工だった祖父が残した木材に描く、一点物の木材画。木目や節は隠さず、絵の一部として活かします。捨てられるはずだった木に新たな役目を与え、次の持ち主へ——福岡・六本松を拠点に制作しています。":"One-of-a-kind paintings on wood left by my grandfather, a carpenter. Grain and knots are made part of the picture, giving wood once destined for disposal a new role, passed on to its next owner — based in Ropponmatsu, Fukuoka.","木材画は、木そのものを画面として描く絵画です。素材は大工だった祖父が残した木材。木は一枚ごとに異なるため、同じ絵は二度と生まれません。":"A wood painting uses the wood itself as its ground. The material is wood left by my grandfather, a carpenter; no two pieces are alike, so no painting can ever be made twice.","武田憲人は、福岡・六本松を拠点に活動する木材画家です。大工だった祖父が遺した木材や役目を終えた木材に描き、捨てられるはずだった木に新たな役目を与えて次の持ち主へつなぐ——その「循環」を制作の核に置いています。":"Kento Takeda is a wood painter based in Ropponmatsu, Fukuoka. Painting on wood left by his grandfather, a carpenter, and on wood that has finished its first role, he gives wood once destined for disposal a new role and passes it on as a work of art to its next owner — that “cycle” is the core of his practice.","木は洗い、加工し、表面を整えてから描きます。木目や節、傷は木が生きてきた時間の痕跡として残し、絵の一部に。乾いた絵の具も再利用するなど、素材を使い切ることも循環の一部です。":"The wood is washed, shaped and its surface prepared before painting. Grain, knots and scars are kept as traces of the life the wood has lived, and made part of the picture. Reusing dried paint is also part of the cycle — using the material to the very end.","シリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。木の種類や木目の出方で、表情が変わります。":"The series are five: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. Their expression changes with the kind of wood and the way the grain appears.","本人が「代表作」と呼ぶシリーズ。約130作品のうち約40点を占める、最も多く選ばれているモチーフです。作品ごとに木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。":"The series the artist himself calls his signature work. It accounts for some 40 of his roughly 130 works — the most frequently chosen motif. For each piece he selects the wood’s shape, grain and scars, building up the surface with reused dried paint. The red-Fuji 《Direct》, the key visual of his first solo exhibition, also belongs to this series.","活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、尊い——戻らないからこそ日々は尊い、という思いで描いています。季節の花々に加え、クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。":"A central, signature motif of the practice. Flowers are beautiful and precious precisely because they wither — because days do not return, they are precious — that is the feeling behind these works. Alongside seasonal flowers, the series includes experiments that draw on the material itself, such as 《Gerbera on Kuromatsu》, painted on the bark of a Japanese black pine.","祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型の作品に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。":"A series depicting prayer and stillness. Its first work is 《Miroku Bosatsu Hanka Shii-zō》, modelled on the statue at Koryu-ji Temple in Kyoto. 《Lotus Box》 — a lotus painted on a box form assembled from his grandfather’s wood — and other works where wood and the forms of prayer overlap also belong here.","福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場にあった廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。":"A series depicting Ohori Park in Fukuoka. Painting outdoors in the park from spring 2025 was one of the starting points of the practice. The large work 《大濠》 depicts the Ukimi-do pavilion on a discarded wooden board found in his grandfather’s workshop, in a frame the artist made himself.","「創造力と浪漫を同時に感じさせる、これまでに最も多く描いてきたモチーフ」と本人が語るシリーズ。縄文土器の造形と文様を、木の画面に重ねて描きます。":"“A motif that evokes creativity and romance at once — the one I have painted most,” the artist says. The powerful forms and patterns of Jomon pottery are layered onto the wooden ground.","福岡にまつわる風景のシリーズ。《福岡タワー》《大濠公園 茶村橋》《OHORI 柳》など、拠点の景色を描きます。":"A series of scenes of Fukuoka. 《福岡タワー》, 《大濠公園 茶村橋》, 《OHORI 柳》 and others depict the landscape of his home base.","盆栽をモチーフにした作品群。第一作《BONSAI》（2026）は、六本松のDARUMA COFFEEでも展示・販売されました。":"Works on the motif of bonsai. The first, 《BONSAI》 (2026), was also exhibited and sold at DARUMA COFFEE in Ropponmatsu.","「循環」をテーマにしたモチーフ。《EARTH》を一作目に、テーマそのものを画面にした作品が続いています。":"A motif on the theme of the “cycle.” Beginning with 《EARTH》, works that take the theme itself as their picture have followed.","木をお持ちでない場合のオーダー制作も可能です。こちらで木材を用意し、愛犬の肖像、富士山、ロゴマークなど、ご希望のモチーフで一点物を制作します。まずはお気軽にご相談ください。":"Commissions are also possible without supplying your own wood. We prepare the wood and create a one-of-a-kind piece to your motif — a portrait of your beloved dog, Mount Fuji, a logo and more. Please feel free to enquire.","思い出の木を作品にする「記憶を残す木材画」も承っています。実家の柱、記念樹、長く使った家具など、捨てるには惜しい木をお預かりし、洗浄・加工して作品に仕上げます。個人の記念にはもちろん、企業や節目の記念にもどうぞ。":"We also accept commissions for “Wood Paintings That Preserve Memories”: entrust us with wood too precious to throw away — a pillar from a family home, a commemorative tree, furniture used for many years — and we will wash, shape and finish it into a work of art. For personal occasions, and for companies and milestones.","木材はこちらで用意、モチーフは自由":"We prepare the wood; the motif is up to you","InstagramのDMよりご連絡ください。モチーフや大きさなど、決まっていない段階でも構いません。":"Please contact us via Instagram DM. The motif and size need not be decided yet.","使う木とモチーフをご相談します。木目や節は一枚ごとに異なるため、その木だからこそ生まれる画面を一緒に考えます。":"We discuss which wood to use and the motif. As no two pieces show the same grain or knots, we think together about the picture that only that piece of wood can give rise to.","木を洗い、加工し、表面を整えてから描きます。":"The wood is washed, shaped and its surface prepared, then painted.","完成した作品をお届けします。詳細はご相談の際にご案内します。":"The finished work is delivered to you. Details are explained at the consultation stage.","流れを止める":"Pause flow","流れを動かす":"Resume flow","ライブペインティング（イベント・店頭など）も対応":"Live painting for events and in-store appearances is also available","ライブペインティングの相談":"Live painting enquiry"};
+        var I18N = {"木材画家":"Wood Painter","武田憲人":"Kento Takeda","木材を通した『循環』をテーマに":"On the theme of “circulation,” through wood","キャンバスではなく、木に描く。":"Painting not on canvas, but on wood.","作品アーカイブ →":"Works →","シリーズ紹介 →":"Series →","依頼について →":"Order →","お知らせ":"News","展示":"Exhibitions","一覧を見る →":"View all →","ポッドキャスト『年輪』の配信を開始します":"The podcast 『年輪』 will begin streaming","2027年カレンダーをSTORESにて販売中です":"The 2027 calendar is on sale at STORES","初個展「木の循環 / cycle」を開催しました（Artist Cafe Fukuoka）":"First solo exhibition “Cycle” held (Artist Cafe Fukuoka)","「木の循環 / cycle」 — 初個展":"“Cycle” — First Solo Exhibition","作家について":"About the Artist","作品アーカイブ":"Archive of Works","シリーズ紹介":"The Series","メディア掲載まとめ":"Media Coverage","依頼について":"Commissions","展示歴":"Exhibition History","お問い合わせ":"Contact","制作と展示の風景":"In Production & On View","木材を通した「循環」をテーマに。":"On the theme of “circulation,” through wood.","主なシリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。2026年10月時点で、作品販売60点、オーダー制作30件の実績があります。":"His main series are five: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. As of October 2026, he has sold 60 works and completed 30 commissioned pieces.","MEDIA — メディア掲載":"MEDIA — Coverage","武田憲人（Kento Takeda）":"Kento Takeda","木材画（木材 × ミクストメディア）":"Wood painting (wood × mixed media)","循環":"Circulation","福岡・六本松":"Ropponmatsu, Fukuoka","祖父が遺した木材、役目を終えた木材":"Wood left by his grandfather; wood that has finished its first life","花 ／ 仏教 ／ 大濠公園 ／ 富士山 ／ 縄文土器":"Flowers / Buddhism / Ohori Park / Mount Fuji / Jomon Pottery","該当する作品がありません。":"No works match this series.","富士山":"Mt. Fuji","花":"Flowers","仏教":"Buddhism","大濠公園":"Ohori Park","縄文土器":"Jomon Pottery","代表作「富士山シリーズ」":"The representative “Mount Fuji series”","その他のシリーズ・モチーフ":"Other Series & Motifs","「福岡」シリーズ":"The “Fukuoka” Series","BONSAIシリーズ":"BONSAI Series","EARTH":"EARTH","思い出の木材を作品化「記憶を残す木材画」":"Turn your own wood into art — “Wood Paintings That Preserve Memories”","ご相談はInstagramのDMにて":"Enquiries via Instagram DM","GROUP — 展示":"GROUP — Exhibition","EVENT — ライブペイント":"EVENT — Live Painting","SOLO — 個展":"SOLO — Solo Exhibition","SOLO — 初個展":"SOLO — First Solo Exhibition","PERMANENT — 常設展示":"PERMANENT — Permanent Display","ロッポンマツカルチャーサーキット — 酒喫茶「白昼夢」展示":"Ropponmatsu Culture Circuit — Exhibition at Sake Café “Hakuchumu”","Colive Fukuoka 2026":"Colive Fukuoka 2026","「Kento Takeda Solo Exhibition」":"“Kento Takeda Solo Exhibition”","DARUMA COFFEE 常設展示":"DARUMA COFFEE — Permanent Display","2027年カレンダーを販売中です":"The 2027 calendar is on sale","個展「Kento Takeda Solo Exhibition」を開催しました":"Solo exhibition “Kento Takeda Solo Exhibition” held","初個展「木の循環 / cycle」を開催しました":"First solo exhibition “Cycle” held","お名前":"Name","メールアドレス":"Email Address","用件の種別":"Type of Enquiry","内容":"Message","作品の購入について":"Purchasing a work","オーダー制作の相談":"Commission enquiry","展示・取材について":"Exhibitions / Press","その他":"Other","大工だった祖父が残した木材に描く、一点物の木材画。木目や節は隠さず、絵の一部として活かします。捨てられるはずだった木に新たな役目を与え、次の持ち主へ——福岡・六本松を拠点に制作しています。":"One-of-a-kind paintings on wood left by my grandfather, a carpenter. Grain and knots are made part of the picture, giving wood once destined for disposal a new role, passed on to its next owner — based in Ropponmatsu, Fukuoka.","木材画は、木そのものを画面として描く絵画です。素材は大工だった祖父が残した木材。木は一枚ごとに異なるため、同じ絵は二度と生まれません。":"A wood painting uses the wood itself as its ground. The material is wood left by my grandfather, a carpenter; no two pieces are alike, so no painting can ever be made twice.","武田憲人は、福岡・六本松を拠点に活動する木材画家です。大工だった祖父が遺した木材や役目を終えた木材に描き、捨てられるはずだった木に新たな役目を与えて次の持ち主へつなぐ——その「循環」を制作の核に置いています。":"Kento Takeda is a wood painter based in Ropponmatsu, Fukuoka. Painting on wood left by his grandfather, a carpenter, and on wood that has finished its first role, he gives wood once destined for disposal a new role and passes it on as a work of art to its next owner — that “cycle” is the core of his practice.","木は洗い、加工し、表面を整えてから描きます。木目や節、傷は木が生きてきた時間の痕跡として残し、絵の一部に。乾いた絵の具も再利用するなど、素材を使い切ることも循環の一部です。":"The wood is washed, shaped and its surface prepared before painting. Grain, knots and scars are kept as traces of the life the wood has lived, and made part of the picture. Reusing dried paint is also part of the cycle — using the material to the very end.","シリーズは、花、仏教、大濠公園、富士山、縄文土器の五つ。木の種類や木目の出方で、表情が変わります。":"The series are five: Flowers, Buddhism, Ohori Park, Mount Fuji and Jomon Pottery. Their expression changes with the kind of wood and the way the grain appears.","本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。":"The series the artist calls his signature work — some 40 of his roughly 130 works, and his most-chosen motif. For each piece he selects the wood's shape, grain and scars, building up the surface with reused dried paint. The red-Fuji 《Direct》, key visual of his first solo exhibition, is also one of these works.","活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。":"A central, signature motif of the practice, painted in the belief that flowers are beautiful and precious precisely because they wither — and days precious because they never return. It also includes experiments that draw on the material itself, such as 《Gerbera on Kuromatsu》, painted on the bark of a Japanese black pine.","祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。":"A series depicting prayer and stillness. Its first work is 《Miroku Bosatsu Hanka Shii-zō》, modelled on the statue at Koryu-ji Temple in Kyoto. Works such as 《Lotus Box》 — a lotus painted on a box form assembled from his grandfather's wood — bring wood and the forms of prayer together.","福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。":"A series depicting Ohori Park in Fukuoka. Painting outdoors there from spring 2025 was one of the starting points of his practice. The large work 《Ohori》 depicts the Ukimi-do pavilion on a discarded wooden board from his grandfather's workshop, in a frame he made himself.","「創造力と浪漫を同時に感じさせる」と本人が語る、最も多く描いてきたモチーフ。縄文土器の造形と文様を、木の画面に重ねて描きます。":"A motif that evokes creativity and romance at once — the one he has painted most, the artist says. The forms and patterns of Jomon pottery are layered onto the wooden ground.","福岡にまつわる風景のシリーズ。《福岡タワー》《大濠公園 茶村橋》《OHORI 柳》など、拠点の景色を描きます。":"A series of scenes of Fukuoka. 《福岡タワー》, 《大濠公園 茶村橋》, 《OHORI 柳》 and others depict the landscape of his home base.","盆栽をモチーフにした作品群。第一作《BONSAI》（2026）は、六本松のDARUMA COFFEEでも展示・販売されました。":"Works on the motif of bonsai. The first, 《BONSAI》 (2026), was also exhibited and sold at DARUMA COFFEE in Ropponmatsu.","「循環」をテーマにしたモチーフ。《EARTH》を一作目に、テーマそのものを画面にした作品が続いています。":"A motif on the theme of the “cycle.” Beginning with 《EARTH》, works that take the theme itself as their picture have followed.","木をお持ちでない場合のオーダー制作も可能です。こちらで木材を用意し、愛犬の肖像、富士山、ロゴマークなど、ご希望のモチーフで一点物を制作します。まずはお気軽にご相談ください。":"Commissions are also possible without supplying your own wood. We prepare the wood and create a one-of-a-kind piece to your motif — a portrait of your beloved dog, Mount Fuji, a logo and more. Please feel free to enquire.","思い出の木を作品にする「記憶を残す木材画」も承っています。実家の柱、記念樹、長く使った家具など、捨てるには惜しい木をお預かりし、洗浄・加工して作品に仕上げます。個人の記念にはもちろん、企業や節目の記念にもどうぞ。":"We also accept commissions for “Wood Paintings That Preserve Memories”: entrust us with wood too precious to throw away — a pillar from a family home, a commemorative tree, furniture used for many years — and we will wash, shape and finish it into a work of art. For personal occasions, and for companies and milestones.","木材はこちらで用意、モチーフは自由":"We prepare the wood; the motif is up to you","InstagramのDMよりご連絡ください。モチーフや大きさなど、決まっていない段階でも構いません。":"Please contact us via Instagram DM. The motif and size need not be decided yet.","使う木とモチーフをご相談します。木目や節は一枚ごとに異なるため、その木だからこそ生まれる画面を一緒に考えます。":"We discuss which wood to use and the motif. As no two pieces show the same grain or knots, we think together about the picture that only that piece of wood can give rise to.","木を洗い、加工し、表面を整えてから描きます。":"The wood is washed, shaped and its surface prepared, then painted.","完成した作品をお届けします。詳細はご相談の際にご案内します。":"The finished work is delivered to you. Details are explained at the consultation stage.","流れを止める":"Pause flow","流れを動かす":"Resume flow","ライブペインティング（イベント・店頭など）も対応":"Live painting for events and in-store appearances is also available","ライブペインティングの相談":"Live painting enquiry"};
         var LEAF_SEL = "p, span, div, li, dt, dd, h1, h2, h3, a, button, label, figcaption, option";
         function norm(s) { return s.replace(/\s+/g, " ").trim(); }
         var jpTitle = document.title;
