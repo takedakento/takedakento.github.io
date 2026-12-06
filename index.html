@@ -650,6 +650,12 @@
       .hero-sign { margin: 26px 0 2px; }
       .hero-sign img { width: 220px; max-width: 60vw; height: auto; display: block; }
     </style>
+    <style>
+      /* ===== 2026-12 revision 10: full-width exhibition venue visual
+         (many works on the walls) placed right after the Works section ===== */
+      .venue-wide { margin: clamp(56px, 7vw, 96px) 0 0; }
+      .venue-wide img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    </style>
   </head>
 
   <body>
@@ -857,6 +863,11 @@
           </div>
         </div>
       </section>
+
+      <!-- ===== Exhibition venue: many works on the walls (full width) ===== -->
+      <figure class="venue-wide rv">
+        <img class="lb-single" src="images/exhibition-venue-wide.jpg" alt="個展会場に並ぶ作品群" data-title="個展会場の様子" loading="lazy" />
+      </figure>
 
       <!-- ===== Series ===== -->
       <section class="blk" id="series">
