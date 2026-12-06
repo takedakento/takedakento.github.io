@@ -483,8 +483,9 @@
       @media (prefers-reduced-motion: reduce) { .ftrack { animation: none; } .flow-row { overflow-x: auto; } }
       /* --- order gallery (carousel) --- */
       .order-gal-h { font-family: var(--serif-jp); font-size: 13px; letter-spacing: .3em; color: var(--muted); margin: clamp(30px, 4vw, 44px) 0 14px; }
-      #order-carousel { max-width: 460px; margin-inline: auto; }
-      .order-car-track .car-slide { flex: 0 0 100%; }
+      .order-car-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; overflow: visible; padding-bottom: 0; }
+      .order-car-track .car-slide { flex: none; width: auto; }
+      @media (max-width: 640px) { .order-car-track { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } }
       .order-car-track .car-slide img { aspect-ratio: 1 / 1; }
       .car-count.order-car-count { margin-bottom: clamp(36px, 4.5vw, 52px); }
       /* --- media video block --- */
@@ -1022,10 +1023,7 @@
               <figure class="car-slide"><img src="images/order-ex-19.jpg" data-cuts="images/order-ex-19-d1.jpg,images/order-ex-19-d2.jpg" alt="オーダー作品（ロゴ）" loading="lazy" /><figcaption data-en="Commissioned work (a logo)">オーダー作品（ロゴ）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-16.jpg" data-cuts="images/order-ex-16-d1.jpg,images/order-ex-16-d2.jpg" alt="オーダー作品（雪）" loading="lazy" /><figcaption data-en="Commissioned work (snow)">オーダー作品（雪）</figcaption></figure>
             </div>
-            <button class="car-btn prev" id="order-car-prev" type="button" aria-label="前の制作例へ">‹</button>
-            <button class="car-btn next" id="order-car-next" type="button" aria-label="次の制作例へ">›</button>
           </div>
-          <p class="car-count order-car-count" id="order-car-count"></p>
           <ol class="flow rv">
             <li>
               <div class="step" data-en="&lt;span class=&quot;n&quot;&gt;01&lt;/span&gt;Consultation"><span class="n">01</span>ご相談</div>
@@ -1817,7 +1815,6 @@
           startAuto();
         }
         initCarousel({ root: "carousel", track: "car-track", prev: "car-prev", next: "car-next", count: "car-count", autoplay: true });
-        initCarousel({ root: "order-carousel", track: "order-car-track", prev: "order-car-prev", next: "order-car-next", count: "order-car-count", autoplay: false });
         initCarousel({ root: "media-carousel", track: "media-car-track", prev: "media-car-prev", next: "media-car-next", count: "media-car-count", autoplay: false });
         initCarousel({ root: "bio-carousel", track: "bio-car-track", prev: "bio-car-prev", next: "bio-car-next", count: "bio-car-count", autoplay: false });
 
