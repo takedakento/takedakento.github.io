@@ -651,10 +651,11 @@
       .bio-sign img { width: 215px; max-width: 60vw; height: auto; display: inline-block; }
     </style>
     <style>
-      /* ===== 2026-12 revision 10: full-width exhibition venue visual
-         (many works on the walls) placed right after the Works section ===== */
-      .venue-wide { margin: clamp(56px, 7vw, 96px) 0 0; }
-      .venue-wide img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+      /* ===== 2026-12 revision 10/12: exhibition venue visual (many works
+         on the walls) right after the Works section. Revision 12: no longer
+         full-bleed — sits inside .wrap at a capped, ordinary size ===== */
+      .venue-wide { margin: clamp(48px, 6vw, 72px) auto 0; max-width: 880px; }
+      .venue-wide img { display: block; width: 100%; height: auto; max-height: 600px; object-fit: cover; cursor: zoom-in; }
     </style>
   </head>
 
@@ -804,7 +805,7 @@
               <figure><img src="images/proc-paint.jpg" alt="木材に描く手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">04</span><span class="proc-name" data-en="Painting">描く</span></figcaption></figure>
             </div>
           </div>
-          <div class="bio-sign rv">
+          <div class="bio-sign">
             <img src="images/signature-logo.png" alt="Kento Takeda サイン" loading="lazy" />
           </div>
         </div>
@@ -864,10 +865,12 @@
         </div>
       </section>
 
-      <!-- ===== Exhibition venue: many works on the walls (full width) ===== -->
-      <figure class="venue-wide rv">
-        <img class="lb-single" src="images/exhibition-venue-wide.jpg" alt="個展会場に並ぶ作品群" data-title="個展会場の様子" loading="lazy" />
-      </figure>
+      <!-- ===== Exhibition venue: many works on the walls ===== -->
+      <div class="wrap">
+        <figure class="venue-wide rv">
+          <img class="lb-single" src="images/exhibition-venue-wide.jpg" alt="個展会場に並ぶ作品群" data-title="個展会場の様子" loading="lazy" />
+        </figure>
+      </div>
 
       <!-- ===== Series ===== -->
       <section class="blk" id="series">
