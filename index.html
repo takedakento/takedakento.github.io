@@ -656,6 +656,8 @@
          full-bleed — sits inside .wrap at a capped, ordinary size ===== */
       .venue-wide { margin: clamp(48px, 6vw, 72px) auto 0; max-width: 460px; }
       .venue-wide img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+      .venue-video { margin: 44px auto 0; max-width: 300px; }
+      .venue-video video { display: block; width: 100%; height: auto; }
     </style>
     <style>
       /* ===== 2026-12 revision 13: signature also in the footer (the
@@ -842,6 +844,8 @@
               <figure class="car-slide"><img src="images/scene-hands.jpg" alt="木の板に描く手元" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-gallery2.jpg" alt="個展会場に立つ武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-woods.jpg" alt="公園の木々の中で描く武田憲人" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-smallworks.jpg" alt="木の床に並ぶ花の小作品" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-display.jpg" alt="展示された作品と作家の名刺" loading="lazy" /></figure>
             </div>
             <button class="car-btn prev" id="car-prev" type="button" aria-label="前の写真へ">‹</button>
             <button class="car-btn next" id="car-next" type="button" aria-label="次の写真へ">›</button>
@@ -876,6 +880,7 @@
         <figure class="venue-wide rv">
           <img class="lb-single" src="images/exhibition-venue-wide.jpg" alt="個展会場に並ぶ作品群" data-title="個展会場の様子" loading="lazy" />
         </figure>
+        <figure class="venue-video rv"><video src="images/works-gloss.mp4" poster="images/works-gloss-poster.jpg" autoplay muted loop playsinline></video></figure>
       </div>
 
       <!-- ===== Series ===== -->
@@ -999,9 +1004,10 @@
           <div class="carousel rv" id="order-carousel">
             <div class="car-track order-car-track" id="order-car-track">
               <figure class="car-slide"><img src="images/kt-121.jpg" data-cuts="images/kt-121-d1.jpg,images/kt-121-d3.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
-              <figure class="car-slide"><img src="images/kt-040.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
-                          <figure class="car-slide"><img src="images/order-ex-01.jpg" data-cuts="images/order-ex-01-d1.jpg,images/order-ex-01-d2.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
+              <figure class="car-slide"><img src="images/kt-040.jpg" data-cuts="images/kt-040-d1.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
+              <figure class="car-slide"><img src="images/order-ex-01.jpg" data-cuts="images/order-ex-01-d1.jpg,images/order-ex-01-d2.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
               <figure class="car-slide"><img class="fit-contain" src="images/order-ex-02.jpg" data-cuts="images/order-ex-02-d1.jpg,images/order-ex-02-d2.jpg,images/order-ex-02-d3.jpg" alt="オーダー作品（ボトル）" loading="lazy" /><figcaption data-en="Commissioned work (a bottle)">オーダー作品（ボトル）</figcaption></figure>
+              <figure class="car-slide"><img src="images/order-ex-20.jpg" data-cuts="images/order-ex-20-d1.jpg,images/order-ex-20-d2.jpg,images/order-ex-20-d3.jpg" alt="オーダー作品（発酵studio）" loading="lazy" /><figcaption data-en="Commissioned work (Hakko Studio)">オーダー作品（発酵studio）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-03.jpg" data-cuts="images/order-ex-03-d1.jpg,images/order-ex-03-d2.jpg" alt="オーダー作品（店舗ロゴ）" loading="lazy" /><figcaption data-en="Commissioned work (a shop logo)">オーダー作品（店舗ロゴ）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-04.jpg" data-cuts="images/order-ex-04-d1.jpg,images/order-ex-04-d2.jpg,images/order-ex-04-d3.jpg" alt="オーダー作品（月夜）" loading="lazy" /><figcaption data-en="Commissioned work (a moonlit night)">オーダー作品（月夜）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-06.jpg" data-cuts="images/order-ex-06-d1.jpg,images/order-ex-06-d2.jpg,images/order-ex-06-d3.jpg" alt="オーダー作品（逹磨珈琲）" loading="lazy" /><figcaption data-en="Commissioned work (Daruma Coffee)">オーダー作品（逹磨珈琲）</figcaption></figure>
@@ -1014,11 +1020,10 @@
               <figure class="car-slide"><img src="images/order-ex-13.jpg" data-cuts="images/order-ex-13-d1.jpg,images/order-ex-13-d2.jpg" alt="オーダー作品（スズラン）" loading="lazy" /><figcaption data-en="Commissioned work (lily of the valley)">オーダー作品（スズラン）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-14.jpg" data-cuts="images/order-ex-14-d1.jpg,images/order-ex-14-d2.jpg,images/order-ex-14-d3.jpg" alt="オーダー作品（抽象）" loading="lazy" /><figcaption data-en="Commissioned work (abstract)">オーダー作品（抽象）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-15.jpg" data-cuts="images/order-ex-15-d1.jpg,images/order-ex-15-d2.jpg,images/order-ex-15-d3.jpg" alt="オーダー作品（愛犬）" loading="lazy" /><figcaption data-en="Commissioned work (a beloved dog)">オーダー作品（愛犬）</figcaption></figure>
-              <figure class="car-slide"><img src="images/order-ex-16.jpg" data-cuts="images/order-ex-16-d1.jpg,images/order-ex-16-d2.jpg" alt="オーダー作品（雪）" loading="lazy" /><figcaption data-en="Commissioned work (snow)">オーダー作品（雪）</figcaption></figure>
               <figure class="car-slide"><img src="images/order-ex-17.jpg" data-cuts="images/order-ex-17-d1.jpg" alt="オーダー作品（アジサイ）" loading="lazy" /><figcaption data-en="Commissioned work (hydrangea)">オーダー作品（アジサイ）</figcaption></figure>
-              <figure class="car-slide"><img src="images/order-ex-18.jpg" data-cuts="images/order-ex-18-d1.jpg,images/order-ex-18-d2.jpg" alt="オーダー作品（チューリップ）" loading="lazy" /><figcaption data-en="Commissioned work (tulips)">オーダー作品（チューリップ）</figcaption></figure>
-              <figure class="car-slide"><img src="images/order-ex-19.jpg" data-cuts="images/order-ex-19-d1.jpg,images/order-ex-19-d2.jpg" alt="オーダー作品（風）" loading="lazy" /><figcaption data-en="Commissioned work (the character for wind)">オーダー作品（風）</figcaption></figure>
-              <figure class="car-slide"><img src="images/order-ex-20.jpg" data-cuts="images/order-ex-20-d1.jpg,images/order-ex-20-d2.jpg,images/order-ex-20-d3.jpg" alt="オーダー作品（発酵studio）" loading="lazy" /><figcaption data-en="Commissioned work (Hakko Studio)">オーダー作品（発酵studio）</figcaption></figure>
+              <figure class="car-slide"><img src="images/order-ex-18.jpg" data-cuts="images/order-ex-18-d1.jpg,images/order-ex-18-d2.jpg" alt="オーダー作品（結婚式の記念）" loading="lazy" /><figcaption data-en="Commissioned work (a wedding keepsake)">オーダー作品（結婚式の記念）</figcaption></figure>
+              <figure class="car-slide"><img src="images/order-ex-19.jpg" data-cuts="images/order-ex-19-d1.jpg,images/order-ex-19-d2.jpg" alt="オーダー作品（ロゴ）" loading="lazy" /><figcaption data-en="Commissioned work (a logo)">オーダー作品（ロゴ）</figcaption></figure>
+              <figure class="car-slide"><img src="images/order-ex-16.jpg" data-cuts="images/order-ex-16-d1.jpg,images/order-ex-16-d2.jpg" alt="オーダー作品（雪）" loading="lazy" /><figcaption data-en="Commissioned work (snow)">オーダー作品（雪）</figcaption></figure>
             </div>
             <button class="car-btn prev" id="order-car-prev" type="button" aria-label="前の制作例へ">‹</button>
             <button class="car-btn next" id="order-car-next" type="button" aria-label="次の制作例へ">›</button>
