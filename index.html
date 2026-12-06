@@ -659,6 +659,10 @@
       .venue-wide { margin: clamp(48px, 6vw, 72px) auto 0; max-width: 460px; }
       .venue-wide img { display: block; width: 100%; height: auto; cursor: zoom-in; }
       .venue-video { margin: 44px auto 0; max-width: 300px; }
+      .blk { position: relative; }
+      .shavings { position: absolute; width: clamp(130px, 18vw, 230px); mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
+      .shavings.bl { left: max(6px, calc(50% - 620px)); bottom: 6px; }
+      .shavings.tr { right: max(6px, calc(50% - 620px)); top: 10px; transform: scale(-1, -1); }
       .venue-video video { display: block; width: 100%; height: auto; }
     </style>
     <style>
@@ -757,6 +761,7 @@
 
       <!-- ===== Biography ===== -->
       <section class="blk" id="biography">
+        <img class="shavings bl" src="images/shavings.jpg" alt="" aria-hidden="true" loading="lazy" />
         <div class="wrap">
           <div class="sec-head rv">
             <h2 class="sec-en">Biography</h2>
@@ -984,6 +989,7 @@
 
       <!-- ===== Order ===== -->
       <section class="blk" id="order">
+        <img class="shavings tr" src="images/shavings.jpg" alt="" aria-hidden="true" loading="lazy" />
         <div class="wrap">
           <div class="sec-head rv">
             <h2 class="sec-en">Order</h2>
