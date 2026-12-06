@@ -606,6 +606,28 @@
       .lb-nav[hidden] { display: none; }
       @media (max-width: 640px) { .lb-nav { font-size: 30px; padding: 8px; } .lb-fig img { max-height: 76vh; } }
     </style>
+    <style>
+      /* ===== 2026-12 revision 6: exhibition posters beside the title /
+         media coverage carousel ===== */
+      /* --- exhibitions: the poster moves inside the body block and sits
+         beside the title as a small thumbnail, at every viewport width.
+         The row grid returns to two columns (when / body); inside the
+         body, text and poster are a flex row, so on phones the poster
+         stays next to the title instead of dropping below it. --- */
+      .exh-row.has-thumb { grid-template-columns: 170px 1fr; }
+      .exh-body.with-poster { display: flex; align-items: flex-start; gap: clamp(14px, 2.4vw, 24px); }
+      .exh-body .exh-text { flex: 1 1 auto; min-width: 0; }
+      .exh-body .exh-thumb.poster { flex: 0 0 auto; width: clamp(84px, 11vw, 104px); }
+      .exh-body .exh-thumb.poster img { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
+      @media (max-width: 900px) {
+        .exh-row.has-thumb { grid-template-columns: 1fr; }
+        .exh-body .exh-thumb.poster { width: 88px; }
+      }
+      /* --- media coverage carousel (under the TV block) --- */
+      .media-car-h { font-size: 11px; letter-spacing: .3em; color: var(--muted); margin: 22px 0 12px; }
+      .media-car-track .car-slide { flex: 0 0 min(84vw, 460px); }
+      .media-car-track .car-slide img { aspect-ratio: 16 / 9; }
+    </style>
   </head>
 
   <body>
@@ -852,6 +874,20 @@
                 <li><b>RKB毎日放送「タダイマ！」</b><span class="d">2026.10.22 放送</span></li>
               </ul>
             </div>
+            <p class="media-car-h" data-en="On Air — Broadcast Stills">放送の様子</p>
+            <div class="carousel" id="media-carousel">
+              <div class="car-track media-car-track" id="media-car-track">
+                <figure class="car-slide"><img src="images/media-tnc-portrait.jpg" alt="テレビ西日本「ミライへの1minutes」で紹介される武田憲人" loading="lazy" /><figcaption data-en="TV Nishinippon “Mirai e no 1minutes”">テレビ西日本「ミライへの1minutes」</figcaption></figure>
+                <figure class="car-slide"><img src="images/media-tnc-workshop.jpg" alt="テレビ西日本「ミライへの1minutes」、工房で木材を切る武田憲人" loading="lazy" /><figcaption data-en="TV Nishinippon “Mirai e no 1minutes”">テレビ西日本「ミライへの1minutes」</figcaption></figure>
+                <figure class="car-slide"><img src="images/media-tnc-works.jpg" alt="テレビ西日本「ミライへの1minutes」で紹介された作品" loading="lazy" /><figcaption data-en="TV Nishinippon “Mirai e no 1minutes”">テレビ西日本「ミライへの1minutes」</figcaption></figure>
+                <figure class="car-slide"><img src="images/media-rkb-gallery.jpg" alt="RKB毎日放送「タダイマ！」、Artist Cafe Fukuokaの展示室に立つ武田憲人" loading="lazy" /><figcaption data-en="RKB “Tadaima!”">RKB毎日放送「タダイマ！」</figcaption></figure>
+                <figure class="car-slide"><img src="images/media-rkb-workshop.jpg" alt="RKB毎日放送「タダイマ！」、工房で取材を受ける武田憲人" loading="lazy" /><figcaption data-en="RKB “Tadaima!”">RKB毎日放送「タダイマ！」</figcaption></figure>
+                <figure class="car-slide"><img src="images/media-filming.jpg" alt="大濠公園でテレビ番組の撮影を受ける武田憲人" loading="lazy" /><figcaption data-en="On location — a TV shoot at Ohori Park">大濠公園でのテレビ撮影の様子</figcaption></figure>
+              </div>
+              <button class="car-btn prev" id="media-car-prev" type="button" aria-label="前の写真へ">‹</button>
+              <button class="car-btn next" id="media-car-next" type="button" aria-label="次の写真へ">›</button>
+            </div>
+            <p class="car-count" id="media-car-count"></p>
             <div class="media-cat">
               <div class="mc-name" data-en="&lt;span class=&quot;en&quot;&gt;RADIO&lt;/span&gt;Radio"><span class="en">RADIO</span>ラジオ</div>
               <ul>
@@ -973,11 +1009,13 @@
                 <div class="d">MAY 5 — MAY 10</div>
                 <span class="tag">SOLO — 初個展</span>
               </div>
-              <div class="exh-body">
-                <p class="t">「木の循環 / cycle」 — 初個展</p>
-                <p class="m" data-en="Artist Cafe Fukuoka (Fukuoka)&lt;br /&gt;His first solo exhibition of wood paintings. About 80 works were shown, with 574 visitors over five days.">Artist Cafe Fukuoka（福岡）<br />木材画の初個展。約80点を展示し、5日間で574名が来場しました。</p>
+              <div class="exh-body with-poster">
+                <div class="exh-text">
+                  <p class="t">「木の循環 / cycle」 — 初個展</p>
+                  <p class="m" data-en="Artist Cafe Fukuoka (Fukuoka)&lt;br /&gt;His first solo exhibition of wood paintings. About 80 works were shown, with 574 visitors over five days.">Artist Cafe Fukuoka（福岡）<br />木材画の初個展。約80点を展示し、5日間で574名が来場しました。</p>
+                </div>
+                <div class="exh-thumb poster"><img class="lb-single" src="images/exhibition-cycle-visual.jpg" alt="初個展「木の循環 / cycle」のポスター" data-title="初個展「木の循環 / cycle」のポスター" loading="lazy" /></div>
               </div>
-              <div class="exh-thumb poster"><img class="lb-single" src="images/exhibition-cycle-visual.jpg" alt="初個展「木の循環 / cycle」のポスター" data-title="初個展「木の循環 / cycle」のポスター" loading="lazy" /></div>
             </div>
             <div class="exh-row has-thumb">
               <div class="exh-when">
@@ -985,11 +1023,13 @@
                 <div class="d">JUL 7 — JUL 20</div>
                 <span class="tag">SOLO — 個展</span>
               </div>
-              <div class="exh-body">
-                <p class="t">「Kento Takeda Solo Exhibition」</p>
-                <p class="m" data-en="Former Fukuoka Prefectural Public Hall Kihin-kan (Fukuoka; national Important Cultural Property)&lt;br /&gt;His second solo exhibition. About 50–60 works were shown, and 《博多祇園山笠 二〇二六 中洲流》 was created live during the exhibition.">旧福岡県公会堂貴賓館（福岡、国の重要文化財）<br />2回目の個展。約50〜60点を展示し、在廊中に《博多祇園山笠 二〇二六 中洲流》をライブ制作しました。</p>
+              <div class="exh-body with-poster">
+                <div class="exh-text">
+                  <p class="t">「Kento Takeda Solo Exhibition」</p>
+                  <p class="m" data-en="Former Fukuoka Prefectural Public Hall Kihin-kan (Fukuoka; national Important Cultural Property)&lt;br /&gt;His second solo exhibition. About 50–60 works were shown, and 《博多祇園山笠 二〇二六 中洲流》 was created live during the exhibition.">旧福岡県公会堂貴賓館（福岡、国の重要文化財）<br />2回目の個展。約50〜60点を展示し、在廊中に《博多祇園山笠 二〇二六 中洲流》をライブ制作しました。</p>
+                </div>
+                <div class="exh-thumb poster"><img class="lb-single" src="images/exhibition-kihinkan-visual.jpg" alt="個展「Kento Takeda Solo Exhibition」のポスター（旧福岡県公会堂貴賓館）" data-title="個展「Kento Takeda Solo Exhibition」のポスター" loading="lazy" /></div>
               </div>
-              <div class="exh-thumb poster"><img class="lb-single" src="images/exhibition-kihinkan-visual.jpg" alt="個展「Kento Takeda Solo Exhibition」のポスター（旧福岡県公会堂貴賓館）" data-title="個展「Kento Takeda Solo Exhibition」のポスター" loading="lazy" /></div>
             </div>
             <div class="exh-row">
               <div class="exh-when">
@@ -1448,6 +1488,16 @@
         var flowTouch = false;
         var lastInteract = 0;
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var lastTapTile = null;
+        var lastTapAt = 0;
+        function openTile(tile) {
+          if (!tile) return;
+          var now = Date.now();
+          if (lastTapTile === tile && now - lastTapAt < 600) return;
+          lastTapTile = tile; lastTapAt = now;
+          var w = WORKS[parseInt(tile.getAttribute("data-w"), 10)];
+          if (w) openLightbox([w.img], (lang === "en" && w.title_en) ? w.title_en : w.title);
+        }
         function attachDrag(row) {
           var down = false, startX = 0, startL = 0;
           row.addEventListener("pointerdown", function (e) {
@@ -1473,6 +1523,44 @@
           row.addEventListener("pointerup", endDrag);
           row.addEventListener("pointercancel", endDrag);
           row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+          /* Tap-to-enlarge for touch devices, bound once per row.
+             The revision-5 path relied on pointerup + elementFromPoint,
+             which iOS Safari does not deliver reliably on a natively
+             scrolling row (the touch turns into a scroll, pointer events
+             are cancelled or retargeted, and no usable pointerup reaches
+             the container). This path uses raw touch events instead:
+             touchstart records the tile under the finger via e.target
+             and stops the auto-flow; touchend opens the lightbox when
+             the gesture was a tap — total movement <= 10px and duration
+             <= 500ms — regardless of what pointer events did. Swipes
+             exceed the movement budget and never open it. */
+          if (!row.dataset.tapBound) {
+            row.dataset.tapBound = "1";
+            var tX = 0, tY = 0, tT = 0, tDist = 0, tTile = null;
+            row.addEventListener("touchstart", function (e) {
+              var t = e.changedTouches[0];
+              tX = t.clientX; tY = t.clientY; tT = Date.now(); tDist = 0;
+              tTile = e.target && e.target.closest ? e.target.closest(".ftile") : null;
+              flowTouch = true;
+              lastInteract = Date.now();
+            }, { passive: true });
+            row.addEventListener("touchmove", function (e) {
+              var t = e.changedTouches[0];
+              var dx = t.clientX - tX, dy = t.clientY - tY;
+              var d = Math.sqrt(dx * dx + dy * dy);
+              if (d > tDist) tDist = d;
+            }, { passive: true });
+            row.addEventListener("touchend", function () {
+              flowTouch = false;
+              lastInteract = Date.now();
+              if (tTile && tDist <= 10 && Date.now() - tT <= 500) openTile(tTile);
+              tTile = null;
+            });
+            row.addEventListener("touchcancel", function () {
+              tTile = null;
+              flowTouch = false;
+            });
+          }
         }
         function setupScrollers() {
           scrollers = [];
@@ -1491,7 +1579,7 @@
         var flowDownY = 0;
         flowEl.addEventListener("pointerdown", function (e) {
           flowDownX = e.clientX; flowDownY = e.clientY; flowDragDist = 0;
-          var el = document.elementFromPoint(e.clientX, e.clientY);
+          var el = e.target && e.target.closest ? e.target : document.elementFromPoint(e.clientX, e.clientY);
           flowDownTile = el && el.closest ? el.closest(".ftile") : null;
         });
         flowEl.addEventListener("pointermove", function (e) {
@@ -1500,10 +1588,13 @@
           var d = Math.sqrt(dx * dx + dy * dy);
           if (d > flowDragDist) flowDragDist = d;
         });
-        flowEl.addEventListener("pointerup", function () {
-          if (flowDragDist <= 8 && flowDownTile) {
-            var w = WORKS[parseInt(flowDownTile.getAttribute("data-w"), 10)];
-            if (w) openLightbox([w.img], (lang === "en" && w.title_en) ? w.title_en : w.title);
+        flowEl.addEventListener("pointerup", function (e) {
+          /* Mouse / pen only: touch taps are handled by the touchstart /
+             touchend path bound per row in attachDrag, because iOS Safari
+             does not reliably deliver this pointerup for taps on the
+             scrolling rows. openTile de-duplicates repeat opens. */
+          if ((e.pointerType === "mouse" || e.pointerType === "pen") && flowDragDist <= 8 && flowDownTile) {
+            openTile(flowDownTile);
           }
           flowDownTile = null;
         });
@@ -1609,6 +1700,7 @@
         }
         initCarousel({ root: "carousel", track: "car-track", prev: "car-prev", next: "car-next", count: "car-count", autoplay: true });
         initCarousel({ root: "order-carousel", track: "order-car-track", prev: "order-car-prev", next: "order-car-next", count: "order-car-count", autoplay: false });
+        initCarousel({ root: "media-carousel", track: "media-car-track", prev: "media-car-prev", next: "media-car-next", count: "media-car-count", autoplay: false });
 
         /* ---------- JP / EN toggle ---------- */
         var I18N = {"木材画家":"Wood Painter","武田憲人":"Kento Takeda","木材を通した『循環』をテーマに":"On the theme of “circulation,” through wood","キャンバスではなく、木に描く。":"Painting not on canvas, but on wood.","作品アーカイブ →":"Works →","シリーズ紹介 →":"Series →","依頼について →":"Order →","お知らせ":"News","展示":"Exhibitions","一覧を見る →":"View all →","ポッドキャスト『年輪』の配信を開始します":"The podcast 『年輪』 will begin streaming","2027年カレンダーをSTORESにて販売中です":"The 2027 calendar is on sale at STORES","初個展「木の循環 / cycle」を開催しました（Artist Cafe Fukuoka）":"First solo exhibition “Cycle” held (Artist Cafe Fukuoka)","「木の循環 / cycle」 — 初個展":"“Cycle” — First Solo Exhibition","作家について":"About the Artist","作品アーカイブ":"Archive of Works","シリーズ紹介":"The Series","メディア掲載まとめ":"Media Coverage","依頼について":"Commissions","展示歴":"Exhibition History","お問い合わせ":"Contact","制作と展示の風景":"In Production & On View","木材を通した「循環」をテーマに。":"On the theme of “circulation,” through wood.","主なシリーズは、花、仏教、大濠公園、福岡、富士山の五つ。2026年10月時点で、作品販売60点、オーダー制作30件の実績があります。":"His main series are five: Flowers, Buddhism, Ohori Park, Fukuoka and Mount Fuji. As of October 2026, he has sold 60 works and completed 30 commissioned pieces.","MEDIA — メディア掲載":"MEDIA — Coverage","武田憲人（Kento Takeda）":"Kento Takeda","木材画（木材 × ミクストメディア）":"Wood painting (wood × mixed media)","循環":"Circulation","福岡・六本松":"Ropponmatsu, Fukuoka","祖父が遺した木材、役目を終えた木材":"Wood left by his grandfather; wood that has finished its first life","花 ／ 仏教 ／ 大濠公園 ／ 福岡 ／ 富士山":"Flowers / Buddhism / Ohori Park / Fukuoka / Mount Fuji","該当する作品がありません。":"No works match this series.","富士山":"Mt. Fuji","花":"Flowers","仏教":"Buddhism","大濠公園":"Ohori Park","福岡":"Fukuoka","拠点である福岡の風景を描くシリーズ。《福岡タワー》《玄界灘》《FUKUOKA CITY》や博多祇園山笠など、大濠公園以外の福岡の景色やモチーフを木に写します。":"A series depicting Fukuoka, the artist's home base — 《Fukuoka Tower》, 《Genkai Sea》, 《FUKUOKA CITY》 and the Hakata Gion Yamakasa festival — scenes and motifs of Fukuoka beyond Ohori Park, set down on wood.","代表作「富士山シリーズ」":"The representative “Mount Fuji series”","思い出の木材を作品化「記憶を残す木材画」":"Turn your own wood into art — “Wood Paintings That Preserve Memories”","ご相談はInstagramのDMにて":"Enquiries via Instagram DM","GROUP — 展示":"GROUP — Exhibition","EVENT — ライブペイント":"EVENT — Live Painting","SOLO — 個展":"SOLO — Solo Exhibition","SOLO — 初個展":"SOLO — First Solo Exhibition","PERMANENT — 常設展示":"PERMANENT — Permanent Display","ロッポンマツカルチャーサーキット — 酒喫茶「白昼夢」展示":"Ropponmatsu Culture Circuit — Exhibition at Sake Café “Hakuchumu”","Colive Fukuoka 2026":"Colive Fukuoka 2026","「Kento Takeda Solo Exhibition」":"“Kento Takeda Solo Exhibition”","DARUMA COFFEE 常設展示":"DARUMA COFFEE — Permanent Display","2027年カレンダーを販売中です":"The 2027 calendar is on sale","個展「Kento Takeda Solo Exhibition」を開催しました":"Solo exhibition “Kento Takeda Solo Exhibition” held","初個展「木の循環 / cycle」を開催しました":"First solo exhibition “Cycle” held","お名前":"Name","メールアドレス":"Email Address","用件の種別":"Type of Enquiry","内容":"Message","作品の購入について":"Purchasing a work","オーダー制作の相談":"Commission enquiry","展示・取材について":"Exhibitions / Press","その他":"Other","大工だった祖父が残した木材に描く、一点物の木材画。木目や節は隠さず、絵の一部として活かします。捨てられるはずだった木に新たな役目を与え、次の持ち主へ——福岡・六本松を拠点に制作しています。":"One-of-a-kind paintings on wood left by my grandfather, a carpenter. Grain and knots are made part of the picture, giving wood once destined for disposal a new role, passed on to its next owner — based in Ropponmatsu, Fukuoka.","木材画は、木そのものを画面として描く絵画です。素材は大工だった祖父が残した木材。木は一枚ごとに異なるため、同じ絵は二度と生まれません。":"A wood painting uses the wood itself as its ground. The material is wood left by my grandfather, a carpenter; no two pieces are alike, so no painting can ever be made twice.","武田憲人は、福岡・六本松を拠点に活動する木材画家です。大工だった祖父が遺した木材や役目を終えた木材に描き、捨てられるはずだった木に新たな役目を与えて次の持ち主へつなぐ——その「循環」を制作の核に置いています。":"Kento Takeda is a wood painter based in Ropponmatsu, Fukuoka. Painting on wood left by his grandfather, a carpenter, and on wood that has finished its first role, he gives wood once destined for disposal a new role and passes it on as a work of art to its next owner — that “cycle” is the core of his practice.","木は洗い、加工し、表面を整えてから描きます。木目や節、傷は木が生きてきた時間の痕跡として残し、絵の一部に。乾いた絵の具も再利用するなど、素材を使い切ることも循環の一部です。":"The wood is washed, shaped and its surface prepared before painting. Grain, knots and scars are kept as traces of the life the wood has lived, and made part of the picture. Reusing dried paint is also part of the cycle — using the material to the very end.","シリーズは、花、仏教、大濠公園、福岡、富士山の五つ。木の種類や木目の出方で、表情が変わります。":"The series are five: Flowers, Buddhism, Ohori Park, Fukuoka and Mount Fuji. Their expression changes with the kind of wood and the way the grain appears.","本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。":"The series the artist calls his signature work — some 40 of his roughly 130 works, and his most-chosen motif. For each piece he selects the wood's shape, grain and scars, building up the surface with reused dried paint. The red-Fuji 《Direct》, key visual of his first solo exhibition, is also one of these works.","活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。":"A central, signature motif of the practice, painted in the belief that flowers are beautiful and precious precisely because they wither — and days precious because they never return. It also includes experiments that draw on the material itself, such as 《Gerbera on Kuromatsu》, painted on the bark of a Japanese black pine.","祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。":"A series depicting prayer and stillness. Its first work is 《Miroku Bosatsu Hanka Shii-zō》, modelled on the statue at Koryu-ji Temple in Kyoto. Works such as 《Lotus Box》 — a lotus painted on a box form assembled from his grandfather's wood — bring wood and the forms of prayer together.","福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。":"A series depicting Ohori Park in Fukuoka. Painting outdoors there from spring 2025 was one of the starting points of his practice. The large work 《Ohori》 depicts the Ukimi-do pavilion on a discarded wooden board from his grandfather's workshop, in a frame he made himself.","木材画のオーダー制作も可能です。木の持ち込みがなくても、こちらで祖父が遺した木材を用意して、愛犬の肖像や富士山、ロゴマークなど、ご希望のモチーフで一点物を制作します。":"Wood-painting commissions are welcome. Even without bringing your own wood, we can prepare wood left by the artist's grandfather, a carpenter, and create a one-of-a-kind piece to your chosen motif — a portrait of your beloved dog, Mount Fuji, a logo and more.","思い出の木を作品にする「記憶を残す木材画」も承っています。実家の柱、記念樹、長く使った家具など、捨てるには惜しい木をお預かりし、洗浄・加工して作品に仕上げます。個人の記念にはもちろん、企業や節目の記念にもどうぞ。":"We also accept commissions for “Wood Paintings That Preserve Memories”: entrust us with wood too precious to throw away — a pillar from a family home, a commemorative tree, furniture used for many years — and we will wash, shape and finish it into a work of art. For personal occasions, and for companies and milestones.","木材はこちらで用意、モチーフは自由":"We prepare the wood; the motif is up to you","使う木とモチーフをご相談します。木目や節は一枚ごとに異なるため、その木だからこそ生まれる画面を一緒に考えます。":"We discuss which wood to use and the motif. As no two pieces show the same grain or knots, we think together about the picture that only that piece of wood can give rise to.","木を洗い、加工し、表面を整えてから描きます。":"The wood is washed, shaped and its surface prepared, then painted.","完成した作品をお届けします。詳細はご相談の際にご案内します。":"The finished work is delivered to you. Details are explained at the consultation stage.","流れを止める":"Pause flow","流れを動かす":"Resume flow","ライブペインティング（イベント・店頭など）も対応":"Live painting for events and in-store appearances is also available","ライブペインティングの相談":"Live painting enquiry"};
