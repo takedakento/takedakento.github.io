@@ -223,6 +223,7 @@
       .series-name .en { font-family: var(--serif-en); font-size: 12px; letter-spacing: .34em; color: var(--muted); display: block; margin-bottom: 6px; }
       .series-name .jp { font-family: var(--serif-jp); font-size: 21px; letter-spacing: .14em; }
       .series-name .tag { display: inline-block; margin-top: 12px; font-size: 10px; letter-spacing: .26em; color: var(--accent-ink); border: 1px solid var(--line); padding: 3px 10px; white-space: nowrap; }
+      .series-thumb { display: block; width: 72px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; margin-bottom: 14px; }
       .series-body p { margin: 0; font-size: 14px; line-height: 2.15; color: var(--ink-2); max-width: 44em; }
       .series-note { margin-top: 26px; font-size: 13px; color: var(--ink-2); }
       .series-note a { color: var(--accent-ink); }
@@ -287,6 +288,7 @@
       .foot-links a { font-size: 11px; letter-spacing: .22em; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; }
       .foot-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
       .foot-credit { padding-bottom: 26px; font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+      .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
       /* ---------- biography: timeline & media ---------- */
       .timeline { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -524,6 +526,7 @@
         .foot-links a[href*="stores.jp"] { border: 1px solid var(--line); border-radius: 999px; padding: 0 20px; font-size: 12px; }
         .head-in { flex-wrap: wrap; min-height: 0; gap: 2px; padding: 6px 0 2px; }
         .brand { margin: 0; }
+        .bio-sign { text-align: center; }
         .site-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 100%); mask-image: linear-gradient(to right, #000 82%, transparent 100%); }
         .site-nav::-webkit-scrollbar { display: none; }
         .site-nav a { padding: 0 9px; }
@@ -817,6 +820,9 @@
               <p>武田憲人は、福岡・六本松を拠点に活動する木材画家です。大工だった祖父が遺した木材や役目を終えた木材に描き、捨てられるはずだった木に新たな役目を与えて次の持ち主へつなぐ——その「循環」を制作の核に置いています。</p>
               <p>木は洗い、加工し、表面を整えてから描きます。木目や節、傷は木が生きてきた時間の痕跡として残し、絵の一部に。乾いた絵の具も再利用するなど、素材を使い切ることも循環の一部です。</p>
               <p>主なシリーズは、花、仏教、大濠公園、福岡、富士山の五つ。2026年12月時点で、作品販売70点、オーダー制作30件の実績があります。</p>
+              <div class="bio-sign">
+                <img src="images/signature-logo.png" alt="Kento Takeda サイン" loading="lazy" />
+              </div>
               <ul class="timeline">
                 <li><span class="y">1997</span><span class="e" data-en="&lt;b&gt;Born in Fukuoka City&lt;/b&gt;　His grandfather was a carpenter in Higashi Ward, Fukuoka."><b>福岡市生まれ</b>　祖父は福岡市東区で大工をしていた。</span></li>
                 <li><span class="y">2021</span><span class="e" data-en="&lt;b&gt;Began painting, self-taught&lt;/b&gt;　Started with oil painting."><b>独学で制作を開始</b>　油彩から絵を描き始める。</span></li>
@@ -862,9 +868,6 @@
               <figure><img src="images/proc-prepare.jpg" alt="木材の表面を整える手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">03</span><span class="proc-name" data-en="Preparing the wood">木を整える</span></figcaption></figure>
               <figure><img src="images/proc-paint.jpg" alt="木材に描く手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">04</span><span class="proc-name" data-en="Painting">描く</span></figcaption></figure>
             </div>
-          </div>
-          <div class="bio-sign">
-            <img src="images/signature-logo.png" alt="Kento Takeda サイン" loading="lazy" />
           </div>
         </div>
       </section>
@@ -922,23 +925,23 @@
           <p class="series-intro rv">シリーズは、富士山、花、仏教、福岡、大濠公園の五つ。木の種類や木目の出方で、表情が変わります。</p>
           <div class="series-list rv">
             <div class="series-row">
-              <div class="series-name"><span class="en">MT. FUJI</span><span class="jp">富士山</span><span class="tag">代表作「富士山シリーズ」</span></div>
+              <div class="series-name"><img class="series-thumb" src="images/kt-049.jpg" alt="《Direct》" loading="lazy" /><span class="en">MT. FUJI</span><span class="jp">富士山</span><span class="tag">代表作「富士山シリーズ」</span></div>
               <div class="series-body"><p>本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。</p></div>
             </div>
             <div class="series-row">
-              <div class="series-name"><span class="en">FLOWERS</span><span class="jp">花</span></div>
+              <div class="series-name"><img class="series-thumb" src="images/kt-055.jpg" alt="《ガーベラonクロマツ》" loading="lazy" /><span class="en">FLOWERS</span><span class="jp">花</span></div>
               <div class="series-body"><p>活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。</p></div>
             </div>
             <div class="series-row">
-              <div class="series-name"><span class="en">BUDDHISM</span><span class="jp">仏教</span></div>
+              <div class="series-name"><img class="series-thumb" src="images/kt-077.jpg" alt="《Lotus Box》" loading="lazy" /><span class="en">BUDDHISM</span><span class="jp">仏教</span></div>
               <div class="series-body"><p>祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。</p></div>
             </div>
             <div class="series-row">
-              <div class="series-name"><span class="en">FUKUOKA</span><span class="jp">福岡</span></div>
+              <div class="series-name"><img class="series-thumb" src="images/kt-113.jpg" alt="《FUKUOKA CITY》" loading="lazy" /><span class="en">FUKUOKA</span><span class="jp">福岡</span></div>
               <div class="series-body"><p>拠点である福岡の風景を描くシリーズ。《福岡タワー》《玄界灘》《FUKUOKA CITY》や博多祇園山笠など、大濠公園以外の福岡の景色やモチーフを木に写します。</p></div>
             </div>
             <div class="series-row">
-              <div class="series-name"><span class="en">OHORI PARK</span><span class="jp">大濠公園</span></div>
+              <div class="series-name"><img class="series-thumb" src="images/kt-091.jpg" alt="《大濠》" loading="lazy" /><span class="en">OHORI PARK</span><span class="jp">大濠公園</span></div>
               <div class="series-body"><p>福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。</p></div>
             </div>
           </div>
@@ -1265,7 +1268,7 @@
           <a href="https://note.com/kent_0719" target="_blank" rel="noopener" aria-label="note"><img class="note-logo-img sm" src="images/note-logo.png" alt="note" /></a>
         </div>
       </div>
-      <div class="wrap foot-credit"><span data-en="Photos of the artist: Gen Fujisaki">写真（作家の活動風景）：Gen Fujisaki</span></div>
+      <div class="wrap foot-credit"><span data-en="Photography: &lt;a href=&quot;https://www.instagram.com/gen.fujisaki/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Gen Fujisaki&lt;/a&gt;">撮影：<a href="https://www.instagram.com/gen.fujisaki/" target="_blank" rel="noopener">Gen Fujisaki</a></span></div>
     </footer>
 
     <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="画像の拡大表示">
