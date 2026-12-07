@@ -683,6 +683,19 @@
       .foot-sign { padding-bottom: 18px; }
       .foot-sign img { width: 175px; max-width: 46vw; height: auto; display: block; }
     </style>
+    <style>
+      /* ===== 2026-12 revision 14: timeline key visuals — small thumbnails
+         inside the 2026.05 / 2026.07 rows (third grid column, right end).
+         Kept inside the row so they never overlap the bio carousel beside
+         it on desktop or below it on phones. Tap jumps to #exhibitions. ===== */
+      .timeline li.has-thumb { grid-template-columns: 92px 1fr 72px; align-items: center; }
+      .timeline .tl-thumb { display: block; width: 72px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
+      .timeline .tl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      @media (max-width: 640px) {
+        .timeline li.has-thumb { grid-template-columns: 78px 1fr 56px; gap: 12px; }
+        .timeline .tl-thumb { width: 56px; }
+      }
+    </style>
   </head>
 
   <body>
@@ -809,8 +822,8 @@
                 <li><span class="y">1997</span><span class="e" data-en="&lt;b&gt;Born in Fukuoka City&lt;/b&gt;　His grandfather was a carpenter in Higashi Ward, Fukuoka."><b>福岡市生まれ</b>　祖父は福岡市東区で大工をしていた。</span></li>
                 <li><span class="y">2021</span><span class="e" data-en="&lt;b&gt;Began painting, self-taught&lt;/b&gt;　Started with oil painting."><b>独学で制作を開始</b>　油彩から絵を描き始める。</span></li>
                 <li><span class="y">2025</span><span class="e" data-en="&lt;b&gt;Began wood painting in earnest&lt;/b&gt;　After working as a company employee, he turned to “wood painting” — painting on the wood his grandfather left behind."><b>木材画の制作を本格開始</b>　会社員を経て、祖父が遺した木材に描く「木材画」に取り組む。</span></li>
-                <li><span class="y">2026.05</span><span class="e" data-en="&lt;b&gt;First solo exhibition, “Cycle”&lt;/b&gt;　Held at Artist Cafe Fukuoka. About 80 works were shown, with 574 visitors over five days."><b>初個展「木の循環 / cycle」</b>　Artist Cafe Fukuokaにて開催。約80点を展示し、5日間で574名が来場。</span></li>
-                <li><span class="y">2026.07</span><span class="e" data-en="&lt;b&gt;Solo exhibition, “Kento Takeda Solo Exhibition”&lt;/b&gt;　Held at the Former Fukuoka Prefectural Public Hall Kihin-kan, a national Important Cultural Property."><b>個展「Kento Takeda Solo Exhibition」</b>　旧福岡県公会堂貴賓館（国の重要文化財）にて開催。</span></li>
+                <li class="has-thumb"><span class="y">2026.05</span><span class="e" data-en="&lt;b&gt;First solo exhibition, “Cycle”&lt;/b&gt;　Held at Artist Cafe Fukuoka. About 80 works were shown, with 574 visitors over five days."><b>初個展「木の循環 / cycle」</b>　Artist Cafe Fukuokaにて開催。約80点を展示し、5日間で574名が来場。</span><a class="tl-thumb" href="#exhibitions"><img src="images/exhibition-cycle-visual.jpg" alt="初個展「木の循環 / cycle」のポスター" loading="lazy" /></a></li>
+                <li class="has-thumb"><span class="y">2026.07</span><span class="e" data-en="&lt;b&gt;Solo exhibition, “Kento Takeda Solo Exhibition”&lt;/b&gt;　Held at the Former Fukuoka Prefectural Public Hall Kihin-kan, a national Important Cultural Property."><b>個展「Kento Takeda Solo Exhibition」</b>　旧福岡県公会堂貴賓館（国の重要文化財）にて開催。</span><a class="tl-thumb" href="#exhibitions"><img src="images/exhibition-kihinkan-visual.jpg" alt="個展「Kento Takeda Solo Exhibition」のポスター（旧福岡県公会堂貴賓館）" loading="lazy" /></a></li>
               </ul>
               <div class="media-block">
                 <p class="mh">MEDIA — メディア掲載</p>
