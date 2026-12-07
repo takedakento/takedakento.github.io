@@ -529,6 +529,7 @@
         .brand { margin: 0; }
         .site-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 65%, transparent 100%); mask-image: linear-gradient(to right, #000 65%, transparent 100%); }
         .site-nav::-webkit-scrollbar { display: none; }
+        .site-nav.at-end { -webkit-mask-image: none; mask-image: none; }
         .site-nav a { padding: 0 9px; }
         .media-video li .d { white-space: normal; margin-left: 0; }
         .mv-link { margin-left: 0; }
@@ -1893,6 +1894,20 @@
         }
         document.getElementById("lang-jp").addEventListener("click", function () { applyLang("ja"); });
         document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+        // header nav fade: hide the right-edge fade when scrolled to the end
+        // so the EN toggle stays visible
+        (function () {
+          var nav = document.querySelector(".site-nav");
+          if (!nav) return;
+          function updateFade() {
+            var atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2;
+            nav.classList.toggle("at-end", atEnd);
+          }
+          nav.addEventListener("scroll", function () { window.requestAnimationFrame(updateFade); }, { passive: true });
+          window.addEventListener("resize", updateFade);
+          window.addEventListener("load", updateFade);
+          updateFade();
+        })();
       })();
     </script>
   </body>
