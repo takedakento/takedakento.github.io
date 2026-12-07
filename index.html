@@ -525,7 +525,7 @@
         .foot-in { flex-direction: column; align-items: flex-start; text-align: left; gap: 8px; }
         .foot-links { justify-content: flex-start; }
         .foot-links a[href*="stores.jp"] { border: 1px solid var(--line); border-radius: 999px; padding: 0 20px; font-size: 12px; }
-        .head-in { flex-wrap: wrap; min-height: 0; gap: 2px; padding: 6px 0 2px; }
+        .head-in { flex-wrap: wrap; min-height: 0; gap: 2px; padding: 6px 0 2px 8px; }
         .brand { margin: 0; }
         .site-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 65%, transparent 100%); mask-image: linear-gradient(to right, #000 65%, transparent 100%); }
         .site-nav::-webkit-scrollbar { display: none; }
@@ -564,8 +564,8 @@
         .site-head { position: static; }
         /* Hero photo: whole vertical photo, never cropped, but small
            enough that the name, role and intro show in the first view. */
-        .hero-photo { width: min(72vw, 280px); margin: 0 auto 24px; }
-        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 58vh; object-fit: contain; }
+        .hero-photo { width: min(64vw, 240px); margin: 0 auto 24px; }
+        .hero-photo img { aspect-ratio: auto; height: auto; max-height: 46vh; object-fit: contain; }
         .hero-theme { font-size: 17px; letter-spacing: .14em; }
         .sec-en { letter-spacing: .1em; }
         /* Works flow: three rows visible at once on phones.
@@ -596,7 +596,7 @@
       /* --- series: slightly tighter rows --- */
       .series-row { padding: clamp(20px, 2.6vw, 30px) 0; }
       /* --- process block (end of Biography): how wood becomes a painting --- */
-      .proc-block { margin-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3.6vw, 40px); }
+      .proc-block { margin-top: clamp(40px, 5vw, 56px); padding-top: clamp(28px, 3.6vw, 40px); }
       .proc-block .mh { font-size: 11px; letter-spacing: .3em; color: var(--muted); margin: 0 0 10px; }
       .proc-lead { font-size: 13.5px; line-height: 2.1; color: var(--ink-2); margin: 0 0 22px; max-width: 46em; }
       .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
