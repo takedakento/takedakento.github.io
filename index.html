@@ -248,8 +248,10 @@
       .op-ref { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
       .order-price-note { font-size: 12.5px; color: var(--ink-2); line-height: 2; margin: 18px 0 0; }
       .large-works { margin-top: clamp(44px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3.5vw, 40px); }
-      .large-works figure { margin: 0; max-width: 860px; }
-      .large-works img { width: 100%; border-radius: 2px; cursor: zoom-in; }
+      .lw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); }
+      @media (max-width: 760px) { .lw-grid { grid-template-columns: 1fr; } }
+      .large-works figure { margin: 0; position: relative; }
+      .large-works img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; cursor: zoom-in; display: block; }
       .lw-cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
       .lw-title { font-family: var(--serif-jp); font-size: 16px; letter-spacing: .06em; }
       .lw-meta { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
@@ -865,14 +867,30 @@
           </div>
           <div class="large-works rv">
             <p class="order-gal-h" style="margin-top:0;" data-en="Large Works">大型作品</p>
-            <figure>
-              <img class="lb-single" data-title="大濠" src="images/kt-091.jpg" alt="大型作品《大濠》808×809mm、壁面展示" loading="lazy" />
-              <figcaption class="lw-cap">
-                <span class="lw-title" data-en="Ōhori">《大濠》</span>
-                <span class="lw-meta" data-en="2026 · Acrylic on wood · 808 × 809 × 26 mm">2026年・アクリル／木材・808×809×26mm</span>
-              </figcaption>
-            </figure>
-            <p class="large-works-note" data-en="Alongside palm-sized works, I also paint large pieces of 80–90 cm, such as Jomondoki 4 (900 × 900 mm) and Mt. Fuji 9 (523 × 574 mm). For wall installations in facilities, solo exhibitions, and other large-scale presentations, please get in touch.">手のひらサイズの作品と並行して、80〜90cm級の大型作品も制作しています。《Jomondoki4》（900×900mm）、《Mt.Fuji 9》（523×574mm）など。施設の壁面展示や個展など、大きな画面でのご相談も承ります。</p>
+            <div class="lw-grid">
+              <figure>
+                <img class="lb-single" data-title="大濠" data-cuts="images/kt-091-d1.jpg,images/kt-091-d2.jpg" src="images/kt-091.jpg" alt="大型作品《大濠》808×809mm、壁面展示" loading="lazy" />
+                <figcaption class="lw-cap">
+                  <span class="lw-title" data-en="Ōhori">《大濠》</span>
+                  <span class="lw-meta" data-en="2026 · Acrylic on wood · 808 × 809 × 26 mm">2026年・アクリル／木材・808×809×26mm</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <img class="lb-single" data-title="Jomondoki4" data-cuts="images/kt-052-d1.jpg,images/kt-052-d2.jpg" src="images/kt-052.jpg" alt="大型作品《Jomondoki4》900×900mm、壁面展示" loading="lazy" />
+                <figcaption class="lw-cap">
+                  <span class="lw-title">《Jomondoki4》</span>
+                  <span class="lw-meta" data-en="2022 · Oil spray on wood · 900 × 900 × 9 mm">2022年・油性スプレー／木材・900×900×9mm</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <img class="lb-single" data-title="Mt.Fuji 9" data-cuts="images/kt-088-d1.jpg" src="images/kt-088.jpg" alt="大型作品《Mt.Fuji 9》523×574mm、壁面展示" loading="lazy" />
+                <figcaption class="lw-cap">
+                  <span class="lw-title">《Mt.Fuji 9》</span>
+                  <span class="lw-meta" data-en="2026 · Mixed media on wood · 523 × 574 × 30 mm">2026年・ミクストメディア／木材・523×574×30mm</span>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="large-works-note" data-en="Alongside palm-sized works, I also paint large pieces of 50–90 cm. For wall installations in facilities, solo exhibitions, and other large-scale presentations, please get in touch.">手のひらサイズの作品と並行して、50〜90cm級の大型作品も制作しています。施設の壁面展示や個展など、大きな画面でのご相談も承ります。</p>
           </div>
         </div>
       </section>
@@ -1412,6 +1430,7 @@
 {"id": "KT-022", "title": "富士山〜Mt.Fuji〜", "series": "富士山", "img": "images/st-kt-022.jpg", "ar": 1.0},
 {"id": "KT-014", "title": "アジサイ", "series": "花", "img": "images/st-kt-014.jpg", "ar": 1.0},
 {"id": "KT-077", "title": "Lotus Box", "series": "仏教", "img": "images/kt-077.jpg", "ar": 0.75},
+{"id": "KT-088", "title": "Mt.Fuji 9", "series": "富士山", "img": "images/kt-088.jpg", "ar": 1.503, "cuts": ["images/kt-088-d1.jpg"]},
 {"id": "KT-089", "title": "Sun & Fuji", "series": "富士山", "img": "images/kt-089.jpg", "ar": 0.666},
 {"id": "KT-002", "title": "JOMON", "series": "その他", "img": "images/kt-002.jpg", "ar": 0.561},
 {"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "series": "富士山", "img": "images/kt-029.jpg", "ar": 1.783},
@@ -1419,7 +1438,7 @@
 {"id": "KT-092", "title": "博多祇園山笠 二〇二六 中州流", "series": "福岡", "img": "images/kt-092.jpg", "ar": 1.502},
 {"id": "KT-013", "title": "cafe time", "series": "その他", "img": "images/st-kt-013.jpg", "ar": 1.0},
 {"id": "KT-016", "title": "チューリップ", "series": "花", "img": "images/st-kt-016.jpg", "ar": 1.0},
-{"id": "KT-091", "title": "大濠", "series": "大濠公園", "img": "images/kt-091.jpg", "ar": 1.502},
+{"id": "KT-091", "title": "大濠", "series": "大濠公園", "img": "images/kt-091.jpg", "ar": 1.502, "cuts": ["images/kt-091-d1.jpg", "images/kt-091-d2.jpg"]},
 {"id": "KT-040", "title": "COTO", "series": "その他", "img": "images/kt-040.jpg", "ar": 0.561, "cuts": ["images/kt-040-d1.jpg"]},
 {"id": "KT-035", "title": "横富士 1", "series": "富士山", "img": "images/kt-035.jpg", "ar": 1.783},
 {"id": "KT-032", "title": "LOVE〜…I guess〜", "series": "その他", "img": "images/st-kt-032.jpg", "ar": 1.0},
@@ -1448,6 +1467,7 @@
 {"id": "KT-031", "title": "富士山", "series": "富士山", "img": "images/st-kt-031.jpg", "ar": 1.4},
 {"id": "KT-045", "title": "馬", "series": "その他", "img": "images/kt-045.jpg", "ar": 1.783},
 {"id": "KT-004", "title": "玄界灘", "series": "福岡", "img": "images/st-kt-004.jpg", "ar": 1.0},
+{"id": "KT-052", "title": "Jomondoki4", "series": "その他", "img": "images/kt-052.jpg", "ar": 1.503, "cuts": ["images/kt-052-d1.jpg", "images/kt-052-d2.jpg"]},
 {"id": "KT-053", "title": "青蝶", "series": "その他", "img": "images/kt-053.jpg", "ar": 0.8},
 {"id": "KT-033", "title": "Hi Fuji !", "series": "富士山", "img": "images/st-kt-033.jpg", "ar": 1.0},
 {"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg", "ar": 1.0},
@@ -1597,8 +1617,12 @@
         });
         var CAR_BADGE = '<span class="car-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="rgba(20,18,14,.18)"/><path d="M16 8V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7.5A2.5 2.5 0 0 0 6 16h2"/></svg></span>';
         document.querySelectorAll('.lb-single').forEach(function (el) {
+          var cuts = el.getAttribute('data-cuts');
+          if (cuts && el.parentElement) el.parentElement.insertAdjacentHTML('beforeend', CAR_BADGE);
           el.addEventListener('click', function () {
-            openLightbox([el.getAttribute('src')], el.getAttribute('data-title') || el.getAttribute('alt') || '');
+            var imgs = [el.getAttribute('src')];
+            if (cuts) imgs = imgs.concat(cuts.split(','));
+            openLightbox(imgs, el.getAttribute('data-title') || el.getAttribute('alt') || '');
           });
         });
         document.querySelectorAll('#order-car-track .car-slide').forEach(function (fig) {
