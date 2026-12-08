@@ -234,6 +234,19 @@
       .order-points { list-style: none; margin: 0 0 clamp(36px, 4.5vw, 52px); padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
       .order-points li { font-family: var(--serif-jp); font-size: 13.5px; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 9px; }
       .order-points li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+      .order-price { margin: 0 0 clamp(6px, 1.5vw, 12px); }
+      .order-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 36px); border-top: 1px solid var(--line); padding-top: clamp(24px, 3vw, 36px); }
+      .order-price figure { margin: 0; }
+      .op-imgwrap { aspect-ratio: 1 / 1; display: flex; align-items: flex-end; }
+      .op-imgwrap img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; cursor: zoom-in; }
+      .op-s img { width: 38%; }
+      .op-m img { width: 68%; }
+      .op-l img { width: 100%; }
+      .op-cap { margin-top: 14px; }
+      .op-size { font-family: var(--serif-jp); font-size: 14px; letter-spacing: .06em; }
+      .op-yen { font-family: var(--serif-en); font-size: 17px; letter-spacing: .04em; margin-top: 2px; }
+      .op-ref { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+      .order-price-note { font-size: 12.5px; color: var(--ink-2); line-height: 2; margin: 18px 0 0; }
       .flow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
       .flow li { display: grid; grid-template-columns: 210px 1fr; gap: clamp(18px, 3.4vw, 48px); padding: 24px 0; border-bottom: 1px solid var(--line); align-items: start; }
       .flow .step { font-family: var(--serif-jp); font-size: 16px; letter-spacing: .12em; display: flex; align-items: baseline; gap: 14px; }
@@ -1061,6 +1074,36 @@
             <li>ライブペインティング（イベント・店頭など）も対応</li>
             <li>ご相談はInstagramのDMにて</li>
           </ul>
+          <div class="order-price rv">
+            <p class="order-gal-h" style="margin-top:0;" data-en="Size &amp; Price Guide">サイズと価格の目安</p>
+            <div class="order-price-grid">
+              <figure class="op-s">
+                <div class="op-imgwrap"><img class="lb-single" data-title="富士山〜Mt.Fuji〜" src="images/st-kt-022.jpg" alt="参考作品《富士山〜Mt.Fuji〜》約11×11cm" loading="lazy" /></div>
+                <figcaption class="op-cap">
+                  <div class="op-size" data-en="Approx. 11 × 11 cm">約11×11cm</div>
+                  <div class="op-yen">¥25,000〜</div>
+                  <div class="op-ref" data-en="Reference: Mt. Fuji (115 × 116 mm)">参考作品《富士山〜Mt.Fuji〜》115×116mm</div>
+                </figcaption>
+              </figure>
+              <figure class="op-m">
+                <div class="op-imgwrap"><img class="lb-single" data-title="Direct" src="images/kt-049.jpg" alt="参考作品《Direct》約20×20cm" loading="lazy" /></div>
+                <figcaption class="op-cap">
+                  <div class="op-size" data-en="Approx. 20 × 20 cm">約20×20cm</div>
+                  <div class="op-yen">¥35,000〜</div>
+                  <div class="op-ref" data-en="Reference: Direct (203 × 204 mm)">参考作品《Direct》203×204mm</div>
+                </figcaption>
+              </figure>
+              <figure class="op-l">
+                <div class="op-imgwrap"><img class="lb-single" data-title="Fuji Planet" src="images/kt-089.jpg" alt="参考作品《Fuji Planet》約30×30cm" loading="lazy" /></div>
+                <figcaption class="op-cap">
+                  <div class="op-size" data-en="Approx. 30 × 30 cm">約30×30cm</div>
+                  <div class="op-yen">¥50,000〜</div>
+                  <div class="op-ref" data-en="Reference: Fuji Planet (295 × 293 mm)">参考作品《Fuji Planet》295×293mm</div>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="order-price-note" data-en="Photographs show reference works of a similar size, displayed in proportion. Prices vary with size and content; larger sizes are also available on request. Production takes about one to two months from confirmation.">写真は同程度のサイズの参考作品で、大きさの比率に合わせて表示しています。価格はサイズ・内容により異なり、より大きなサイズもご相談いただけます。制作期間はご相談の確定から約1〜2ヶ月です。</p>
+          </div>
           <p class="order-gal-h rv" data-en="Past Commissions">制作例</p>
           <div class="carousel rv" id="order-carousel">
             <div class="car-track order-car-track" id="order-car-track">
