@@ -629,14 +629,18 @@
       .proc-desc { display: block; margin-top: 3px; font-size: 12px; line-height: 1.8; letter-spacing: .04em; color: var(--muted); }
       .series-thumb { cursor: zoom-in; }
       @media (max-width: 640px) {
-        .proc-grid { grid-template-columns: 1fr; gap: 30px; }
-        .proc-grid figure { display: grid; grid-template-columns: 44% 1fr; column-gap: 16px; align-items: start; position: relative; }
-        .proc-step { grid-column: 1 / -1; margin-bottom: 8px; }
+        .proc-grid { grid-template-columns: 1fr; gap: 0; }
+        .proc-grid figure { display: grid; grid-template-columns: 27% 1fr; grid-template-areas: "img step" "img cap"; column-gap: 14px; row-gap: 1px; align-items: start; padding: 13px 0; border-top: 1px solid var(--line); }
+        .proc-grid figure:first-child { border-top: 0; padding-top: 2px; }
+        .proc-grid figure:last-child { padding-bottom: 2px; }
+        .proc-imgwrap { grid-area: img; }
+        .proc-step { grid-area: step; margin: 0; }
+        .proc-step .proc-num { font-size: 14px; }
         .proc-grid img { aspect-ratio: 4 / 3; }
-        .proc-grid figcaption.proc-cap { margin-top: 2px; }
+        .proc-grid figcaption.proc-cap { grid-area: cap; margin-top: 0; }
+        .proc-name { font-size: 13px; }
+        .proc-desc { margin-top: 1px; line-height: 1.7; }
         .proc-grid figure:not(:last-child) .proc-imgwrap::before, .proc-grid figure:not(:last-child) .proc-imgwrap::after { content: none; }
-        .proc-grid figure:not(:last-child)::before { content: ""; position: absolute; left: 22%; bottom: -26px; width: 1px; height: 14px; background: var(--accent); opacity: .45; }
-        .proc-grid figure:not(:last-child)::after { content: ""; position: absolute; left: 22%; bottom: -27px; width: 5px; height: 5px; border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); transform: translateX(-50%) rotate(45deg); opacity: .65; }
       }
       .news-thumb { margin-top: 14px; }
       .note-logo-img { height: 12px; width: auto; display: block; }
