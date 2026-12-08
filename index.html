@@ -247,6 +247,13 @@
       .op-yen { font-family: var(--serif-en); font-size: 17px; letter-spacing: .04em; margin-top: 2px; }
       .op-ref { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
       .order-price-note { font-size: 12.5px; color: var(--ink-2); line-height: 2; margin: 18px 0 0; }
+      .large-works { margin-top: clamp(44px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3.5vw, 40px); }
+      .large-works figure { margin: 0; max-width: 860px; }
+      .large-works img { width: 100%; border-radius: 2px; cursor: zoom-in; }
+      .lw-cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+      .lw-title { font-family: var(--serif-jp); font-size: 16px; letter-spacing: .06em; }
+      .lw-meta { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
+      .large-works-note { max-width: 46em; font-size: 13.5px; line-height: 2.1; color: var(--ink-2); margin: 16px 0 0; }
       .flow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
       .flow li { display: grid; grid-template-columns: 210px 1fr; gap: clamp(18px, 3.4vw, 48px); padding: 24px 0; border-bottom: 1px solid var(--line); align-items: start; }
       .flow .step { font-family: var(--serif-jp); font-size: 16px; letter-spacing: .12em; display: flex; align-items: baseline; gap: 14px; }
@@ -852,6 +859,17 @@
           <div class="cta-row works-cta rv">
             <a class="btn btn-solid" href="https://beinglate.stores.jp" target="_blank" rel="noopener" data-en="View the Online Store ↗">オンラインストアを見る ↗</a>
             <a class="btn btn-line" href="https://ig.me/m/kento_takeda_" target="_blank" rel="noopener" data-en="Enquire about a Commission">制作・オーダーの相談</a>
+          </div>
+          <div class="large-works rv">
+            <p class="order-gal-h" style="margin-top:0;" data-en="Large Works">大型作品</p>
+            <figure>
+              <img class="lb-single" data-title="大濠" src="images/kt-091.jpg" alt="大型作品《大濠》808×809mm、壁面展示" loading="lazy" />
+              <figcaption class="lw-cap">
+                <span class="lw-title" data-en="Ōhori">《大濠》</span>
+                <span class="lw-meta" data-en="2026 · Acrylic on wood · 808 × 809 × 26 mm">2026年・アクリル／木材・808×809×26mm</span>
+              </figcaption>
+            </figure>
+            <p class="large-works-note" data-en="Alongside palm-sized works, I also paint large pieces of 80–90 cm, such as Jomondoki 4 (900 × 900 mm) and Mt. Fuji 9 (523 × 574 mm). For wall installations in facilities, solo exhibitions, and other large-scale presentations, please get in touch.">手のひらサイズの作品と並行して、80〜90cm級の大型作品も制作しています。《Jomondoki4》（900×900mm）、《Mt.Fuji 9》（523×574mm）など。施設の壁面展示や個展など、大きな画面でのご相談も承ります。</p>
           </div>
         </div>
       </section>
