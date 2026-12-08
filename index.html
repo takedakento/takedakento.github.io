@@ -616,6 +616,24 @@
       .order-car-track .car-slide img, .exh-thumb.poster img, .ftile { cursor: zoom-in; }
       .proc-grid figcaption.proc-cap { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; letter-spacing: .1em; color: var(--ink); }
       .proc-num { font-family: var(--serif-en); font-style: italic; font-size: 13px; color: var(--accent-ink); letter-spacing: .06em; }
+      /* --- process: step flow — number, connecting line, arrow to next step --- */
+      .proc-grid { gap: 20px; }
+      .proc-step { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+      .proc-step .proc-num { font-size: 17px; }
+      .proc-track { flex: 1; height: 1px; background: var(--line); position: relative; }
+      .proc-track::after { content: "›"; position: absolute; right: -3px; top: 50%; transform: translateY(-54%); font-size: 16px; line-height: 1; color: var(--accent); background: var(--bg); padding-left: 3px; }
+      .proc-grid figure:last-child .proc-track::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); right: 0; transform: translateY(-50%); padding: 0; }
+      .proc-grid figcaption.proc-cap { display: block; border-top: 0; padding-top: 0; margin-top: 10px; }
+      .proc-name { display: block; font-size: 13.5px; letter-spacing: .12em; }
+      .proc-desc { display: block; margin-top: 3px; font-size: 12px; line-height: 1.8; letter-spacing: .04em; color: var(--muted); }
+      .series-thumb { cursor: zoom-in; }
+      @media (max-width: 640px) {
+        .proc-grid { grid-template-columns: 1fr; gap: 24px; }
+        .proc-grid figure { display: grid; grid-template-columns: 54% 1fr; column-gap: 16px; align-items: start; }
+        .proc-step { grid-column: 1 / -1; margin-bottom: 10px; }
+        .proc-grid img { aspect-ratio: 4 / 3; }
+        .proc-grid figcaption.proc-cap { margin-top: 2px; }
+      }
       .news-thumb { margin-top: 14px; }
       .note-logo-img { height: 12px; width: auto; display: block; }
       .foot-links .note-logo-img { height: 12px; }
@@ -864,10 +882,10 @@
             <p class="mh">PROCESS — 制作の工程</p>
             <p class="proc-lead" data-en="Each work begins with wood left behind by his grandfather, a carpenter. The wood is chosen, washed, shaped, and then painted — every step of the process is part of the work.">木材画は、大工だった祖父が遺した木材から始まります。木を選び、洗い、整え、描く。その工程のすべてが、作品の一部です。</p>
             <div class="proc-grid">
-              <figure><img src="images/proc-grandfather.jpg" alt="工房で木材に印を付ける祖父" loading="lazy" style="object-position:center 20%" /><figcaption class="proc-cap"><span class="proc-num">01</span><span class="proc-name" data-en="Wood from his grandfather">祖父の木材</span></figcaption></figure>
-              <figure><img src="images/proc-wood.jpg" alt="工房に積まれた木材" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">02</span><span class="proc-name" data-en="Choosing the wood">木を選ぶ</span></figcaption></figure>
-              <figure><img src="images/proc-prepare.jpg" alt="木材の表面を整える手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">03</span><span class="proc-name" data-en="Preparing the wood">木を整える</span></figcaption></figure>
-              <figure><img src="images/proc-paint.jpg" alt="木材に描く手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-num">04</span><span class="proc-name" data-en="Painting">描く</span></figcaption></figure>
+              <figure><div class="proc-step"><span class="proc-num">01</span><span class="proc-track"></span></div><img src="images/proc-grandfather.jpg" alt="工房で木材に印を付ける祖父" loading="lazy" style="object-position:center 20%" /><figcaption class="proc-cap"><span class="proc-name" data-en="Wood from his grandfather">祖父の木材</span><span class="proc-desc" data-en="Wood left behind by his grandfather, a carpenter.">大工だった祖父が遺した木材から始まります。</span></figcaption></figure>
+              <figure><div class="proc-step"><span class="proc-num">02</span><span class="proc-track"></span></div><img src="images/proc-wood.jpg" alt="工房に積まれた木材" loading="lazy" /><figcaption class="proc-cap"><span class="proc-name" data-en="Choosing the wood">木を選ぶ</span><span class="proc-desc" data-en="Choosing each piece by its shape, grain, and marks.">形・木目・傷を見て、作品に合う一枚を選びます。</span></figcaption></figure>
+              <figure><div class="proc-step"><span class="proc-num">03</span><span class="proc-track"></span></div><img src="images/proc-prepare.jpg" alt="木材の表面を整える手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-name" data-en="Preparing the wood">木を整える</span><span class="proc-desc" data-en="Washing, drying, and preparing the surface by hand.">洗い、乾かし、表面を手で整えます。</span></figcaption></figure>
+              <figure><div class="proc-step"><span class="proc-num">04</span><span class="proc-track"></span></div><img src="images/proc-paint-hands.jpg" alt="木材に描く手元" loading="lazy" /><figcaption class="proc-cap"><span class="proc-name" data-en="Painting">描く</span><span class="proc-desc" data-en="Painting with the grain of the wood.">木目を絵の一部として活かしながら描きます。</span></figcaption></figure>
             </div>
           </div>
         </div>
@@ -927,23 +945,23 @@
           <div class="series-list rv">
             <div class="series-row">
               <div class="series-name"><span class="en">MT. FUJI</span><span class="jp">富士山</span><span class="tag">代表作「富士山シリーズ」</span></div>
-              <div class="series-body"><img class="series-thumb" src="images/kt-049.jpg" alt="《Direct》" loading="lazy" /><p>本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。</p></div>
+              <div class="series-body"><img class="series-thumb lb-single" src="images/kt-049.jpg" alt="《Direct》" data-title="《Direct》" loading="lazy" /><p>本人が「代表作」と呼ぶシリーズで、約130作品のうち約40点を占める最多のモチーフ。木の形・木目・傷を選び分け、乾いた絵の具を再利用して画面に厚みを出しています。初個展のキービジュアルとなった赤富士の《Direct》もこの一作です。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">FLOWERS</span><span class="jp">花</span></div>
-              <div class="series-body"><img class="series-thumb" src="images/kt-055.jpg" alt="《ガーベラonクロマツ》" loading="lazy" /><p>活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。</p></div>
+              <div class="series-body"><img class="series-thumb lb-single" src="images/kt-055.jpg" alt="《ガーベラonクロマツ》" data-title="《ガーベラonクロマツ》" loading="lazy" /><p>活動の軸となる代表的なモチーフ。花は枯れるからこそ美しく、戻らないからこそ日々は尊い、という思いで描いています。クロマツの樹皮に描いた《ガーベラonクロマツ》など、素材の表情を活かした試みも含まれます。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">BUDDHISM</span><span class="jp">仏教</span></div>
-              <div class="series-body"><img class="series-thumb" src="images/kt-077.jpg" alt="《Lotus Box》" loading="lazy" /><p>祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。</p></div>
+              <div class="series-body"><img class="series-thumb lb-single" src="images/kt-077.jpg" alt="《Lotus Box》" data-title="《Lotus Box》" loading="lazy" /><p>祈りと静けさを描くシリーズ。第1作は京都・広隆寺の像をモチーフにした《弥勒菩薩半跏思惟像》。祖父の木材を組んだ箱型に蓮を描いた《Lotus Box》など、木と祈りの形が重なる作品が並びます。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">FUKUOKA</span><span class="jp">福岡</span></div>
-              <div class="series-body"><img class="series-thumb" src="images/st-kt-097.jpg" alt="《福岡タワー》" loading="lazy" /><p>拠点である福岡の風景を描くシリーズ。《福岡タワー》《玄界灘》《FUKUOKA CITY》や博多祇園山笠など、大濠公園以外の福岡の景色やモチーフを木に写します。</p></div>
+              <div class="series-body"><img class="series-thumb lb-single" src="images/st-kt-097.jpg" alt="《福岡タワー》" data-title="《福岡タワー》" loading="lazy" /><p>拠点である福岡の風景を描くシリーズ。《福岡タワー》《玄界灘》《FUKUOKA CITY》や博多祇園山笠など、大濠公園以外の福岡の景色やモチーフを木に写します。</p></div>
             </div>
             <div class="series-row">
               <div class="series-name"><span class="en">OHORI PARK</span><span class="jp">大濠公園</span></div>
-              <div class="series-body"><img class="series-thumb" src="images/kt-091.jpg" alt="《大濠》" loading="lazy" /><p>福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。</p></div>
+              <div class="series-body"><img class="series-thumb lb-single" src="images/kt-091.jpg" alt="《大濠》" data-title="《大濠》" loading="lazy" /><p>福岡・大濠公園を描くシリーズ。2025年春からの屋外制作が、活動の起点の一つになりました。大作《大濠》は、祖父の作業場の廃棄予定の木板に浮見堂を描き、額縁も自作した一作です。</p></div>
             </div>
           </div>
           <p class="series-note rv" data-en="If you are considering purchasing a work or placing an order, please see &lt;a href=&quot;#order&quot;&gt;Order&lt;/a&gt;.">作品のご購入やオーダーをご検討の方は、<a href="#order">「Order／依頼について」</a>をご覧ください。</p>
