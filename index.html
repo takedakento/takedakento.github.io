@@ -628,6 +628,15 @@
       .proc-name { display: block; font-size: 13.5px; letter-spacing: .12em; }
       .proc-desc { display: block; margin-top: 3px; font-size: 12px; line-height: 1.8; letter-spacing: .04em; color: var(--muted); }
       .series-thumb { cursor: zoom-in; }
+      .proc-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 16px; }
+      .proc-title-en { font-family: var(--serif-en); font-weight: 500; font-size: clamp(22px, 2.6vw, 27px); letter-spacing: .24em; color: var(--ink); }
+      .proc-title-jp { font-family: var(--serif-jp); font-size: 12.5px; letter-spacing: .32em; color: var(--muted); white-space: nowrap; }
+      .proc-rule { flex: 1; border-top: 1px solid var(--line); transform: translateY(-4px); }
+      @media (max-width: 640px) {
+        .proc-head { gap: 12px; margin-bottom: 12px; }
+        .proc-title-en { font-size: 20px; letter-spacing: .18em; }
+        .proc-title-jp { font-size: 11.5px; letter-spacing: .26em; }
+      }
       @media (max-width: 640px) {
         .proc-grid { grid-template-columns: 1fr; gap: 0; }
         .proc-grid figure { display: grid; grid-template-columns: 32% 1fr; grid-template-areas: "img step" "img cap"; column-gap: 14px; row-gap: 1px; align-items: start; padding: 13px 0; border-top: 1px solid var(--line); }
@@ -887,7 +896,7 @@
             </div>
           </div>
           <div class="proc-block rv">
-            <p class="mh">PROCESS — 制作の工程</p>
+            <div class="proc-head"><span class="proc-title-en">Process</span><span class="proc-title-jp">制作の工程</span><span class="proc-rule"></span></div>
             <p class="proc-lead" data-en="Each work begins with wood left behind by his grandfather, a carpenter. The wood is chosen, washed, shaped, and painted into a finished work — every step of the process is part of the work.">木材画は、大工だった祖父が遺した木材から始まります。木を選び、洗い、整え、描き、作品に仕上がる。その工程のすべてが、作品の一部です。</p>
             <div class="proc-grid">
               <figure><div class="proc-step"><span class="proc-num">01</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-grandfather.jpg" alt="工房で木材に印を付ける祖父" loading="lazy" style="object-position:center 20%" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Wood from his grandfather">祖父の木材</span><span class="proc-desc" data-en="Wood left behind by his grandfather, a carpenter.">大工だった祖父が遺した木材から始まります。</span></figcaption></figure>
