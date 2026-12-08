@@ -1452,7 +1452,7 @@
 {"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/st-kt-143.jpg", "ar": 1.0},
 {"id": "KT-124", "title": "大濠公園 茶村橋", "series": "大濠公園", "img": "images/kt-124.jpg", "ar": 0.546},
 {"id": "KT-003", "title": "COMING SUN", "series": "その他", "img": "images/kt-003.jpg", "ar": 1.783},
-{"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg", "ar": 1.783},
+{"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg", "ar": 1.0, "cuts": ["images/kt-037-d1.jpg", "images/kt-037-d2.jpg", "images/kt-037-d3.jpg", "images/kt-037-d4.jpg"]},
 {"id": "KT-005", "title": "JAPAN", "series": "その他", "img": "images/st-kt-005.jpg", "ar": 1.0},
 {"id": "KT-082", "title": "Lotus at Fukuoka Castle", "series": "仏教", "img": "images/kt-082.jpg", "ar": 0.666},
 {"id": "KT-034", "title": "リンゴワールド", "series": "その他", "img": "images/st-kt-034.jpg", "ar": 1.783},
@@ -1626,8 +1626,6 @@
           });
         });
         document.querySelectorAll('#order-car-track .car-slide').forEach(function (fig) {
-          var bImg = fig.querySelector('img');
-          if (bImg && bImg.getAttribute('data-cuts')) fig.insertAdjacentHTML('beforeend', CAR_BADGE);
           fig.addEventListener('click', function () {
             var img = fig.querySelector('img');
             if (!img) return;
@@ -1669,7 +1667,7 @@
 
         function tileHTML(w) {
           return (
-            '<figure class="ftile" data-w="' + WORKS.indexOf(w) + '" style="--ar:' + (w.ar || 1) + '"><img src="' + esc(w.img) + '" alt="木材画《' + esc(w.title) + '》" loading="lazy" />' + (w.cuts && w.cuts.length ? CAR_BADGE : '') + '<figcaption>' + esc(w.title) + "</figcaption></figure>"
+            '<figure class="ftile" data-w="' + WORKS.indexOf(w) + '" style="--ar:' + (w.ar || 1) + '"><img src="' + esc(w.img) + '" alt="木材画《' + esc(w.title) + '》" loading="lazy" />' + '<figcaption>' + esc(w.title) + "</figcaption></figure>"
           );
         }
         function render() {
