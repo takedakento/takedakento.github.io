@@ -617,12 +617,12 @@
       .proc-grid figcaption.proc-cap { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; letter-spacing: .1em; color: var(--ink); }
       .proc-num { font-family: var(--serif-en); font-style: italic; font-size: 13px; color: var(--accent-ink); letter-spacing: .06em; }
       /* --- process: step flow — smaller photos, arrow in the gap --- */
-      .proc-grid { max-width: 920px; gap: 36px; }
+      .proc-grid { grid-template-columns: repeat(5, 1fr); max-width: 1020px; gap: 32px; }
       .proc-step { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
       .proc-step .proc-num { font-size: 17px; }
       .proc-track { display: none; }
       .proc-imgwrap { position: relative; }
-      .proc-grid figure:not(:last-child) .proc-imgwrap::after { content: "→"; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; color: var(--accent); }
+      .proc-grid figure:not(:last-child) .proc-imgwrap::after { content: "→"; position: absolute; right: -25px; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; color: var(--accent); }
       .proc-grid figcaption.proc-cap { display: block; border-top: 0; padding-top: 0; margin-top: 10px; }
       .proc-name { display: block; font-size: 13.5px; letter-spacing: .12em; }
       .proc-desc { display: block; margin-top: 3px; font-size: 12px; line-height: 1.8; letter-spacing: .04em; color: var(--muted); }
@@ -882,12 +882,13 @@
           </div>
           <div class="proc-block rv">
             <p class="mh">PROCESS — 制作の工程</p>
-            <p class="proc-lead" data-en="Each work begins with wood left behind by his grandfather, a carpenter. The wood is chosen, washed, shaped, and then painted — every step of the process is part of the work.">木材画は、大工だった祖父が遺した木材から始まります。木を選び、洗い、整え、描く。その工程のすべてが、作品の一部です。</p>
+            <p class="proc-lead" data-en="Each work begins with wood left behind by his grandfather, a carpenter. The wood is chosen, washed, shaped, and painted into a finished work — every step of the process is part of the work.">木材画は、大工だった祖父が遺した木材から始まります。木を選び、洗い、整え、描き、作品に仕上がる。その工程のすべてが、作品の一部です。</p>
             <div class="proc-grid">
               <figure><div class="proc-step"><span class="proc-num">01</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-grandfather.jpg" alt="工房で木材に印を付ける祖父" loading="lazy" style="object-position:center 20%" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Wood from his grandfather">祖父の木材</span><span class="proc-desc" data-en="Wood left behind by his grandfather, a carpenter.">大工だった祖父が遺した木材から始まります。</span></figcaption></figure>
               <figure><div class="proc-step"><span class="proc-num">02</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-wood.jpg" alt="工房に積まれた木材" loading="lazy" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Choosing the wood">木を選ぶ</span><span class="proc-desc" data-en="Choosing each piece by its shape, grain, and marks.">形・木目・傷を見て、作品に合う一枚を選びます。</span></figcaption></figure>
               <figure><div class="proc-step"><span class="proc-num">03</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-prepare.jpg" alt="木材の表面を整える手元" loading="lazy" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Preparing the wood">木を整える</span><span class="proc-desc" data-en="Washing, drying, and preparing the surface by hand.">洗い、乾かし、表面を手で整えます。</span></figcaption></figure>
               <figure><div class="proc-step"><span class="proc-num">04</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-paint-hands.jpg" alt="木材に描く手元" loading="lazy" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Painting">描く</span><span class="proc-desc" data-en="Painting with the grain of the wood.">木目を絵の一部として活かしながら描きます。</span></figcaption></figure>
+              <figure><div class="proc-step"><span class="proc-num">05</span><span class="proc-track"></span></div><div class="proc-imgwrap"><img src="images/proc-finish.jpg" alt="仕上がった木材画の作品群" loading="lazy" /></div><figcaption class="proc-cap"><span class="proc-name" data-en="Finished work">完成</span><span class="proc-desc" data-en="Finished as a one-of-a-kind wood painting.">一点物の木材画として仕上がります。</span></figcaption></figure>
             </div>
           </div>
         </div>
