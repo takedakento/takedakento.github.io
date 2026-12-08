@@ -248,8 +248,13 @@
       .op-ref { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
       .order-price-note { font-size: 12.5px; color: var(--ink-2); line-height: 2; margin: 18px 0 0; }
       .large-works { margin-top: clamp(44px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3.5vw, 40px); }
-      .lw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); }
-      @media (max-width: 760px) { .lw-grid { grid-template-columns: 1fr; } }
+      .lw-grid { display: grid; grid-template-columns: 808fr 900fr 523fr; gap: clamp(16px, 2.5vw, 28px); align-items: start; }
+      @media (max-width: 760px) {
+        .lw-grid { grid-template-columns: 1fr; }
+        .lw-grid figure:nth-child(1) { width: 90%; }
+        .lw-grid figure:nth-child(2) { width: 100%; }
+        .lw-grid figure:nth-child(3) { width: 58%; }
+      }
       .large-works figure { margin: 0; position: relative; }
       .large-works img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; cursor: zoom-in; display: block; }
       .lw-cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
@@ -876,7 +881,7 @@
                 </figcaption>
               </figure>
               <figure>
-                <img class="lb-single" data-title="Jomondoki4" data-cuts="images/kt-052-d1.jpg,images/kt-052-d2.jpg" src="images/kt-052.jpg" alt="大型作品《Jomondoki4》900×900mm、壁面展示" loading="lazy" />
+                <img class="lb-single" data-title="Jomondoki4" data-cuts="images/kt-052-d1.jpg,images/kt-052-d2.jpg,images/kt-052-d3.jpg,images/kt-052-d4.jpg" src="images/kt-052.jpg" alt="大型作品《Jomondoki4》900×900mm、壁面展示" loading="lazy" />
                 <figcaption class="lw-cap">
                   <span class="lw-title">《Jomondoki4》</span>
                   <span class="lw-meta" data-en="2022 · Oil spray on wood · 900 × 900 × 9 mm">2022年・油性スプレー／木材・900×900×9mm</span>
@@ -1467,7 +1472,7 @@
 {"id": "KT-031", "title": "富士山", "series": "富士山", "img": "images/st-kt-031.jpg", "ar": 1.4},
 {"id": "KT-045", "title": "馬", "series": "その他", "img": "images/kt-045.jpg", "ar": 1.783},
 {"id": "KT-004", "title": "玄界灘", "series": "福岡", "img": "images/st-kt-004.jpg", "ar": 1.0},
-{"id": "KT-052", "title": "Jomondoki4", "series": "その他", "img": "images/kt-052.jpg", "ar": 1.503, "cuts": ["images/kt-052-d1.jpg", "images/kt-052-d2.jpg"]},
+{"id": "KT-052", "title": "Jomondoki4", "series": "その他", "img": "images/kt-052.jpg", "ar": 1.503, "cuts": ["images/kt-052-d1.jpg", "images/kt-052-d2.jpg", "images/kt-052-d3.jpg", "images/kt-052-d4.jpg"]},
 {"id": "KT-053", "title": "青蝶", "series": "その他", "img": "images/kt-053.jpg", "ar": 0.8},
 {"id": "KT-033", "title": "Hi Fuji !", "series": "富士山", "img": "images/st-kt-033.jpg", "ar": 1.0},
 {"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg", "ar": 1.0},
