@@ -698,11 +698,11 @@
       .lb-cap { margin-top: 14px; color: #f2ede6; font-size: 14px; letter-spacing: .1em; display: flex; gap: 16px; justify-content: center; align-items: baseline; }
       .lb-count { font-family: var(--serif-en); font-style: italic; font-size: 12.5px; color: #b9b0a2; letter-spacing: .14em; }
       .lb-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #f2ede6; font-size: 34px; line-height: 1; cursor: pointer; padding: 6px 10px; }
-      .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #f2ede6; font-size: 40px; line-height: 1; cursor: pointer; padding: 10px 14px; }
-      .lb-nav.prev { left: 8px; }
-      .lb-nav.next { right: 8px; }
+      .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(20,18,14,.55); border: 1px solid rgba(242,237,230,.35); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; padding: 0 0 4px; box-shadow: 0 2px 14px rgba(0,0,0,.35); backdrop-filter: blur(4px); z-index: 2; }
+      .lb-nav.prev { left: 14px; }
+      .lb-nav.next { right: 14px; }
       .lb-nav[hidden] { display: none; }
-      @media (max-width: 640px) { .lb-nav { font-size: 30px; padding: 8px; } .lb-fig img { max-height: 76vh; } }
+      @media (max-width: 640px) { .lb-nav { width: 46px; height: 46px; font-size: 30px; } .lb-nav.prev { left: 8px; } .lb-nav.next { right: 8px; } .lb-fig img { max-height: 76vh; } }
     </style>
     <style>
       /* ===== 2026-12 revision 6: exhibition posters beside the title /
@@ -1173,7 +1173,7 @@
             <p class="order-gal-h" style="margin-top:0;" data-en="Size &amp; Price Guide">サイズと価格の目安</p>
             <div class="order-price-grid">
               <figure class="op-s">
-                <div class="op-imgwrap"><img class="lb-single" data-title="富士山〜Mt.Fuji〜 / アジサイ / 弥勒菩薩半跏思惟像 / FUKUOKA CITY / Ohori at Night（いずれも約11×11cm）" data-cuts="images/st-kt-014.jpg,images/kt-008.jpg,images/kt-113.jpg,images/st-kt-143.jpg" src="images/ref-11-fuji.jpg" alt="参考作品《富士山〜Mt.Fuji〜》約11×11cm" loading="lazy" /></div>
+                <div class="op-imgwrap"><img class="lb-single" data-title="《富士山〜Mt.Fuji〜》115×116mm" data-titles="《富士山〜Mt.Fuji〜》115×116mm|《アジサイ》115×116mm|《弥勒菩薩半跏思惟像》110×115mm|《FUKUOKA CITY》116×114mm|《Ohori at Night》115×111mm" data-cuts="images/st-kt-014.jpg,images/kt-008.jpg,images/kt-113.jpg,images/st-kt-143.jpg" src="images/ref-11-fuji.jpg" alt="参考作品《富士山〜Mt.Fuji〜》約11×11cm" loading="lazy" /></div>
                 <figcaption class="op-cap">
                   <div class="op-size" data-en="Approx. 11 × 11 cm">約11×11cm</div>
                   <div class="op-yen">¥25,000〜</div>
@@ -1181,7 +1181,7 @@
                 </figcaption>
               </figure>
               <figure class="op-m">
-                <div class="op-imgwrap"><img class="lb-single" data-title="COTO / Two Tulips / Direct（いずれも約20×20cm）" data-cuts="images/kt-037.jpg,images/kt-049.jpg" src="images/ref-20-coto.jpg" alt="参考作品《COTO》約20×20cm" loading="lazy" /></div>
+                <div class="op-imgwrap"><img class="lb-single" data-title="《COTO》206×206mm" data-titles="《COTO》206×206mm|《Two Tulips》205×205mm|《Direct》203×204mm" data-cuts="images/kt-037.jpg,images/kt-049.jpg" src="images/ref-20-coto.jpg" alt="参考作品《COTO》約20×20cm" loading="lazy" /></div>
                 <figcaption class="op-cap">
                   <div class="op-size" data-en="Approx. 20 × 20 cm">約20×20cm</div>
                   <div class="op-yen">¥35,000〜</div>
@@ -1599,6 +1599,7 @@
         var lbImages = [];
         var lbIndex = 0;
         var lbTitleText = '';
+        var lbTitles = [];
         var lbOpen = false;
         function lbShow() {
           var src = lbImages[lbIndex];
@@ -1610,15 +1611,15 @@
             lbVideo.pause(); lbVideo.hidden = true; lbVideo.removeAttribute('src'); lbVideo.load();
             lbImg.hidden = false;
             lbImg.src = src;
-            lbImg.alt = lbTitleText;
+            lbImg.alt = lbTitles[lbIndex] || lbTitleText;
           }
-          lbTitle.textContent = lbTitleText;
+          lbTitle.textContent = lbTitles[lbIndex] || lbTitleText;
           lbCount.textContent = lbImages.length > 1 ? (lbIndex + 1) + ' / ' + lbImages.length : '';
           lbPrev.hidden = lbNext.hidden = lbImages.length < 2;
         }
-        function openLightbox(images, title) {
+        function openLightbox(images, title, titles) {
           if (!images || !images.length) return;
-          lbImages = images; lbIndex = 0; lbTitleText = title || '';
+          lbImages = images; lbIndex = 0; lbTitleText = title || ''; lbTitles = titles || [];
           lbEl.hidden = false; lbOpen = true;
           document.body.style.overflow = 'hidden';
           lbShow();
@@ -1650,7 +1651,8 @@
           el.addEventListener('click', function () {
             var imgs = [el.getAttribute('src')];
             if (cuts) imgs = imgs.concat(cuts.split(','));
-            openLightbox(imgs, el.getAttribute('data-title') || el.getAttribute('alt') || '');
+            var titles = el.getAttribute('data-titles');
+            openLightbox(imgs, el.getAttribute('data-title') || el.getAttribute('alt') || '', titles ? titles.split('|') : null);
           });
         });
         document.querySelectorAll('#order-car-track .car-slide').forEach(function (fig) {
