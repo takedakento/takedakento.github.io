@@ -1629,6 +1629,7 @@
           lbTitle.textContent = lbTitles[lbIndex] || lbTitleText;
           lbCount.textContent = lbImages.length > 1 ? (lbIndex + 1) + ' / ' + lbImages.length : '';
           lbPrev.hidden = lbNext.hidden = lbImages.length < 2;
+          lbImg.style.cursor = (typeof LB_IG !== 'undefined' && LB_IG[src]) ? 'pointer' : '';
         }
         function openLightbox(images, title, titles) {
           if (!images || !images.length) return;
@@ -1651,6 +1652,15 @@
         lbPrev.addEventListener('click', function () { lbStep(-1); });
         lbNext.addEventListener('click', function () { lbStep(1); });
         lbEl.addEventListener('click', function (e) { if (e.target === lbEl) closeLightbox(); });
+        var LB_IG = {
+          'images/scene-process.jpg': 'https://www.instagram.com/reel/DUaZJX7j3fH/',
+          'images/scene-kihinkan-front.jpg': 'https://www.instagram.com/p/DZw77DKj2N6/',
+          'images/scene-kihinkan.jpg': 'https://www.instagram.com/reel/Dapj3suPVaF/'
+        };
+        lbImg.addEventListener('click', function () {
+          var url = LB_IG[lbImages[lbIndex]];
+          if (url) window.open(url, '_blank', 'noopener');
+        });
         document.addEventListener('keydown', function (e) {
           if (!lbOpen) return;
           if (e.key === 'Escape') closeLightbox();
