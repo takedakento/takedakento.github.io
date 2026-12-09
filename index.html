@@ -1683,7 +1683,7 @@
         document.querySelectorAll('#car-track .car-slide').forEach(function (fig, idx, all) {
           fig.addEventListener('click', function () {
             var imgs = Array.prototype.map.call(all, function (f) { return f.querySelector('img').getAttribute('src'); });
-            var titles = Array.prototype.map.call(all, function (f) { return f.querySelector('img').getAttribute('alt') || ''; });
+            var keep = ['images/scene-workshop.jpg','images/scene-works-wall.jpg','images/scene-process.jpg']; var titles = Array.prototype.map.call(all, function (f) { var im = f.querySelector('img'); return keep.indexOf(im.getAttribute('src')) >= 0 ? (im.getAttribute('alt') || '') : ''; });
             openLightbox(imgs.slice(idx).concat(imgs.slice(0, idx)), titles[idx], titles.slice(idx).concat(titles.slice(0, idx)));
           });
         });
