@@ -9,6 +9,10 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      try {
+        if (location.search.indexOf('optout=1') >= 0) localStorage.setItem('ga_optout', '1');
+        if (localStorage.getItem('ga_optout') === '1') window['ga-disable-G-GLZ8T6GQXX'] = true;
+      } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-GLZ8T6GQXX');
     </script>
