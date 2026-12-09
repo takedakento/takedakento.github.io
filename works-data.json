@@ -2096,5 +2096,83 @@
     "series": "その他",
     "img": "images/kt-162.jpg",
     "ig": ""
+  },
+  {
+    "id": "KT-163",
+    "title": "Ohori at Night 2",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "福岡",
+    "img": "images/kt-163.jpg",
+    "ig": ""
+  },
+  {
+    "id": "KT-164",
+    "title": "Happy Birthday",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "その他",
+    "img": "images/kt-164.jpg",
+    "ig": ""
+  },
+  {
+    "id": "KT-165",
+    "title": "Daylily",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "花",
+    "img": "images/kt-165.jpg",
+    "ig": ""
+  },
+  {
+    "id": "KT-166",
+    "title": "MT.FUJI",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "富士山",
+    "img": "images/kt-166.jpg",
+    "ig": ""
+  },
+  {
+    "id": "KT-167",
+    "title": "薬師如来坐像-福岡市美術館",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "福岡・仏教",
+    "img": "images/kt-167.jpg",
+    "ig": ""
+  },
+  {
+    "id": "KT-168",
+    "title": "敵国降伏〜筥崎宮〜",
+    "year": "2026",
+    "medium": "",
+    "size": "",
+    "price": "",
+    "status": "在庫",
+    "stores": "未掲載",
+    "series": "福岡",
+    "img": "images/kt-168.jpg",
+    "ig": ""
   }
 ]
