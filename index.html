@@ -733,7 +733,7 @@
       .bio-car .car-slide { flex: 0 0 100%; }
       .bio-car .car-slide img { aspect-ratio: 4 / 5; }
       .bio-car .car-count { margin-top: 10px; }
-      .media-car-track .car-slide img { cursor: zoom-in; }
+      .media-car-track .car-slide img, #car-track .car-slide img { cursor: zoom-in; }
     </style>
     <style>
       /* ===== 2026-12 revision 11: signature moved to the end of the
@@ -983,26 +983,26 @@
           </div>
           <div class="carousel rv" id="carousel">
             <div class="car-track" id="car-track">
+              <figure class="car-slide"><img src="images/scene-indoor.jpg" alt="室内で制作する武田憲人" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-works-wall.jpg" alt="壁に並ぶ福岡モチーフの作品" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-gallery.jpg" alt="展示室で作品を見る武田憲人" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-workshop.jpg" alt="工房に積まれた木材" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-ohori.jpg" alt="大濠公園で描く武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-woodscraps.jpg" alt="木屑と木の端材" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-bench-lake.jpg" alt="大濠公園のベンチで描く武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-atelier.jpg" alt="六本松のアトリエに並ぶ作品" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-gallery.jpg" alt="展示室で作品を見る武田憲人" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-workshop.jpg" alt="工房に積まれた木材" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-indoor.jpg" alt="室内で制作する武田憲人" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-smallworks.jpg" alt="木の床に並ぶ花の小作品" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-saw.jpg" alt="丸のこで木材を切る武田憲人" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-process.jpg" alt="木材を加工する制作風景" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-smallworks.jpg" alt="木の床に並ぶ花の小作品" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-sunset.jpg" alt="夕方の大濠公園で描く武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-hands.jpg" alt="木の板に描く手元" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-kihinkan.jpg" alt="貴賓館の展示室で作品を持つ武田憲人" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-display.jpg" alt="展示された作品と作家の名刺" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-plank.jpg" alt="木の板を手に取る武田憲人" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-works-wall.jpg" alt="壁に並ぶ福岡モチーフの作品" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-display.jpg" alt="展示された作品と作家の名刺" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-woods.jpg" alt="公園の木々の中で描く武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-park.jpg" alt="大濠公園の風景" loading="lazy" /></figure>
-              <figure class="car-slide"><img src="images/scene-kihinkan-front.jpg" alt="旧福岡県公会堂貴賓館の前に立つ武田憲人" loading="lazy" /></figure>
               <figure class="car-slide"><img src="images/scene-camera.jpg" alt="カメラを手にする武田憲人" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-process.jpg" alt="木材を加工する制作風景" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-kihinkan-front.jpg" alt="旧福岡県公会堂貴賓館の前に立つ武田憲人" loading="lazy" /></figure>
+              <figure class="car-slide"><img src="images/scene-kihinkan.jpg" alt="貴賓館の展示室で作品を持つ武田憲人" loading="lazy" /></figure>
             </div>
             <button class="car-btn prev" id="car-prev" type="button" aria-label="前の写真へ">‹</button>
             <button class="car-btn next" id="car-next" type="button" aria-label="次の写真へ">›</button>
@@ -1675,6 +1675,14 @@
             if (cuts) imgs = imgs.concat(cuts.split(','));
             var cap = fig.querySelector('figcaption');
             openLightbox(imgs, img.getAttribute('data-title') || (cap ? cap.textContent : (img.getAttribute('alt') || '')));
+          });
+        });
+
+        document.querySelectorAll('#car-track .car-slide').forEach(function (fig, idx, all) {
+          fig.addEventListener('click', function () {
+            var imgs = Array.prototype.map.call(all, function (f) { return f.querySelector('img').getAttribute('src'); });
+            var titles = Array.prototype.map.call(all, function (f) { return f.querySelector('img').getAttribute('alt') || ''; });
+            openLightbox(imgs.slice(idx).concat(imgs.slice(0, idx)), titles[idx], titles.slice(idx).concat(titles.slice(0, idx)));
           });
         });
         /* Media "On Air" carousel: tap / click opens the lightbox.
