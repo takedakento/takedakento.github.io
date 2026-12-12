@@ -827,6 +827,12 @@
         .benefit-grid { grid-template-columns: 1fr; }
         .partner-list { grid-template-columns: 1fr; }
       }
+      /* partners teaser image on the top page */
+      .partner-teaser-img { display: block; margin: 0 0 28px; }
+      .partner-teaser-img img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: center 58%; display: block; }
+      @media (max-width: 640px) {
+        .partner-teaser-img img { aspect-ratio: 16 / 9; }
+      }
     </style>
   </head>
 
@@ -1354,6 +1360,7 @@
             <span class="sec-jp" data-en="Permanent Display">常設展示パートナー</span>
             <span class="sec-rule"></span>
           </div>
+          <a class="partner-teaser-img rv" href="partners.html" aria-label="Partners／常設展示パートナーを見る"><img src="images/partners-scene-02.jpg" alt="店舗の棚に並ぶ木材画" loading="lazy" /></a>
           <p class="partner-lead rv" style="margin-bottom:30px;" data-en="&lt;b&gt;Places to feel wood paintings in everyday life.&lt;/b&gt;&lt;br /&gt;Kento Takeda's wood paintings are on permanent display in cafés, restaurants, hotels and other facilities. Venues interested in permanent display, in-store exhibition and sales, or rental are welcome to see &lt;a href=&quot;partners.html&quot;&gt;this page&lt;/a&gt;."><b>日常の中で、木材画を感じる場所を。</b><br />カフェや飲食店、ホテル、施設の空間に、木材画を置いていただいています。常設展示・店内での展示販売、作品のレンタルにご関心のある施設・店舗様は、<a href="partners.html">こちら</a>のページをご覧ください。</p>
           <div class="cta-row rv">
             <a class="btn btn-line" href="partners.html" data-en="See Partners — Permanent Display →">Partners／常設展示パートナーを見る →</a>

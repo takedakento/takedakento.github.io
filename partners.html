@@ -848,6 +848,28 @@
       @media (max-width: 560px) {
         .partner-list { grid-template-columns: minmax(0, 280px); }
       }
+      /* display scenes: one wide image, a small scroll strip and a wall
+         grid scattered through the page so venues can picture the works
+         in their own space without a long gallery to scroll through */
+      .partner-feature { margin: 0 0 clamp(36px,4.5vw,54px); }
+      .partner-feature img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: center 42%; display: block; }
+      .scene-cap { font-size: 12px; letter-spacing: .08em; color: var(--muted); line-height: 1.9; margin-top: 10px; }
+      .scene-strip { margin-top: clamp(40px,5vw,60px); }
+      .scene-strip .partner-sub { margin-top: 0; }
+      .scene-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 4px; -webkit-mask-image: linear-gradient(90deg, #000 96%, transparent); mask-image: linear-gradient(90deg, #000 96%, transparent); }
+      .scene-row::-webkit-scrollbar { display: none; }
+      .scene-row figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+      .scene-row img { height: 208px; width: auto; display: block; object-fit: cover; }
+      .scene-row figcaption { font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-top: 8px; }
+      .scene-wall { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 238px; gap: 14px; margin-top: clamp(40px,5vw,60px); }
+      .scene-wall figure { margin: 0; overflow: hidden; }
+      .scene-wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 640px) {
+        .partner-feature img { aspect-ratio: 16 / 10; }
+        .scene-row img { height: 168px; }
+        .scene-wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 152px; gap: 10px; }
+        .scene-wall figure:first-child { grid-column: span 2; }
+      }
     </style>
   </head>
 
@@ -886,6 +908,11 @@
             <span class="sec-rule"></span>
           </div>
           <p class="partner-lead rv" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;Kento Takeda's wood paintings are on permanent display in cafés, restaurants, hotels and other facilities. Each venue is introduced on this site and through Instagram, so that people who wish to see the works in person can visit. We are also preparing a map of places in Fukuoka where the works can be seen.&lt;br /&gt;Venues interested in permanent display, in-store exhibition and sales, or rental are welcome to enquire — please see below."><b>日常の中で、木材画に出会う場所を。</b><br />武田憲人の木材画は、カフェや飲食店、ホテル、施設の空間に置いていただいています。展示先はこのサイトとInstagramでご紹介し、作品を実際に見たい方が訪れるきっかけにしています。今後は、福岡で作品が見られる場所をまとめた店舗マップの制作も予定しています。<br />常設展示・店内での展示販売、作品のレンタルにご関心のある施設・店舗様は、下記をご確認のうえ、ご相談ください。</p>
+
+          <figure class="partner-feature rv">
+            <img src="images/partners-scene-01.jpg" alt="店舗の壁面と棚に飾られた木材画" loading="eager" />
+            <figcaption class="scene-cap" data-en="From a single piece on the wall to small works along a shelf — placement is proposed to suit how your space is used.">壁面の一作から、棚まわりの小さな作品まで。空間の使われ方に合わせて、置き方をご提案します。</figcaption>
+          </figure>
 
           <!-- Partner list: one <article> per venue. data-* fields are kept
                structured (name / area / city / type / status) so this list
@@ -928,6 +955,16 @@
             </div>
           </div>
 
+          <div class="scene-strip rv">
+            <h3 class="partner-sub"><span class="partner-sub-en">SCENES</span><span data-en="How Works Sit in a Space">展示のイメージ</span></h3>
+            <div class="scene-row" aria-label="展示のイメージ写真">
+              <figure><img src="images/partners-scene-02.jpg" alt="ワイン棚に並ぶ小さな木材画" loading="lazy" /><figcaption data-en="Small works along a shelf">棚まわりに、小さな作品を</figcaption></figure>
+              <figure><img src="images/partners-scene-03.jpg" alt="壁面に掛けられた小作品とキャプション" loading="lazy" /><figcaption data-en="One piece, from a single wall">一作から、壁面に</figcaption></figure>
+              <figure><img src="images/partners-scene-04.jpg" alt="作品のそばに置かれたキャプション" loading="lazy" /><figcaption data-en="With a caption beside each work">キャプションとともに</figcaption></figure>
+              <figure><img src="images/partners-scene-05.jpg" alt="コンクリート壁に掛けられた縦長の木材画" loading="lazy" /><figcaption data-en="On concrete and textured walls">コンクリートの壁にも</figcaption></figure>
+            </div>
+          </div>
+
           <div class="partner-cols rv">
             <div>
               <h3 class="partner-sub"><span class="partner-sub-en">FORMS OF DISPLAY</span><span data-en="Forms of Display">展示の形</span></h3>
@@ -948,6 +985,13 @@
             </div>
           </div>
           <p class="partner-note rv" style="margin-top:26px;" data-en="After your enquiry, we will ask about your space (photographs are welcome) and consider the fit between venue and works before arranging display. Please understand that, depending on the space and timing, we may not be able to accept every request.">展示は、ご相談の際に空間の様子（写真の添付も歓迎します）を伺い、場所と作品の相性を考えたうえでお願いしています。空間や時期によっては、ご希望に添えない場合もありますので、あらかじめご了承ください。</p>
+
+          <div class="scene-wall rv">
+            <figure><img src="images/partners-scene-06.jpg" alt="コンクリート壁の角に飾られた2点の木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-07.jpg" alt="壁面に掛けられた大型の木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-08.jpg" alt="静かな壁面に掛けられた木材画" loading="lazy" /></figure>
+          </div>
+          <p class="scene-cap rv" data-en="On a larger wall, a work becomes the axis of the space.">大きな壁面では、作品が空間の軸になります。</p>
 
           <h3 class="partner-sub rv"><span class="partner-sub-en">HOW TO ENQUIRE</span><span data-en="How to Enquire">ご相談の流れ</span></h3>
           <ol class="partner-flow rv">
