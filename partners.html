@@ -838,6 +838,16 @@
       .page-back a { text-decoration: none; }
       .page-back a:hover, .page-back a:focus-visible { color: var(--ink); }
       section.blk.partners-page { padding-top: clamp(40px,6vw,72px); }
+      /* compact partner cards */
+      .partner-list { grid-template-columns: repeat(auto-fill, minmax(228px, 262px)); gap: clamp(18px,2.5vw,28px); }
+      .partner-card figure { aspect-ratio: 16 / 11; }
+      .partner-in { padding: 16px 18px 18px; }
+      .partner-name { font-size: 17px; }
+      .partner-desc { font-size: 12.5px; line-height: 1.95; }
+      .partner-tags { margin-top: 12px; }
+      @media (max-width: 560px) {
+        .partner-list { grid-template-columns: minmax(0, 280px); }
+      }
     </style>
   </head>
 
@@ -875,7 +885,7 @@
             <span class="sec-jp" data-en="Permanent Display">常設展示パートナー</span>
             <span class="sec-rule"></span>
           </div>
-          <p class="partner-lead rv" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;Selected cafés, restaurants, hotels and facilities display Kento Takeda's wood paintings on a permanent basis. Each venue is introduced on this site and through Instagram, so that people who wish to see the works in person can visit. We are also preparing a map of places in Fukuoka where the works can be seen.&lt;br /&gt;Venues interested in permanent display, in-store exhibition and sales, or rental are welcome to enquire — see below for how venues are selected."><b>日常の中で、木材画に出会う場所を。</b><br />武田憲人の木材画は、選ばれたカフェや飲食店、ホテル、施設の空間に常設展示されています。展示先はこのサイトとInstagramでご紹介し、作品を実際に見たい方が訪れるきっかけにしています。今後は、福岡で作品が見られる場所をまとめた店舗マップの制作も予定しています。<br />常設展示・店内での展示販売、作品のレンタルにご関心のある施設・店舗様は、下記の選定についてご確認のうえ、ご相談ください。</p>
+          <p class="partner-lead rv" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;Kento Takeda's wood paintings are on permanent display in cafés, restaurants, hotels and other facilities. Each venue is introduced on this site and through Instagram, so that people who wish to see the works in person can visit. We are also preparing a map of places in Fukuoka where the works can be seen.&lt;br /&gt;Venues interested in permanent display, in-store exhibition and sales, or rental are welcome to enquire — please see below."><b>日常の中で、木材画に出会う場所を。</b><br />武田憲人の木材画は、カフェや飲食店、ホテル、施設の空間に置いていただいています。展示先はこのサイトとInstagramでご紹介し、作品を実際に見たい方が訪れるきっかけにしています。今後は、福岡で作品が見られる場所をまとめた店舗マップの制作も予定しています。<br />常設展示・店内での展示販売、作品のレンタルにご関心のある施設・店舗様は、下記をご確認のうえ、ご相談ください。</p>
 
           <!-- Partner list: one <article> per venue. data-* fields are kept
                structured (name / area / city / type / status) so this list
@@ -928,7 +938,7 @@
               </ul>
             </div>
             <div>
-              <h3 class="partner-sub"><span class="partner-sub-en">SELECTION</span><span data-en="How Venues Are Selected">選定について</span></h3>
+              <h3 class="partner-sub"><span class="partner-sub-en">DISPLAY</span><span data-en="What We Value in a Venue">展示で大切にしていること</span></h3>
               <ul>
                 <li data-en="&lt;b&gt;Harmony between space and work&lt;/b&gt; — we value places whose atmosphere and concept sit naturally with the wood paintings and their theme of circulation."><b>空間と作品の調和</b>　木材画の佇まいや「循環」というテーマと、空間の空気感・コンセプトが自然に重なる場所を大切にしています。</li>
                 <li data-en="&lt;b&gt;A setting where works can be met quietly&lt;/b&gt; — lighting, wall space and viewing distance that allow visitors to spend time with each piece."><b>作品と向き合える環境</b>　照明や壁面、鑑賞の距離など、一作一作と静かに向き合える環境であること。</li>
@@ -937,7 +947,7 @@
               </ul>
             </div>
           </div>
-          <p class="partner-note rv" style="margin-top:26px;" data-en="Display is arranged by selection, not on a first-come basis. After your enquiry, we will ask about your space (photographs are welcome) and consider the fit between venue and works. Please understand that, depending on the space and timing, we may not be able to accept every request.">展示は先着順ではなく、選定のうえでお願いしています。ご相談の際は、空間の様子（写真の添付も歓迎します）を伺い、場所と作品の相性を検討します。空間や時期によっては、ご希望に添えない場合もありますので、あらかじめご了承ください。</p>
+          <p class="partner-note rv" style="margin-top:26px;" data-en="After your enquiry, we will ask about your space (photographs are welcome) and consider the fit between venue and works before arranging display. Please understand that, depending on the space and timing, we may not be able to accept every request.">展示は、ご相談の際に空間の様子（写真の添付も歓迎します）を伺い、場所と作品の相性を考えたうえでお願いしています。空間や時期によっては、ご希望に添えない場合もありますので、あらかじめご了承ください。</p>
 
           <h3 class="partner-sub rv"><span class="partner-sub-en">HOW TO ENQUIRE</span><span data-en="How to Enquire">ご相談の流れ</span></h3>
           <ol class="partner-flow rv">
