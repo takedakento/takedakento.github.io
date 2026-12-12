@@ -781,6 +781,53 @@
         .timeline .tl-thumb { width: 56px; }
       }
     </style>
+
+    <style>
+      /* ===== 2026-12 revision 15: permanent-display partners =====
+         Partner entries are <article class="partner-card"> items carrying
+         data-name / data-area / data-city / data-type / data-status so the
+         list can later be turned into a Fukuoka venue map without
+         restructuring. To add a venue, copy one card and fill the fields. */
+      .partner-lead { max-width: 46em; font-size: 14px; line-height: 2.2; color: var(--ink-2); margin: 0 0 clamp(34px,4.5vw,52px); }
+      .partner-lead b { font-family: var(--serif-jp); font-weight: 500; color: var(--ink); letter-spacing: .04em; }
+      .partner-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(20px,3vw,36px); }
+      .partner-card { border: 1px solid var(--line); background: var(--card); }
+      .partner-card figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+      .partner-card figure img { width: 100%; height: 100%; object-fit: cover; }
+      .partner-in { padding: 22px 24px 26px; }
+      .partner-area { font-size: 10.5px; letter-spacing: .3em; color: var(--accent-ink); margin: 0 0 8px; }
+      .partner-name { font-family: var(--serif-jp); font-size: 19px; letter-spacing: .1em; margin: 0 0 6px; }
+      .partner-meta { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; line-height: 1.9; }
+      .partner-desc { font-size: 13px; line-height: 2.05; color: var(--ink-2); margin: 0; }
+      .partner-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .partner-tags span { font-size: 10px; letter-spacing: .24em; color: var(--accent-ink); border: 1px solid var(--line); padding: 3px 10px; }
+      .partner-sub { font-family: var(--serif-jp); font-size: 15px; letter-spacing: .3em; color: var(--ink); margin: clamp(48px,6vw,72px) 0 8px; }
+      .partner-sub-en { font-family: var(--serif-en); font-size: 11px; letter-spacing: .34em; color: var(--muted); display: block; margin-bottom: 6px; }
+      .partner-note { max-width: 46em; font-size: 13.5px; line-height: 2.15; color: var(--ink-2); margin: 0 0 26px; }
+      .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px,2.5vw,28px); border-top: 1px solid var(--line); }
+      .benefit { padding: 24px 2px 4px; }
+      .benefit .n { font-family: var(--serif-en); font-size: 13px; letter-spacing: .2em; color: var(--muted); }
+      .benefit h3 { font-family: var(--serif-jp); font-weight: 500; font-size: 16px; letter-spacing: .1em; margin: 10px 0 8px; }
+      .benefit p { font-size: 13px; line-height: 2.05; color: var(--ink-2); margin: 0; }
+      .partner-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4.5vw,64px); align-items: start; }
+      .partner-cols ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .partner-cols li { font-size: 13.5px; line-height: 2.05; color: var(--ink-2); padding: 15px 2px; border-bottom: 1px solid var(--line); }
+      .partner-cols li b { font-family: var(--serif-jp); font-weight: 500; color: var(--ink); letter-spacing: .05em; }
+      .partner-flow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .partner-flow li { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 18px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
+      .partner-flow .n { font-family: var(--serif-en); font-size: 14px; letter-spacing: .2em; color: var(--muted); }
+      .partner-flow p { margin: 0; font-size: 13.5px; line-height: 2.05; color: var(--ink-2); max-width: 44em; }
+      .partner-flow b { font-family: var(--serif-jp); font-weight: 500; color: var(--ink); letter-spacing: .05em; }
+      .partner-cta-note { font-size: 12.5px; color: var(--muted); letter-spacing: .05em; margin: 14px 0 0; line-height: 2; }
+      @media (max-width: 900px) {
+        .benefit-grid { grid-template-columns: 1fr 1fr; }
+        .partner-cols { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .benefit-grid { grid-template-columns: 1fr; }
+        .partner-list { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
 
   <body>
@@ -797,6 +844,7 @@
           <a href="#media">Media</a>
           <a href="#order">Order</a>
           <a href="#exhibitions">Exhibitions</a>
+          <a href="partners.html">Partners</a>
           <a href="#news">News</a>
           <a href="#contact">Contact</a>
           <a class="store-link" href="https://beinglate.stores.jp" target="_blank" rel="noopener">Online Store<span class="ext">↗</span></a>
@@ -912,7 +960,7 @@
                 </figcaption>
               </figure>
             </div>
-            <p class="large-works-note" data-en="Alongside palm-sized works, I also paint large pieces of 50–90 cm. For wall installations in facilities, solo exhibitions, and other large-scale presentations, please get in touch. Works of any size are also available for rental enquiries, and cafés, restaurants, hotels and other venues interested in displaying and selling works on their premises are warmly invited to get in touch.">手のひらサイズの作品と並行して、50〜90cm級の大型作品も制作しています。施設の壁面展示や個展など、大きな画面でのご相談も承ります。作品はサイズを問わず、レンタルのご相談も承っています。カフェや飲食店、ホテルなど、店内・館内での展示販売にご関心のある施設様も、まずはお気軽にお声がけください。</p>
+            <p class="large-works-note" data-en="Alongside palm-sized works, I also paint large pieces of 50–90 cm. For wall installations in facilities, solo exhibitions, and other large-scale presentations, please get in touch. Cafés, restaurants, hotels and other venues interested in permanent display, in-store exhibition and sales, or rental of works are invited to see &lt;a href=&quot;partners.html&quot;&gt;Partners — Permanent Display&lt;/a&gt;.">手のひらサイズの作品と並行して、50〜90cm級の大型作品も制作しています。施設の壁面展示や個展など、大きな画面でのご相談も承ります。カフェや飲食店、ホテルなどでの常設展示・展示販売、作品のレンタルについては、<a href="partners.html">Partners／常設展示パートナー</a>をご覧ください。</p>
           </div>
         </div>
       </section>
@@ -1290,9 +1338,25 @@
               </div>
               <div class="exh-body">
                 <p class="t">DARUMA COFFEE 常設展示</p>
-                <p class="m" data-en="DARUMA COFFEE (Ropponmatsu, Chuo Ward, Fukuoka City)&lt;br /&gt;Works are on permanent display and available for purchase.">DARUMA COFFEE（福岡市中央区六本松）<br />作品を常設展示・販売しています。</p>
+                <p class="m" data-en="&lt;a href=&quot;https://www.instagram.com/daruma_coffee_fuk/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;DARUMA COFFEE&lt;/a&gt; (Ropponmatsu, Chuo Ward, Fukuoka City)&lt;br /&gt;Works are on permanent display and available for purchase."><a href="https://www.instagram.com/daruma_coffee_fuk/" target="_blank" rel="noopener">DARUMA COFFEE</a>（福岡市中央区六本松）<br />作品を常設展示・販売しています。</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== Partners: teaser linking to partners.html ===== -->
+      <section class="blk" id="partners">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2 class="sec-en">Partners</h2>
+            <span class="sec-jp" data-en="Permanent Display">常設展示パートナー</span>
+            <span class="sec-rule"></span>
+          </div>
+          <p class="partner-lead rv" style="margin-bottom:30px;" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;Selected cafés, restaurants, hotels and facilities display Kento Takeda's wood paintings on a permanent basis. Venues interested in permanent display, in-store exhibition and sales, or rental are welcome to enquire."><b>日常の中で、木材画に出会う場所を。</b><br />選ばれたカフェや飲食店、ホテル、施設の空間に、木材画を常設展示しています。常設展示・店内での展示販売、作品のレンタルにご関心のある施設・店舗様は、Partnersページをご覧ください。</p>
+          <div class="cta-row rv">
+            <a class="btn btn-line" href="partners.html" data-en="See Partners — Permanent Display →">Partners／常設展示パートナーを見る →</a>
           </div>
         </div>
       </section>
@@ -2133,6 +2197,20 @@
           window.addEventListener("load", updateFade);
           updateFade();
         })();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        /* Partners page CTA lands here with ?enquiry=display-rental#contact:
+           preselect the exhibition / rental enquiry type in the form. */
+        var sel = document.getElementById("cf-type");
+        if (!sel) return;
+        var params = new URLSearchParams(location.search);
+        if (params.get("enquiry") !== "display-rental") return;
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].text.indexOf("展示・レンタル") === 0) { sel.selectedIndex = i; break; }
+        }
       })();
     </script>
   </body>
