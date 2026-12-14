@@ -871,6 +871,23 @@
         .scene-row figure.scene-narrow img { width: 212px; }
         .scene-wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 152px; gap: 10px; }
       }
+
+      /* mosaic: all scenes visible at a glance, no carousel */
+      .scene-mosaic { display:grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 150px; gap:10px; margin:0 0 clamp(30px,4vw,44px); }
+      .scene-mosaic figure { margin:0; overflow:hidden; }
+      .scene-mosaic figure:first-child { grid-row: span 2; }
+      .scene-mosaic img { width:100%; height:100%; object-fit:cover; display:block; }
+      .scene-mosaic-cap { margin:-22px 0 clamp(30px,4vw,44px); }
+      .scene-row { display:grid; grid-template-columns: repeat(4,1fr); gap:10px; overflow:visible; -webkit-mask-image:none; mask-image:none; }
+      .scene-row figure { margin:0; }
+      .scene-row img { width:100%; height:150px; object-fit:cover; display:block; }
+      .scene-row figure.scene-narrow img { width:100%; }
+      @media (max-width:640px){
+        .scene-mosaic { grid-template-columns:1fr 1fr; grid-auto-rows:104px; gap:8px; }
+        .scene-mosaic figure:first-child { grid-column: span 2; grid-row: span 1; }
+        .scene-row { grid-template-columns:1fr 1fr; gap:8px; }
+        .scene-row img { height:104px; }
+      }
     </style>
   </head>
 
@@ -910,10 +927,14 @@
           </div>
           <p class="partner-lead rv" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;We are expanding the places in Fukuoka — cafés, bookstores, interior shops and other spaces — where the wood paintings can be seen.&lt;br /&gt;For permanent display, in-store sales or rental, please see below."><b>日常の中で、木材画に出会う場所を。</b><br />福岡のカフェや書店、インテリアショップなどで、木材画を見ていただける場所を増やしています。<br />常設展示・展示販売・レンタルのご相談は、下記をご確認ください。</p>
 
-          <figure class="partner-feature rv">
-            <img src="images/partners-scene-01.jpg" alt="店舗の壁面と棚に飾られた木材画" loading="eager" />
-            <figcaption class="scene-cap" data-en="From a single piece on the wall to small works along a shelf — placement is proposed to suit how your space is used.">壁面の一作から、棚まわりの小さな作品まで。空間の使われ方に合わせて、置き方をご提案します。</figcaption>
-          </figure>
+          <div class="scene-mosaic rv" aria-label="展示のイメージ写真">
+            <figure><img src="images/partners-scene-01.jpg" alt="店舗の壁面と棚に飾られた木材画" loading="eager" /></figure>
+            <figure><img src="images/partners-scene-09.jpg" alt="木の壁面に並ぶ木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-10.jpg" alt="木の壁とカウンターに飾られた木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-02.jpg" alt="ワイン棚に並ぶ小さな木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-03.jpg" alt="壁面に掛けられた小作品とキャプション" loading="lazy" /></figure>
+          </div>
+          <p class="scene-cap scene-mosaic-cap rv" data-en="From a single piece on the wall to small works along a shelf — placement is proposed to suit how your space is used.">壁面の一作から、棚まわりの小さな作品まで。空間の使われ方に合わせて、置き方をご提案します。</p>
 
           <!-- Partner list: one <article> per venue. data-* fields are kept
                structured (name / area / city / type / status) so this list
@@ -959,12 +980,10 @@
           <div class="scene-strip rv">
             <h3 class="partner-sub"><span class="partner-sub-en">SCENES</span><span data-en="How Works Sit in a Space">展示のイメージ</span></h3>
             <div class="scene-row" aria-label="展示のイメージ写真">
-              <figure class="scene-narrow"><img src="images/partners-scene-02.jpg" alt="ワイン棚に並ぶ小さな木材画" loading="lazy" /><figcaption data-en="Small works along a shelf">棚まわりに、小さな作品を</figcaption></figure>
-              <figure><img src="images/partners-scene-03.jpg" alt="壁面に掛けられた小作品とキャプション" loading="lazy" /><figcaption data-en="One piece, from a single wall">一作から、壁面に</figcaption></figure>
               <figure><img src="images/partners-scene-04.jpg" alt="作品のそばに置かれたキャプション" loading="lazy" /><figcaption data-en="With a caption beside each work">キャプションとともに</figcaption></figure>
-              <figure><img src="images/partners-scene-09.jpg" alt="木の壁面に並ぶ木材画" loading="lazy" /><figcaption data-en="A wall of works, large and small">大小の作品を、壁一面に</figcaption></figure>
-              <figure><img src="images/partners-scene-10.jpg" alt="木の壁とカウンターに飾られた木材画" loading="lazy" /><figcaption data-en="On wood walls and counters">木の壁とカウンターにも</figcaption></figure>
               <figure><img src="images/partners-scene-05.jpg" alt="コンクリート壁に掛けられた縦長の木材画" loading="lazy" /><figcaption data-en="On concrete and textured walls">コンクリートの壁にも</figcaption></figure>
+              <figure><img src="images/partners-scene-06.jpg" alt="コンクリート壁の角に飾られた2点の木材画" loading="lazy" /><figcaption data-en="In a quiet corner">静かな一角に</figcaption></figure>
+              <figure><img src="images/partners-scene-08.jpg" alt="静かな壁面に掛けられた木材画" loading="lazy" /><figcaption data-en="The axis of a larger wall">大きな壁面の軸に</figcaption></figure>
             </div>
           </div>
 
@@ -988,12 +1007,6 @@
             </div>
           </div>
           <p class="partner-note rv" style="margin-top:26px;" data-en="After your enquiry, we will ask about your space (photographs are welcome) and consider the fit between venue and works before arranging display. Please understand that, depending on the space and timing, we may not be able to accept every request.">展示は、ご相談の際に空間の様子（写真の添付も歓迎します）を伺い、場所と作品の相性を考えたうえでお願いしています。空間や時期によっては、ご希望に添えない場合もありますので、あらかじめご了承ください。</p>
-
-          <div class="scene-wall rv">
-            <figure><img src="images/partners-scene-06.jpg" alt="コンクリート壁の角に飾られた2点の木材画" loading="lazy" /></figure>
-            <figure><img src="images/partners-scene-08.jpg" alt="静かな壁面に掛けられた木材画" loading="lazy" /></figure>
-          </div>
-          <p class="scene-cap rv" data-en="On a larger wall, a work becomes the axis of the space.">大きな壁面では、作品が空間の軸になります。</p>
 
           <h3 class="partner-sub rv"><span class="partner-sub-en">HOW TO ENQUIRE</span><span data-en="How to Enquire">ご相談の流れ</span></h3>
           <ol class="partner-flow rv">
