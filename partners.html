@@ -873,20 +873,20 @@
       }
 
       /* mosaic: all scenes visible at a glance, no carousel */
-      .scene-mosaic { display:grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 150px; gap:10px; margin:0 0 clamp(30px,4vw,44px); }
+      .scene-mosaic { display:grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 190px; gap:10px; margin:0 0 clamp(30px,4vw,44px); }
       .scene-mosaic figure { margin:0; overflow:hidden; }
       .scene-mosaic figure:first-child { grid-row: span 2; }
       .scene-mosaic img { width:100%; height:100%; object-fit:cover; display:block; }
       .scene-mosaic-cap { margin:-22px 0 clamp(30px,4vw,44px); }
       .scene-row { display:grid; grid-template-columns: repeat(4,1fr); gap:10px; overflow:visible; -webkit-mask-image:none; mask-image:none; }
       .scene-row figure { margin:0; }
-      .scene-row img { width:100%; height:150px; object-fit:cover; display:block; }
+      .scene-row img { width:100%; height:190px; object-fit:cover; display:block; }
       .scene-row figure.scene-narrow img { width:100%; }
       @media (max-width:640px){
-        .scene-mosaic { grid-template-columns:1fr 1fr; grid-auto-rows:104px; gap:8px; }
+        .scene-mosaic { grid-template-columns:1fr 1fr; grid-auto-rows:132px; gap:8px; }
         .scene-mosaic figure:first-child { grid-column: span 2; grid-row: span 1; }
         .scene-row { grid-template-columns:1fr 1fr; gap:8px; }
-        .scene-row img { height:104px; }
+        .scene-row img { height:132px; }
       }
     </style>
   </head>
@@ -928,9 +928,9 @@
           <p class="partner-lead rv" data-en="&lt;b&gt;Wood paintings, encountered in the course of everyday life.&lt;/b&gt;&lt;br /&gt;We are expanding the places in Fukuoka — cafés, bookstores, interior shops and other spaces — where the wood paintings can be seen.&lt;br /&gt;For permanent display, in-store sales or rental, please see below."><b>日常の中で、木材画に出会う場所を。</b><br />福岡のカフェや書店、インテリアショップなどで、木材画を見ていただける場所を増やしています。<br />常設展示・展示販売・レンタルのご相談は、下記をご確認ください。</p>
 
           <div class="scene-mosaic rv" aria-label="展示のイメージ写真">
-            <figure><img src="images/partners-scene-01.jpg" alt="店舗の壁面と棚に飾られた木材画" loading="eager" /></figure>
-            <figure><img src="images/partners-scene-09.jpg" alt="木の壁面に並ぶ木材画" loading="lazy" /></figure>
-            <figure><img src="images/partners-scene-10.jpg" alt="木の壁とカウンターに飾られた木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-09.jpg" alt="木の壁面に並ぶ木材画" loading="eager" /></figure>
+            <figure><img src="images/partners-scene-01.jpg" alt="店舗の壁面と棚に飾られた木材画" loading="lazy" /></figure>
+            <figure><img src="images/partners-scene-10.jpg" style="object-position:center 28%;" alt="木の壁とカウンターに飾られた木材画" loading="lazy" /></figure>
             <figure><img src="images/partners-scene-02.jpg" alt="ワイン棚に並ぶ小さな木材画" loading="lazy" /></figure>
             <figure><img src="images/partners-scene-03.jpg" alt="壁面に掛けられた小作品とキャプション" loading="lazy" /></figure>
           </div>
