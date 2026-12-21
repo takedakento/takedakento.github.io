@@ -707,6 +707,9 @@
       .lb-fig video[hidden], .lb-fig img[hidden] { display: none; }
       .lb-cap { margin-top: 14px; color: #f2ede6; font-size: 14px; letter-spacing: .1em; display: flex; gap: 16px; justify-content: center; align-items: baseline; }
       .lb-count { font-family: var(--serif-en); font-style: italic; font-size: 12.5px; color: #b9b0a2; letter-spacing: .14em; }
+      .lb-store { color: #f2ede6; font-size: 12.5px; letter-spacing: .12em; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(242,237,230,.45); }
+      .lb-store:hover, .lb-store:focus-visible { text-decoration-color: #f2ede6; }
+      .lb-store[hidden] { display: none; }
       .lb-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #f2ede6; font-size: 34px; line-height: 1; cursor: pointer; padding: 6px 10px; }
       .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(20,18,14,.32); border: 1px solid rgba(242,237,230,.25); color: rgba(255,255,255,.92); font-size: 27px; line-height: 1; cursor: pointer; padding: 0 0 4px; box-shadow: 0 1px 8px rgba(0,0,0,.22); backdrop-filter: blur(4px); z-index: 2; }
       .lb-nav.prev { left: 14px; }
@@ -1544,7 +1547,7 @@
       <button class="lb-nav prev" id="lb-prev" type="button" aria-label="前の画像へ">‹</button>
       <figure class="lb-fig">
         <img id="lb-img" src="" alt="" /><video id="lb-video" muted loop playsinline hidden></video>
-        <figcaption class="lb-cap"><span id="lb-title"></span><span class="lb-count" id="lb-count"></span></figcaption>
+        <figcaption class="lb-cap"><span id="lb-title"></span><span class="lb-count" id="lb-count"></span><a class="lb-store" id="lb-store" href="#" target="_blank" rel="noopener" hidden>オンラインストアで見る →</a></figcaption>
       </figure>
       <button class="lb-nav next" id="lb-next" type="button" aria-label="次の画像へ">›</button>
     </div>
@@ -1591,33 +1594,33 @@
 {"id": "KT-012", "title": "コーヒー coffee", "series": "その他", "img": "images/st-kt-012.jpg", "ar": 1.0},
 {"id": "KT-099", "title": "EARTH", "series": "その他", "img": "images/st-kt-099.jpg", "ar": 0.666},
 {"id": "KT-092", "title": "博多祇園山笠 二〇二六 中州流", "series": "福岡", "img": "images/kt-092.jpg", "ar": 1.502},
-{"id": "KT-013", "title": "cafe time", "series": "その他", "img": "images/st-kt-013.jpg", "ar": 1.0},
+{"id": "KT-013", "title": "cafe time", "series": "その他", "img": "images/st-kt-013.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b016598ad7aea60a7d27165"},
 {"id": "KT-016", "title": "チューリップ", "series": "花", "img": "images/st-kt-016.jpg", "ar": 1.0},
 {"id": "KT-010", "title": "蓮", "series": "仏教", "img": "images/kt-010.jpg", "ar": 1.0},
 {"id": "KT-040", "title": "COTO", "series": "その他", "img": "images/kt-040.jpg", "ar": 0.561, "cuts": ["images/kt-040-d1.jpg"]},
-{"id": "KT-105", "title": "moon", "series": "その他", "img": "images/st-kt-105.jpg", "ar": 1.0},
+{"id": "KT-105", "title": "moon", "series": "その他", "img": "images/st-kt-105.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a69c0428e735f0cdcfb7119"},
 {"id": "KT-032", "title": "LOVE〜…I guess〜", "series": "その他", "img": "images/st-kt-032.jpg", "ar": 1.0},
 {"id": "KT-015", "title": "ひまわり", "series": "花", "img": "images/kt-015.jpg", "ar": 1.0},
 {"id": "KT-041", "title": "PACHIRA", "series": "その他", "img": "images/kt-041.jpg", "ar": 1.0},
-{"id": "KT-030", "title": "茶富士", "series": "富士山", "img": "images/st-kt-030.jpg", "ar": 1.0},
+{"id": "KT-030", "title": "茶富士", "series": "富士山", "img": "images/st-kt-030.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a04278fe2461e0f4f906c77"},
 {"id": "KT-111", "title": "ザクロ〜Pomegranate〜", "series": "その他", "img": "images/kt-111.jpg", "ar": 1.0},
 {"id": "KT-042", "title": "DARUMA COFFEE", "series": "その他", "img": "images/kt-042.jpg", "ar": 1.0},
 {"id": "KT-163", "title": "Ohori at Night 2", "series": "福岡", "img": "images/kt-163.jpg", "ar": 1.0},
 {"id": "KT-027", "title": "富士山 〜初〜", "series": "富士山", "img": "images/st-kt-027.jpg", "ar": 1.783},
 {"id": "KT-043", "title": "日之出", "series": "その他", "img": "images/kt-043.jpg", "ar": 1.25},
-{"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/st-kt-143.jpg", "ar": 1.0},
+{"id": "KT-143", "title": "Ohori at Night.", "series": "大濠公園", "img": "images/st-kt-143.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b040c6d777bb419ee659212"},
 {"id": "KT-003", "title": "COMING SUN", "series": "その他", "img": "images/kt-003.jpg", "ar": 1.783},
 {"id": "KT-037", "title": "Two Tulips", "series": "花", "img": "images/kt-037.jpg", "ar": 1.0, "cuts": ["images/kt-037-d1.jpg", "images/kt-037-d2.jpg", "images/kt-037-d3.jpg", "images/kt-037-d4.jpg"]},
-{"id": "KT-005", "title": "JAPAN", "series": "その他", "img": "images/st-kt-005.jpg", "ar": 1.0},
+{"id": "KT-005", "title": "JAPAN", "series": "その他", "img": "images/st-kt-005.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/69142b3b12d0393bb2da13d3"},
 {"id": "KT-170", "title": "大濠公園浮見堂", "series": "大濠公園", "img": "images/kt-170.jpg", "ar": 1.0},
 {"id": "KT-082", "title": "Lotus at Fukuoka Castle", "series": "仏教", "img": "images/kt-082.jpg", "ar": 0.666},
 {"id": "KT-034", "title": "リンゴワールド", "series": "その他", "img": "images/st-kt-034.jpg", "ar": 1.783},
 {"id": "KT-049", "title": "Direct", "series": "富士山", "img": "images/kt-049.jpg", "ar": 1.0},
-{"id": "KT-050", "title": "JAPAN 2", "series": "その他", "img": "images/st-kt-050.jpg", "ar": 0.8},
+{"id": "KT-050", "title": "JAPAN 2", "series": "その他", "img": "images/st-kt-050.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6a042bebedfc4e18cf875712"},
 {"id": "KT-054", "title": "初個展『cycle』2日目に、みおちゃん（5）がくれた花束", "series": "花", "img": "images/kt-054.jpg", "ar": 0.75},
 {"id": "KT-006", "title": "ゴールデンレトリバー2", "series": "その他", "img": "images/st-kt-006.jpg", "ar": 1.0},
 {"id": "KT-067", "title": "France Fuji", "series": "富士山", "img": "images/kt-067.jpg", "ar": 1.0},
-{"id": "KT-051", "title": "余白の記憶", "series": "その他", "img": "images/st-kt-051.jpg", "ar": 0.8},
+{"id": "KT-051", "title": "余白の記憶", "series": "その他", "img": "images/st-kt-051.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6b040a69b1bc8ebcf5097ee5"},
 {"id": "KT-164", "title": "Happy Birthday", "series": "その他", "img": "images/kt-164.jpg", "ar": 1.0},
 {"id": "KT-018", "title": "TULIP", "series": "花", "img": "images/kt-018.jpg", "ar": 1.0},
 {"id": "KT-044", "title": "CALL COFFEE", "series": "その他", "img": "images/kt-044.jpg", "ar": 1.0},
@@ -1628,22 +1631,22 @@
 {"id": "KT-053", "title": "青蝶", "series": "その他", "img": "images/kt-053.jpg", "ar": 0.8},
 {"id": "KT-033", "title": "Hi Fuji !", "series": "富士山", "img": "images/st-kt-033.jpg", "ar": 1.0},
 {"id": "KT-008", "title": "弥勒菩薩半跏思惟像", "series": "仏教", "img": "images/kt-008.jpg", "ar": 1.0},
-{"id": "KT-058", "title": "Stay Gold", "series": "その他", "img": "images/st-kt-058b.jpg", "ar": 1.0},
-{"id": "KT-154", "title": "アジサイ2", "series": "花", "img": "images/st-kt-154.jpg", "ar": 1.0},
+{"id": "KT-058", "title": "Stay Gold", "series": "その他", "img": "images/st-kt-058b.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a0428f2d7cad407ae75152f"},
+{"id": "KT-154", "title": "アジサイ2", "series": "花", "img": "images/st-kt-154.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b040b2a25c34b864c006b67"},
 {"id": "KT-078", "title": "Pink Fuji", "series": "富士山", "img": "images/kt-078.jpg", "ar": 0.666},
 {"id": "KT-097", "title": "福岡タワー", "series": "福岡", "img": "images/st-kt-097.jpg", "ar": 0.751},
 {"id": "KT-069", "title": "六弦琴之図", "series": "その他", "img": "images/kt-069.jpg", "ar": 0.666},
 {"id": "KT-017", "title": "チューリップ黒", "series": "花", "img": "images/st-kt-017.jpg", "ar": 1.783},
 {"id": "KT-165", "title": "Daylily", "series": "花", "img": "images/kt-165.jpg", "ar": 1.0},
-{"id": "KT-059", "title": "ゴールデンレトリバー3", "series": "その他", "img": "images/st-kt-059.jpg", "ar": 1.0},
+{"id": "KT-059", "title": "ゴールデンレトリバー3", "series": "その他", "img": "images/st-kt-059.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a0ac9113e68ea244548d8d3"},
 {"id": "KT-085", "title": "Opening – Fuji", "series": "富士山", "img": "images/kt-085.jpg", "ar": 0.75},
 {"id": "KT-060", "title": "アイムハッピー", "series": "その他", "img": "images/st-kt-060.jpg", "ar": 1.0},
-{"id": "KT-063", "title": "guitar", "series": "その他", "img": "images/st-kt-063.jpg", "ar": 1.0},
+{"id": "KT-063", "title": "guitar", "series": "その他", "img": "images/st-kt-063.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b016293b8e9a757fe52ed01"},
 {"id": "KT-020", "title": "薔薇 青", "series": "花", "img": "images/kt-020.jpg", "ar": 1.783},
 {"id": "KT-079", "title": "ベア", "series": "その他", "img": "images/kt-079.jpg", "ar": 1.0},
-{"id": "KT-036", "title": "横富士 2", "series": "富士山", "img": "images/st-kt-036.jpg", "ar": 1.0},
+{"id": "KT-036", "title": "横富士 2", "series": "富士山", "img": "images/st-kt-036.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/69842b78d9e28d47022d903d"},
 {"id": "KT-081", "title": "suwaro", "series": "その他", "img": "images/kt-081.jpg", "ar": 0.75},
-{"id": "KT-156", "title": "ハス｜Tile", "series": "仏教", "img": "images/st-kt-156.jpg", "ar": 1.0},
+{"id": "KT-156", "title": "ハス｜Tile", "series": "仏教", "img": "images/st-kt-156.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b0415e4b3ae7f93291e1204"},
 {"id": "KT-007", "title": "ゴールデンレトリバー", "series": "その他", "img": "images/st-kt-007.jpg", "ar": 1.0},
 {"id": "KT-101", "title": "暁と富士山", "series": "富士山", "img": "images/kt-101.jpg", "ar": 0.666},
 {"id": "KT-065", "title": "Spritz", "series": "その他", "img": "images/st-kt-065.jpg", "ar": 0.75},
@@ -1652,54 +1655,54 @@
 {"id": "KT-038", "title": "Mt. Fuji 7", "series": "富士山", "img": "images/st-kt-038.jpg", "ar": 1.0},
 {"id": "KT-166", "title": "MT.FUJI", "series": "富士山", "img": "images/kt-166.jpg", "ar": 1.0},
 {"id": "KT-084", "title": "BONSAI", "series": "その他", "img": "images/kt-084.jpg", "ar": 0.75},
-{"id": "KT-048", "title": "Mt.Fuji 8", "series": "富士山", "img": "images/st-kt-048.jpg", "ar": 1.0},
+{"id": "KT-048", "title": "Mt.Fuji 8", "series": "富士山", "img": "images/st-kt-048.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a06aaba921a70da2b7953ab"},
 {"id": "KT-001", "title": "Red", "series": "その他", "img": "images/kt-001.jpg", "ar": 1.0},
-{"id": "KT-073", "title": "Red block", "series": "その他", "img": "images/st-kt-073.jpg", "ar": 1.0},
+{"id": "KT-073", "title": "Red block", "series": "その他", "img": "images/st-kt-073.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a0d84b2e8093e0998519e8c"},
 {"id": "KT-096", "title": "OHORI 柳", "series": "大濠公園", "img": "images/kt-096.jpg", "ar": 0.75},
 {"id": "KT-019", "title": "彼岸花", "series": "花", "img": "images/st-kt-019.jpg", "ar": 1.783},
-{"id": "KT-102", "title": "ハートワールド", "series": "その他", "img": "images/st-kt-102.jpg", "ar": 1.5},
+{"id": "KT-102", "title": "ハートワールド", "series": "その他", "img": "images/st-kt-102.jpg", "ar": 1.5, "store": "https://beinglate.stores.jp/items/6a64bb108fe71876d5d166fe"},
 {"id": "KT-098", "title": "FUKUOKA KEN", "series": "福岡", "img": "images/kt-098.jpg", "ar": 0.666},
 {"id": "KT-009", "title": "阿弥陀如来立像", "series": "仏教", "img": "images/kt-009.jpg", "ar": 1.0},
 {"id": "KT-086", "title": "COCO", "series": "その他", "img": "images/kt-086.jpg", "ar": 1.502},
-{"id": "KT-057", "title": "Process Fuji", "series": "富士山", "img": "images/st-kt-057.jpg", "ar": 1.0},
+{"id": "KT-057", "title": "Process Fuji", "series": "富士山", "img": "images/st-kt-057.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a042b2b248f8c174a9c6286"},
 {"id": "KT-107", "title": "Swim", "series": "その他", "img": "images/kt-107.jpg", "ar": 0.75},
 {"id": "KT-167", "title": "薬師如来坐像-福岡市美術館", "series": "福岡・仏教", "img": "images/kt-167.jpg", "ar": 1.0},
-{"id": "KT-071", "title": "Mt.Fuji pink", "series": "富士山", "img": "images/st-kt-071.jpg", "ar": 1.0},
+{"id": "KT-071", "title": "Mt.Fuji pink", "series": "富士山", "img": "images/st-kt-071.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b01cf7b9351a02c337746ed"},
 {"id": "KT-109", "title": "Glenfiddich", "series": "その他", "img": "images/kt-109.jpg", "ar": 0.75},
-{"id": "KT-028", "title": "富士山〜朝日〜", "series": "富士山", "img": "images/st-kt-028.jpg", "ar": 1.0},
+{"id": "KT-028", "title": "富士山〜朝日〜", "series": "富士山", "img": "images/st-kt-028.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a0a96f86aabc3f80d98de1e"},
 {"id": "KT-108", "title": "BONSAI 2", "series": "その他", "img": "images/st-kt-108.jpg", "ar": 1.0},
 {"id": "KT-074", "title": "南天", "series": "花", "img": "images/kt-074.jpg", "ar": 0.75},
-{"id": "KT-112", "title": "In the cycle.EARTH", "series": "その他", "img": "images/st-kt-112.jpg", "ar": 0.8},
+{"id": "KT-112", "title": "In the cycle.EARTH", "series": "その他", "img": "images/st-kt-112.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6ae029fa45461ec0b5c950dc"},
 {"id": "KT-029", "title": "Google Mapで宇宙から見た富士山", "series": "富士山", "img": "images/kt-029.jpg", "ar": 1.783},
 {"id": "KT-075", "title": "金木犀", "series": "花", "img": "images/kt-075.jpg", "ar": 0.666},
 {"id": "KT-117", "title": "celebrate", "series": "その他", "img": "images/st-kt-117.jpg", "ar": 0.8},
-{"id": "KT-023", "title": "mountain", "series": "その他", "img": "images/st-kt-023.jpg", "ar": 0.8},
+{"id": "KT-023", "title": "mountain", "series": "その他", "img": "images/st-kt-023.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6ae039f53930d4ef5ba76bee"},
 {"id": "KT-103", "title": "BLUE FUJI", "series": "富士山", "img": "images/st-kt-103.jpg", "ar": 1.0},
 {"id": "KT-035", "title": "横富士 1", "series": "富士山", "img": "images/kt-035.jpg", "ar": 1.783},
 {"id": "KT-116", "title": "No reason needed.", "series": "その他", "img": "images/kt-116.jpg", "ar": 0.8},
 {"id": "KT-080", "title": "スズラン〜Muguet〜", "series": "花", "img": "images/kt-080.jpg", "ar": 0.75},
-{"id": "KT-129", "title": "走馬灯", "series": "その他", "img": "images/st-kt-129.jpg", "ar": 0.8},
-{"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "series": "富士山", "img": "images/st-kt-106.jpg", "ar": 0.75},
+{"id": "KT-129", "title": "走馬灯", "series": "その他", "img": "images/st-kt-129.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6adf75d6215a16857122fe5f"},
+{"id": "KT-106", "title": "月光背富士（げっこうはいふじ）", "series": "富士山", "img": "images/st-kt-106.jpg", "ar": 0.75, "store": "https://beinglate.stores.jp/items/6a69c09d8e735f1379fb7148"},
 {"id": "KT-168", "title": "敵国降伏〜筥崎宮〜", "series": "福岡", "img": "images/kt-168.jpg", "ar": 0.75},
 {"id": "KT-121", "title": "kurumi&sora", "series": "その他", "img": "images/kt-121.jpg", "ar": 0.8, "cuts": ["images/kt-121-d1.jpg", "images/kt-121-d2.jpg", "images/kt-121-d3.jpg"]},
 {"id": "KT-025", "title": "アンスリウム", "series": "花", "img": "images/kt-025.jpg", "ar": 1.0},
-{"id": "KT-130", "title": "Imagination", "series": "その他", "img": "images/st-kt-130.jpg", "ar": 0.8},
+{"id": "KT-130", "title": "Imagination", "series": "その他", "img": "images/st-kt-130.jpg", "ar": 0.8, "store": "https://beinglate.stores.jp/items/6ae0369efd6314048bcc8637"},
 {"id": "KT-131", "title": "moon 2", "series": "その他", "img": "images/st-kt-131.jpg", "ar": 0.666},
 {"id": "KT-113", "title": "FUKUOKA CITY", "series": "福岡", "img": "images/kt-113.jpg", "ar": 0.666},
 {"id": "KT-024", "title": "Apple", "series": "その他", "img": "images/st-kt-024.jpg", "ar": 1.0},
-{"id": "KT-110", "title": "Fujisan", "series": "富士山", "img": "images/st-kt-110.jpg", "ar": 1.0},
+{"id": "KT-110", "title": "Fujisan", "series": "富士山", "img": "images/st-kt-110.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6a768c16db80ba6697c656cc"},
 {"id": "KT-125", "title": "白昼夢", "series": "その他", "img": "images/kt-125.jpg", "ar": 0.666},
-{"id": "KT-119", "title": "JAPAN FUJI", "series": "富士山", "img": "images/st-kt-119.jpg", "ar": 1.0},
+{"id": "KT-119", "title": "JAPAN FUJI", "series": "富士山", "img": "images/st-kt-119.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6ad0538b8898e815495dc9da"},
 {"id": "KT-128", "title": "長崎県〜青島〜", "series": "その他", "img": "images/kt-128.jpg", "ar": 0.8},
-{"id": "KT-153", "title": "Fuji Cube mini", "series": "富士山", "img": "images/st-kt-153.jpg", "ar": 1.0},
+{"id": "KT-153", "title": "Fuji Cube mini", "series": "富士山", "img": "images/st-kt-153.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b0168a9193f3201b2775080"},
 {"id": "KT-087", "title": "舞鶴公園の花菖蒲", "series": "花", "img": "images/kt-087.jpg", "ar": 0.75},
 {"id": "KT-011", "title": "蓮（on canvas）", "series": "仏教", "img": "images/kt-011.jpg", "ar": 1.0},
-{"id": "KT-132", "title": "BOATS", "series": "その他", "img": "images/st-kt-132.jpg", "ar": 1.0},
+{"id": "KT-132", "title": "BOATS", "series": "その他", "img": "images/st-kt-132.jpg", "ar": 1.0, "store": "https://beinglate.stores.jp/items/6b01643940e860d186f8fcef"},
 {"id": "KT-155", "title": "フジ｜Tile", "series": "富士山", "img": "images/st-kt-155.jpg", "ar": 1.0},
 {"id": "KT-135", "title": "雪", "series": "その他", "img": "images/kt-135.jpg", "ar": 0.666},
 {"id": "KT-134", "title": "TULIP２", "series": "花", "img": "images/kt-134.jpg", "ar": 0.75},
 {"id": "KT-026", "title": "good morning", "series": "その他", "img": "images/st-kt-026.jpg", "ar": 1.064},
-{"id": "KT-133", "title": "momo", "series": "その他", "img": "images/st-kt-133.jpg", "ar": 0.666},
+{"id": "KT-133", "title": "momo", "series": "その他", "img": "images/st-kt-133.jpg", "ar": 0.666, "store": "https://beinglate.stores.jp/items/6affe75f729cf6eaaaf5ad8c"},
 {"id": "KT-157", "title": "大濠公園", "series": "大濠公園", "img": "images/kt-157.jpg", "ar": 1.25},
 {"id": "KT-159", "title": "大濠公園", "series": "大濠公園", "img": "images/kt-159.jpg", "ar": 1.33},
 {"id": "KT-160", "title": "無題", "series": "その他", "img": "images/kt-160.jpg", "ar": 0.698},
@@ -1739,12 +1742,14 @@
         var lbVideo = document.getElementById('lb-video');
         var lbTitle = document.getElementById('lb-title');
         var lbCount = document.getElementById('lb-count');
+        var lbStore = document.getElementById('lb-store');
         var lbPrev = document.getElementById('lb-prev');
         var lbNext = document.getElementById('lb-next');
         var lbImages = [];
         var lbIndex = 0;
         var lbTitleText = '';
         var lbTitles = [];
+        var lbStoreUrl = '';
         var lbOpen = false;
         function lbShow() {
           var src = lbImages[lbIndex];
@@ -1760,12 +1765,14 @@
           }
           lbTitle.textContent = lbTitles[lbIndex] || lbTitleText;
           lbCount.textContent = lbImages.length > 1 ? (lbIndex + 1) + ' / ' + lbImages.length : '';
+          lbStore.hidden = !lbStoreUrl;
+          if (lbStoreUrl) lbStore.href = lbStoreUrl;
           lbPrev.hidden = lbNext.hidden = lbImages.length < 2;
           lbImg.style.cursor = (typeof LB_IG !== 'undefined' && LB_IG[src]) ? 'pointer' : '';
         }
-        function openLightbox(images, title, titles) {
+        function openLightbox(images, title, titles, storeUrl) {
           if (!images || !images.length) return;
-          lbImages = images; lbIndex = 0; lbTitleText = title || ''; lbTitles = titles || [];
+          lbImages = images; lbIndex = 0; lbTitleText = title || ''; lbTitles = titles || []; lbStoreUrl = storeUrl || '';
           lbEl.hidden = false; lbOpen = true;
           document.body.style.overflow = 'hidden';
           lbShow();
@@ -1919,7 +1926,7 @@
           if (lastTapTile === tile && now - lastTapAt < 600) return;
           lastTapTile = tile; lastTapAt = now;
           var w = WORKS[parseInt(tile.getAttribute("data-w"), 10)];
-          if (w) openLightbox([w.img].concat(w.cuts || []), (LANG === "en" && w.title_en) ? w.title_en : w.title);
+          if (w) openLightbox([w.img].concat(w.cuts || []), (LANG === "en" && w.title_en) ? w.title_en : w.title, null, w.store || '');
         }
         function attachDrag(row) {
           var down = false, startX = 0, startL = 0;
